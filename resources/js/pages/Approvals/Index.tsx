@@ -1,325 +1,468 @@
+import { router } from '@inertiajs/react';
 import { useState } from 'react';
 
-import { APPROVAL_GATE_A_ITEMS, APPROVAL_GATE_B_ITEMS, APPROVAL_GATE_C_ITEMS } from '../../data/kawalcairStatic';
-import { useRbacRole } from '../../hooks/useRbacRole';
 import { AppShell } from '../../layouts/AppShell';
 
-type GateKey = 'A' | 'B' | 'C';
-type GateDecision = 'pending' | 'approved' | 'rejected';
+type GateCode = 'GATE_A' | 'GATE_B' | 'GATE_C';
 
-const GATE_TABS: { key: GateKey; label: string; sla: string }[] = [
-    { key: 'A', label: 'Gerbang A · Sengketa Fee (Rp 684.000)', sla: '02j 14m' },
-    { key: 'B', label: 'Gerbang B · Koreksi Harga 3 SKU', sla: '04j 40m' },
-    { key: 'C', label: 'Gerbang C · Kunci Pajak PMK 37/2025', sla: '11j 05m' },
-];
+interface DisputeItemProp {
+    row_id: number;
+    order_code: string;
+    platform: string;
+    issue: string;
+    claim_amount_idr: number;
+    sla_hours_left: number;
+    urgent: boolean;
+    evidence_label: string;
+    evidence_hash?: string | null;
+    included: boolean;
+}
 
-export default function ApprovalsIndex() {
-    const { role } = useRbacRole();
-    const [activeGate, setActiveGate] = useState<GateKey>('B');
+interface SkuGateItemProp {
+    sku_code: string;
+    sku_name: string;
+    current_price_idr: number;
+    recommended_price_idr: number;
+    hpp_per_unit_idr: number;
+    channel_fee_per_unit_idr: number;
+    net_margin_pct: number;
+    projected_margin_after_pct: number;
+    pause_cod_regions: string[];
+}
+
+interface TaxGateItemProp {
+    order_code: string;
+    platform: string;
+    reported_dpp_idr: number;
+    valid_dpp_idr: number;
+    pph22_reported_idr: number;
+    pph22_expected_idr: number;
+    diff_idr: number;
+    issue_note: string;
+}
+
+interface GateProp {
+    id: number;
+    gate_code: GateCode;
+    title: string;
+    status: string;
+    impact_idr: number;
+    sla_text: string;
+    proposed: Record<string, unknown>;
+    decision_note?: string | null;
+    approver_name?: string | null;
+    decided_at?: string | null;
+    can_decide: boolean;
+    permission_message?: string | null;
+}
+
+interface PackProp {
+    id: number;
+    approval_gate_id: number;
+    pack_type: string;
+    title: string;
+    file_name: string;
+    webhook_status: string;
+    download_url: string;
+}
+
+interface ApprovalsProps {
+    gates: GateProp[];
+    packs: PackProp[];
+    userRole: string;
+}
+
+function formatRp(val: number): string {
+    const neg = val < 0;
+    const formatted = Math.abs(Math.round(val)).toLocaleString('id-ID');
+    return neg ? `-Rp ${formatted}` : `Rp ${formatted}`;
+}
+
+export default function ApprovalsIndex({ gates, packs }: ApprovalsProps) {
+    const [activeCode, setActiveCode] = useState<GateCode>('GATE_A');
     const [replanNote, setReplanNote] = useState('Naikkan harga maksimal 8% saja agar tetap kompetitif di Shopee.');
-    const [replanRequested, setReplanRequested] = useState(false);
-    const [decisions, setDecisions] = useState<Record<GateKey, GateDecision>>({
-        A: 'pending',
-        B: 'pending',
-        C: 'pending',
-    });
+    const [submitting, setSubmitting] = useState(false);
+    const [editedPrices, setEditedPrices] = useState<Record<string, number>>({});
+    const [excludedOrders, setExcludedOrders] = useState<Record<string, boolean>>({});
 
-    const pendingCount = Object.values(decisions).filter((status) => status === 'pending').length;
-    const activeTabMeta = GATE_TABS.find((tab) => tab.key === activeGate) ?? GATE_TABS[1];
-    const currentDecision = decisions[activeGate];
+    const pendingCount = gates.filter((g) => g.status === 'pending').length;
+    const activeGate = gates.find((g) => g.gate_code === activeCode) ?? gates[0] ?? null;
 
-    const setDecision = (status: GateDecision) => {
-        setDecisions((prev) => ({ ...prev, [activeGate]: status }));
+    const gatePacks = activeGate ? packs.filter((p) => p.approval_gate_id === activeGate.id) : [];
+
+    const submitDecision = (action: 'approve' | 'reject') => {
+        if (!activeGate) {
+            return;
+        }
+        setSubmitting(true);
+
+        let editedJson: string | undefined;
+        if (action === 'approve' && activeGate.gate_code === 'GATE_B') {
+            const rawItems = (activeGate.proposed.items as SkuGateItemProp[] | undefined) ?? [];
+            const updatedItems = rawItems.map((item) => ({
+                ...item,
+                recommended_price_idr: editedPrices[item.sku_code] ?? item.recommended_price_idr,
+            }));
+            editedJson = JSON.stringify({ ...activeGate.proposed, items: updatedItems });
+        } else if (action === 'approve' && activeGate.gate_code === 'GATE_A') {
+            const rawItems = (activeGate.proposed.items as DisputeItemProp[] | undefined) ?? [];
+            const updatedItems = rawItems.map((item) => ({
+                ...item,
+                included: !excludedOrders[item.order_code],
+            }));
+            editedJson = JSON.stringify({ ...activeGate.proposed, items: updatedItems });
+        }
+
+        router.post(
+            `/approvals/${activeGate.id}/decide`,
+            {
+                action,
+                edited_json: editedJson,
+                decision_note: action === 'reject' ? replanNote : undefined,
+            },
+            {
+                preserveScroll: true,
+                onFinish: () => setSubmitting(false),
+            },
+        );
     };
+
+    const gateAItems =
+        activeGate?.gate_code === 'GATE_A' ? ((activeGate.proposed.items as DisputeItemProp[] | undefined) ?? []) : [];
+    const gateBItems =
+        activeGate?.gate_code === 'GATE_B' ? ((activeGate.proposed.items as SkuGateItemProp[] | undefined) ?? []) : [];
+    const gateCItems =
+        activeGate?.gate_code === 'GATE_C' ? ((activeGate.proposed.items as TaxGateItemProp[] | undefined) ?? []) : [];
+
+    const replanSummary =
+        typeof activeGate?.proposed.replan_summary === 'string' ? activeGate.proposed.replan_summary : null;
 
     return (
         <AppShell activeNav="approvals" breadcrumb="Approval Inbox" pendingCount={pendingCount}>
-            {/* Editorial Title & 3 Hairline Gate Tabs */}
             <div className="flex flex-col gap-3">
                 <div>
-                    <h1 className="font-display text-display-lg-mobile xl:text-display-lg text-light-primary dark:text-dark-primary leading-tight">
-                        Antrean <em className="italic text-light-secondary dark:text-dark-secondary">Otorisasi</em>{' '}
-                        Manusia
+                    <h1 className="font-display text-display-lg-mobile xl:text-display-lg text-light-primary leading-tight">
+                        Antrean <span className="text-light-secondary">Otorisasi</span> Manusia
                     </h1>
-                    <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1">
+                    <p className="font-body text-body-md text-light-on-surface-muted mt-1">
                         {pendingCount} gerbang keputusan kritis menunggu persetujuan Owner sebelum perubahan diterapkan
-                        ke toko.
+                        ke basis data &amp; webhook.
                     </p>
                 </div>
 
-                <div
-                    className="flex flex-wrap items-center gap-6 border-b border-light-primary/10 dark:border-dark-primary/15"
-                    role="tablist"
-                    aria-label="Pilih Gerbang HITL"
-                >
-                    {GATE_TABS.map((tab) => {
-                        const isActive = tab.key === activeGate;
-                        return (
-                            <button
-                                key={tab.key}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                onClick={() => setActiveGate(tab.key)}
-                                className={
-                                    isActive
-                                        ? 'pb-3 border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg font-semibold text-light-primary dark:text-dark-primary'
-                                        : 'pb-3 border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted'
-                                }
-                            >
-                                {tab.label}
-                            </button>
-                        );
-                    })}
-                </div>
+                {gates.length > 0 && (
+                    <div
+                        className="flex items-center gap-5 overflow-x-auto border-b border-light-outline"
+                        role="tablist"
+                        aria-label="Pilih Gerbang HITL"
+                    >
+                        {gates.map((gate) => {
+                            const isActive = gate.gate_code === (activeGate?.gate_code ?? activeCode);
+                            return (
+                                <button
+                                    key={gate.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    onClick={() => setActiveCode(gate.gate_code)}
+                                    className={
+                                        isActive
+                                            ? 'pb-3 border-b-[3px] border-brand-purple-deep font-label text-label-sm sm:text-label-lg font-semibold text-light-primary inline-flex items-center gap-2 whitespace-nowrap shrink-0 -mb-px'
+                                            : 'pb-3 border-b-[3px] border-transparent font-label text-label-sm sm:text-label-lg text-light-on-surface-muted inline-flex items-center gap-2 whitespace-nowrap shrink-0 -mb-px'
+                                    }
+                                >
+                                    <span>{gate.title}</span>
+                                    <span
+                                        className={
+                                            gate.status === 'approved'
+                                                ? 'tag-healthy px-2 py-0.5 rounded-full font-mono text-[10px] text-light-on-healthy-soft'
+                                                : 'tag-warning px-2 py-0.5 rounded-full font-mono text-[10px] text-light-on-warning-soft'
+                                        }
+                                    >
+                                        {gate.status === 'approved' ? 'DISETUJUI' : 'MENUNGGU'}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
             </div>
 
-            {activeGate === 'B' && (
-                <section className="optical-glass rounded-xl p-5 flex flex-col gap-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-primary/10 dark:border-dark-primary/15 pb-3.5">
-                        <div>
-                            <h2 className="font-title text-headline-md font-semibold text-light-primary dark:text-dark-primary">
-                                Perbandingan Harga &amp; Margin Bersih (Gerbang B)
-                            </h2>
-                            <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                Kenaikan biaya admin 1,5% + promo gratis ongkir membuat 3 SKU mengalami margin negatif.
-                            </p>
-                        </div>
-                        <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">
-                            Potensi Pulih: +Rp 1.420.000/bln
-                        </span>
-                    </div>
-
-                    <div
-                        tabIndex={0}
-                        role="region"
-                        aria-label="Tabel perbandingan harga dan margin bersih Gerbang B"
-                        className="overflow-x-auto"
-                    >
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="border-b border-light-primary/10 dark:border-dark-primary/15 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                    <th className="py-2.5 pr-4">SKU Produk</th>
-                                    <th className="py-2.5 pr-4 text-right">HPP + Biaya Kanal</th>
-                                    <th className="py-2.5 pr-4 text-right">Harga Saat Ini</th>
-                                    <th className="py-2.5 pr-4 text-right">Rekomendasi Agen</th>
-                                    <th className="py-2.5 pr-4 text-right">Margin Sebelum</th>
-                                    <th className="py-2.5 text-right">Margin Sesudah</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-light-primary/10 dark:divide-dark-primary/15 font-mono text-mono-sm tabular-nums">
-                                {APPROVAL_GATE_B_ITEMS.map((item) => (
-                                    <tr key={item.sku}>
-                                        <td className="py-3.5 pr-4 font-title font-semibold text-light-primary dark:text-dark-primary">
-                                            {item.sku}
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-right text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                            {item.cost}
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-right text-light-on-surface dark:text-dark-on-surface">
-                                            {item.currentPrice}
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-right font-semibold text-light-primary dark:text-dark-primary">
-                                            {item.recommendedPrice}
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-right">
-                                            <span className="tag-urgent px-2 py-0.5 rounded-full text-light-on-urgent-soft dark:text-dark-urgent">
-                                                {item.marginBefore}
-                                            </span>
-                                        </td>
-                                        <td className="py-3.5 text-right">
-                                            <span className="tag-healthy px-2 py-0.5 rounded-full text-light-on-healthy-soft dark:text-dark-healthy">
-                                                {item.marginAfter}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+            {!activeGate ? (
+                <section className="optical-glass rounded-xl p-8 text-center flex flex-col items-center gap-3">
+                    <p className="font-title text-headline-md font-semibold text-light-primary">
+                        Belum ada antrean Gerbang HITL
+                    </p>
+                    <p className="font-body text-body-sm text-light-on-surface-muted">
+                        Jalankan audit di Agent Command Center untuk membuat 3 gerbang otorisasi.
+                    </p>
                 </section>
-            )}
-
-            {activeGate === 'A' && (
-                <section className="optical-glass rounded-xl p-5 flex flex-col gap-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-primary/10 dark:border-dark-primary/15 pb-3.5">
-                        <div>
-                            <h2 className="font-title text-headline-md font-semibold text-light-primary dark:text-dark-primary">
-                                Paket Sengketa Fee &amp; Selisih Ongkir (Gerbang A)
-                            </h2>
-                            <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                14 order dengan selisih potongan kanal &amp; berat kurir siap diajukan banding dengan
-                                bukti SHA-256.
-                            </p>
+            ) : (
+                <>
+                    {!activeGate.can_decide && activeGate.permission_message && (
+                        <div className="tag-urgent rounded-xl px-4 py-3 font-body text-body-sm text-light-on-urgent-soft">
+                            <strong>Pembatasan RBAC Backend:</strong> {activeGate.permission_message}
                         </div>
-                        <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">
-                            Total Klaim: Rp 684.000
-                        </span>
-                    </div>
+                    )}
 
-                    <div
-                        tabIndex={0}
-                        role="region"
-                        aria-label="Tabel sengketa fee Gerbang A"
-                        className="overflow-x-auto"
-                    >
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="border-b border-light-primary/10 dark:border-dark-primary/15 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                    <th className="py-2.5 pr-4">Order</th>
-                                    <th className="py-2.5 pr-4">Kanal</th>
-                                    <th className="py-2.5 pr-4">Temuan Selisih</th>
-                                    <th className="py-2.5 pr-4">Bukti SHA-256</th>
-                                    <th className="py-2.5 pr-4 text-right">Nilai Klaim</th>
-                                    <th className="py-2.5 text-right">Sisa SLA</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-light-primary/10 dark:divide-dark-primary/15 font-mono text-mono-sm tabular-nums">
-                                {APPROVAL_GATE_A_ITEMS.map((item) => (
-                                    <tr key={item.orderId}>
-                                        <td className="py-3.5 pr-4 font-semibold text-light-primary dark:text-dark-primary">
-                                            {item.orderId}
-                                        </td>
-                                        <td className="py-3.5 pr-4">{item.channel}</td>
-                                        <td className="py-3.5 pr-4 font-body">{item.issue}</td>
-                                        <td className="py-3.5 pr-4 text-light-secondary dark:text-dark-secondary">
-                                            {item.evidence}
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-right font-semibold text-light-primary dark:text-dark-primary">
-                                            {item.claimAmount}
-                                        </td>
-                                        <td className="py-3.5 text-right">
-                                            <span className="tag-urgent px-2 py-0.5 rounded-full text-light-on-urgent-soft dark:text-dark-urgent">
-                                                {item.sla}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            )}
-
-            {activeGate === 'C' && (
-                <section className="optical-glass rounded-xl p-5 flex flex-col gap-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-primary/10 dark:border-dark-primary/15 pb-3.5">
-                        <div>
-                            <h2 className="font-title text-headline-md font-semibold text-light-primary dark:text-dark-primary">
-                                Verifikasi Kuota &amp; Lampiran PMK 37/2025 (Gerbang C)
-                            </h2>
-                            <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                Pastikan Surat Pernyataan omzet di bawah Rp 500 Jt terkunci sebelum periode Desember
-                                ditutup.
-                            </p>
+                    {replanSummary && (
+                        <div className="tag-warning rounded-xl px-4 py-3 font-body text-body-sm text-light-on-warning-soft">
+                            <strong>Hasil Adaptive Re-Plan:</strong> {replanSummary}
                         </div>
-                        <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">
-                            Utilisasi: 89,2%
-                        </span>
-                    </div>
+                    )}
 
-                    <div
-                        tabIndex={0}
-                        role="region"
-                        aria-label="Tabel kepatuhan PMK 37/2025 Gerbang C"
-                        className="overflow-x-auto"
-                    >
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="border-b border-light-primary/10 dark:border-dark-primary/15 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                    <th className="py-2.5 pr-4">Parameter Pajak</th>
-                                    <th className="py-2.5 pr-4 text-right">Nilai Tercatat</th>
-                                    <th className="py-2.5 pr-4 text-right">Batas / Syarat</th>
-                                    <th className="py-2.5 text-right">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-light-primary/10 dark:divide-dark-primary/15 font-mono text-mono-sm tabular-nums">
-                                {APPROVAL_GATE_C_ITEMS.map((item) => (
-                                    <tr key={item.metric}>
-                                        <td className="py-3.5 pr-4 font-title font-semibold text-light-primary dark:text-dark-primary">
-                                            {item.metric}
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-right">{item.current}</td>
-                                        <td className="py-3.5 pr-4 text-right text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                            {item.limit}
-                                        </td>
-                                        <td className="py-3.5 text-right">
-                                            <span className="tag-healthy px-2 py-0.5 rounded-full text-light-on-healthy-soft dark:text-dark-healthy">
-                                                {item.status}
-                                            </span>
-                                        </td>
-                                    </tr>
+                    {/* Gate A Table */}
+                    {activeGate.gate_code === 'GATE_A' && (
+                        <section className="credix-card rounded-[24px] p-6 flex flex-col gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-primary/10 pb-3">
+                                <h2 className="font-title text-headline-md font-semibold text-light-primary">
+                                    Daftar Sengketa Payout &amp; Retur COD (Gerbang A)
+                                </h2>
+                                <span className="font-mono text-mono-sm text-light-on-urgent-soft">
+                                    Total Klaim: {formatRp(activeGate.impact_idr)} · SLA {activeGate.sla_text}
+                                </span>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="border-b border-light-primary/10 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted">
+                                            <th className="py-2 pr-3">Pilih</th>
+                                            <th className="py-2 pr-4">Order</th>
+                                            <th className="py-2 pr-4">Kanal</th>
+                                            <th className="py-2 pr-4">Temuan Forensik</th>
+                                            <th className="py-2 pr-4">Bukti SHA-256</th>
+                                            <th className="py-2 pr-4 text-right">Klaim</th>
+                                            <th className="py-2 text-right">SLA</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-light-primary/10 font-mono text-mono-sm">
+                                        {gateAItems.map((item) => {
+                                            const checked = !excludedOrders[item.order_code];
+                                            return (
+                                                <tr key={item.order_code}>
+                                                    <td className="py-3 pr-3">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={checked}
+                                                            disabled={activeGate.status === 'approved'}
+                                                            onChange={(e) =>
+                                                                setExcludedOrders((prev) => ({
+                                                                    ...prev,
+                                                                    [item.order_code]: !e.target.checked,
+                                                                }))
+                                                            }
+                                                        />
+                                                    </td>
+                                                    <td className="py-3 pr-4 font-semibold text-light-primary">
+                                                        {item.order_code}
+                                                    </td>
+                                                    <td className="py-3 pr-4 uppercase">{item.platform}</td>
+                                                    <td className="py-3 pr-4 font-body">{item.issue}</td>
+                                                    <td className="py-3 pr-4 text-[11px]">{item.evidence_label}</td>
+                                                    <td className="py-3 pr-4 text-right tabular-nums">
+                                                        {formatRp(item.claim_amount_idr)}
+                                                    </td>
+                                                    <td className="py-3 text-right tabular-nums">
+                                                        <span
+                                                            className={
+                                                                item.urgent
+                                                                    ? 'tag-urgent px-2 py-0.5 rounded-full text-light-on-urgent-soft'
+                                                                    : 'text-light-on-surface-muted'
+                                                            }
+                                                        >
+                                                            {item.sla_hours_left}j
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* Gate B Table */}
+                    {activeGate.gate_code === 'GATE_B' && (
+                        <section className="credix-card rounded-[24px] p-6 flex flex-col gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-primary/10 pb-3">
+                                <h2 className="font-title text-headline-md font-semibold text-light-primary">
+                                    Perbandingan Harga &amp; Margin Bersih (Gerbang B)
+                                </h2>
+                                <span className="font-mono text-mono-sm text-light-secondary">
+                                    Potensi Pulih: {formatRp(activeGate.impact_idr)}/bln
+                                </span>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="border-b border-light-primary/10 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted">
+                                            <th className="py-2 pr-4">SKU Produk</th>
+                                            <th className="py-2 pr-4 text-right">HPP + Kemas</th>
+                                            <th className="py-2 pr-4 text-right">Harga Saat Ini</th>
+                                            <th className="py-2 pr-4 text-right">Harga Usulan (Edit)</th>
+                                            <th className="py-2 pr-4 text-right">Margin Awal</th>
+                                            <th className="py-2 text-right">Margin Target</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-light-primary/10 font-mono text-mono-sm tabular-nums">
+                                        {gateBItems.map((item) => (
+                                            <tr key={item.sku_code}>
+                                                <td className="py-3 pr-4 font-title font-semibold text-light-primary">
+                                                    {item.sku_code}
+                                                </td>
+                                                <td className="py-3 pr-4 text-right">
+                                                    {formatRp(item.hpp_per_unit_idr)}
+                                                </td>
+                                                <td className="py-3 pr-4 text-right">
+                                                    {formatRp(item.current_price_idr)}
+                                                </td>
+                                                <td className="py-3 pr-4 text-right">
+                                                    <input
+                                                        type="number"
+                                                        step={1000}
+                                                        disabled={activeGate.status === 'approved'}
+                                                        value={
+                                                            editedPrices[item.sku_code] ?? item.recommended_price_idr
+                                                        }
+                                                        onChange={(e) =>
+                                                            setEditedPrices((prev) => ({
+                                                                ...prev,
+                                                                [item.sku_code]: Number(e.target.value),
+                                                            }))
+                                                        }
+                                                        className="optical-well w-28 rounded-md px-2 py-1 text-right font-mono text-mono-sm"
+                                                    />
+                                                </td>
+                                                <td className="py-3 pr-4 text-right text-light-on-urgent-soft">
+                                                    {item.net_margin_pct.toFixed(1).replace('.', ',')}%
+                                                </td>
+                                                <td className="py-3 text-right text-light-on-healthy-soft">
+                                                    +{item.projected_margin_after_pct.toFixed(1).replace('.', ',')}%
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* Gate C Table */}
+                    {activeGate.gate_code === 'GATE_C' && (
+                        <section className="credix-card rounded-[24px] p-6 flex flex-col gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-primary/10 pb-3">
+                                <h2 className="font-title text-headline-md font-semibold text-light-primary">
+                                    Rekonsiliasi Pajak PMK 37/2025 &amp; Coretax (Gerbang C)
+                                </h2>
+                                <span className="font-mono text-mono-sm text-light-on-warning-soft">
+                                    Selisih Lebih Potong: {formatRp(activeGate.impact_idr)}
+                                </span>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="border-b border-light-primary/10 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted">
+                                            <th className="py-2 pr-4">Order</th>
+                                            <th className="py-2 pr-4">Kanal</th>
+                                            <th className="py-2 pr-4 text-right">DPP Platform</th>
+                                            <th className="py-2 pr-4 text-right">DPP Valid</th>
+                                            <th className="py-2 pr-4 text-right">PPh 22 Potong</th>
+                                            <th className="py-2 text-right">Selisih</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-light-primary/10 font-mono text-mono-sm tabular-nums">
+                                        {gateCItems.slice(0, 12).map((item) => (
+                                            <tr key={item.order_code}>
+                                                <td className="py-2.5 pr-4 font-semibold text-light-primary">
+                                                    {item.order_code}
+                                                </td>
+                                                <td className="py-2.5 pr-4 uppercase">{item.platform}</td>
+                                                <td className="py-2.5 pr-4 text-right">
+                                                    {formatRp(item.reported_dpp_idr)}
+                                                </td>
+                                                <td className="py-2.5 pr-4 text-right">
+                                                    {formatRp(item.valid_dpp_idr)}
+                                                </td>
+                                                <td className="py-2.5 pr-4 text-right">
+                                                    {formatRp(item.pph22_reported_idr)}
+                                                </td>
+                                                <td className="py-2.5 text-right text-light-on-healthy-soft">
+                                                    {formatRp(item.diff_idr)}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* Action & Re-Plan Strip */}
+                    <section className="credix-sand-card rounded-[24px] p-6 flex flex-col gap-4">
+                        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-end justify-between">
+                            <div className="flex-1 flex flex-col gap-1.5">
+                                <label
+                                    htmlFor="replan-note"
+                                    className="font-label text-label-sm text-light-on-surface-muted"
+                                >
+                                    Catatan Arahan Ulang (Untuk Adaptive Re-Planning jika Ditolak)
+                                </label>
+                                <input
+                                    id="replan-note"
+                                    type="text"
+                                    value={replanNote}
+                                    onChange={(e) => setReplanNote(e.target.value)}
+                                    disabled={activeGate.status === 'approved'}
+                                    className="optical-well w-full rounded-lg px-3.5 py-2 font-body text-body-sm"
+                                />
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                                <button
+                                    type="button"
+                                    disabled={!activeGate.can_decide || activeGate.status === 'approved' || submitting}
+                                    onClick={() => submitDecision('reject')}
+                                    className="tag-urgent px-5 h-[44px] rounded-full font-label text-label-sm font-semibold text-light-on-urgent-soft disabled:opacity-50"
+                                >
+                                    Tolak &amp; Re-Plan
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={!activeGate.can_decide || activeGate.status === 'approved' || submitting}
+                                    onClick={() => submitDecision('approve')}
+                                    className="credix-btn-purple px-6 h-[44px] text-label-sm"
+                                >
+                                    {activeGate.status === 'approved'
+                                        ? 'Sudah Disetujui'
+                                        : submitting
+                                          ? 'Mengeksekusi...'
+                                          : 'Setujui & Eksekusi Permanen'}
+                                </button>
+                            </div>
+                        </div>
+
+                        {gatePacks.length > 0 && (
+                            <div className="pt-3 border-t border-light-primary/10 flex flex-wrap items-center gap-3">
+                                <span className="font-label text-label-sm text-light-on-healthy-soft">
+                                    Berkas Output Diterbitkan:
+                                </span>
+                                {gatePacks.map((pack) => (
+                                    <a
+                                        key={pack.id}
+                                        href={pack.download_url}
+                                        className="optical-well px-3 py-1.5 rounded-md font-mono text-mono-sm text-light-primary hover:opacity-85 inline-flex items-center gap-1.5"
+                                    >
+                                        <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                                            download
+                                        </span>
+                                        <span>{pack.file_name}</span>
+                                    </a>
                                 ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+                            </div>
+                        )}
+                    </section>
+                </>
             )}
-
-            {/* Sky-Blue Re-planning Drawer */}
-            <section className="optical-glass rounded-xl p-4 border-l-4 border-l-light-secondary dark:border-l-dark-secondary flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                    <label
-                        htmlFor="replan-note"
-                        className="font-title text-title-md font-semibold text-light-primary dark:text-dark-primary"
-                    >
-                        Instruksi Koreksi / Re-plan Agen
-                    </label>
-                    <span className="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                        Opsional
-                    </span>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                        type="text"
-                        id="replan-note"
-                        value={replanNote}
-                        onChange={(event) => {
-                            setReplanNote(event.target.value);
-                            setReplanRequested(false);
-                        }}
-                        className="optical-well flex-1 rounded-lg px-3.5 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-1 focus:ring-light-secondary"
-                    />
-                    <button
-                        type="button"
-                        id="replan-btn"
-                        onClick={() => setReplanRequested(true)}
-                        className="optical-well px-4 py-2 rounded-lg font-label text-label-sm font-semibold text-light-primary dark:text-dark-primary shrink-0"
-                    >
-                        {replanRequested ? 'Re-plan Dijadwalkan' : 'Minta Agen Hitung Ulang'}
-                    </button>
-                </div>
-            </section>
-
-            {/* Sticky Governance Bar */}
-            <footer className="optical-glass rounded-xl px-5 py-3 sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 font-mono text-mono-sm">
-                    <span className="text-light-on-urgent-soft dark:text-dark-urgent font-semibold tabular-nums">
-                        Sisa SLA: {activeTabMeta.sla}
-                    </span>
-                    <span className="text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                        Otoritas: {role}
-                    </span>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                    <button
-                        type="button"
-                        onClick={() => setDecision('rejected')}
-                        className="tag-urgent px-4 py-2 rounded-lg font-label text-label-sm font-semibold text-light-on-urgent-soft dark:text-dark-urgent"
-                    >
-                        {currentDecision === 'rejected' ? 'Ditolak' : 'Tolak'}
-                    </button>
-                    <button
-                        type="button"
-                        id="approve-btn"
-                        onClick={() => setDecision('approved')}
-                        className="btn-arch-primary px-5 py-2 rounded-lg font-label text-label-lg font-medium"
-                    >
-                        {currentDecision === 'approved' ? 'Disetujui & Dicatat di Audit' : 'Setujui & Eksekusi'}
-                    </button>
-                </div>
-            </footer>
         </AppShell>
     );
 }

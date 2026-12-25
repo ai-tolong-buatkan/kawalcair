@@ -1,295 +1,273 @@
-import { Link, router } from '@inertiajs/react';
-import { useState, type FormEvent } from 'react';
+import { Link, useForm } from '@inertiajs/react';
+import { type FormEvent } from 'react';
 
-import { KawalCairLogo } from '../../components/KawalCairLogo';
-import { REGISTER_MARKETPLACES } from '../../data/kawalcairStatic';
-import { useTheme } from '../../hooks/useTheme';
-
-type TaxStatus = 'under_500m' | 'pkp_over_500m';
+import { CredixFooter } from '../../components/CredixFooter';
+import { CredixNavbar } from '../../components/CredixNavbar';
 
 export default function Register() {
-    const { isDark, toggleTheme } = useTheme();
+    const initialEmail =
+        typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('email') ?? '') : '';
 
-    const [fullName, setFullName] = useState('Raka Pratama');
-    const [email, setEmail] = useState('raka@fesyen-nusantara.id');
-    const [password, setPassword] = useState('••••••••••••');
-    const [businessName, setBusinessName] = useState('Toko Fesyen Nusantara');
-    const [taxId, setTaxId] = useState('3273012405910004');
-    const [taxStatus, setTaxStatus] = useState<TaxStatus>('under_500m');
-    const [selectedChannels, setSelectedChannels] = useState<Record<string, boolean>>({
+    const form = useForm({
+        name: '',
+        email: initialEmail,
+        password: '',
+        entity_name: '',
+        tax_id: '',
+        tax_status: 'under_500m' as 'under_500m' | 'pkp_over_500m',
         shopee: true,
         tiktok: true,
         tokopedia: true,
+        load_sample: true,
     });
-
-    const toggleChannel = (id: string) => {
-        setSelectedChannels((prev) => ({ ...prev, [id]: !prev[id] }));
-    };
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        router.visit('/dashboard');
+        form.post('/register');
     };
 
     return (
-        <div className="min-h-dvh flex flex-col lg:flex-row">
-            {/* LEFT 38%: Deep Navy-Teal Vertical Anchor Rail */}
-            <aside className="lg:w-[38%] lg:min-h-dvh arch-navy-rail text-brand-beige flex flex-col justify-between p-6 sm:p-8 lg:px-12 lg:py-8 border-b lg:border-b-0 lg:border-r border-brand-beige/10">
-                <div className="flex flex-col gap-8">
-                    <Link href="/" className="w-fit">
-                        <KawalCairLogo variant="on-dark" />
-                    </Link>
+        <div className="min-h-dvh bg-[#FAF8F3] text-[#1F3D2B] font-body flex flex-col">
+            <CredixNavbar mode="solid" activeRoute="register" />
 
-                    {/* Serene 2-Step Vertical Progress Line */}
-                    <div className="flex flex-col gap-0">
-                        <div className="flex gap-4">
-                            <div className="flex flex-col items-center">
-                                <span className="w-7 h-7 rounded-full border border-brand-sky bg-brand-sky/15 font-mono text-mono-sm text-brand-sky flex items-center justify-center">
-                                    01
-                                </span>
-                                <span className="w-px h-10 bg-brand-beige/25" />
-                            </div>
-                            <div className="pb-4">
-                                <p className="font-title text-title-md text-brand-beige">Akun &amp; Keamanan</p>
-                                <p className="font-body text-body-sm text-brand-beige/90">
-                                    Identitas pengelola dan otorisasi akses multi-peran.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="flex gap-4">
-                            <div className="flex flex-col items-center">
-                                <span className="w-7 h-7 rounded-full border border-brand-beige/40 bg-brand-white/10 font-mono text-mono-sm text-brand-beige flex items-center justify-center">
-                                    02
-                                </span>
-                            </div>
-                            <div>
-                                <p className="font-title text-title-md text-brand-beige">Entitas Pajak PMK 37/2025</p>
-                                <p className="font-body text-body-sm text-brand-beige/90">
-                                    Pemantauan batas Rp500 Jt/thn dan integrasi kanal.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <blockquote className="pt-6 border-t border-brand-beige/15 flex flex-col gap-2">
-                    <p className="font-display text-headline-md xl:text-headline-lg text-brand-beige leading-snug">
-                        “Kecerdasan otonom yang bekerja di balik layar, namun{' '}
-                        <em className="italic text-brand-sky">keputusan akhir</em> tetap berada di tangan Anda.”
-                    </p>
-                    <footer className="font-mono text-mono-sm text-brand-beige/90">
-                        Prinsip Human-in-the-Loop · KawalCair
-                    </footer>
-                </blockquote>
-            </aside>
-
-            {/* RIGHT 62%: Spacious Warm Beige Frosted Glass Workspace */}
-            <main className="lg:w-[62%] lg:min-h-dvh aurora-panel-right flex flex-col justify-between p-6 sm:p-8 lg:px-14 lg:py-5">
-                <div className="flex items-center justify-between">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-primary dark:hover:text-dark-primary"
-                    >
-                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                            arrow_back
-                        </span>
-                        <span>Kembali ke Masuk</span>
-                    </Link>
-                    <button
-                        id="theme-toggle"
-                        type="button"
-                        aria-label="Ubah mode tampilan"
-                        onClick={toggleTheme}
-                        className="optical-well inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"
-                    >
-                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                            {isDark ? 'light_mode' : 'dark_mode'}
-                        </span>
-                        <span>{isDark ? 'Terang' : 'Gelap'}</span>
-                    </button>
-                </div>
-
-                <div className="max-w-2xl w-full mx-auto my-auto py-2 flex flex-col gap-3">
-                    <div className="flex flex-col gap-1">
-                        <h1 className="font-display text-display-lg-mobile xl:text-display-lg text-light-on-surface dark:text-dark-on-surface">
-                            Aktivasi{' '}
-                            <em className="italic text-light-secondary dark:text-dark-secondary">Entitas Usaha</em>
+            <main className="flex-1 pt-[110px] sm:pt-[124px] pb-[84px]">
+                <div className="credix-container flex flex-col items-center">
+                    {/* Credix /contact-style Centered Header */}
+                    <div className="flex flex-col items-center text-center gap-[9px]">
+                        <span className="credix-tag">Aktivasi Entitas</span>
+                        <h1 className="font-display text-[34px] sm:text-[48px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1F3D2B]">
+                            Daftarkan UMKM Anda
                         </h1>
-                        <p className="font-body text-body-sm xl:text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                        <p className="font-body text-[16px] leading-[1.55] tracking-[0.02em] text-[#1F3D2B]/80 max-w-[540px]">
                             Lengkapi profil operasional untuk mengaktifkan audit pencairan dan pelindung pajak PMK
-                            37/2025.
+                            37/2025 lintas marketplace.
                         </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            <label htmlFor="reg-name" className="flex flex-col gap-1">
-                                <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                    Nama Lengkap
-                                </span>
-                                <input
-                                    id="reg-name"
-                                    name="name"
-                                    type="text"
-                                    autoComplete="name"
-                                    value={fullName}
-                                    onChange={(event) => setFullName(event.target.value)}
-                                    required
-                                    className="optical-well rounded-md px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
-                                />
-                            </label>
+                    {/* Exact Credix /contact 850px Photo-Backed 2-Column Field Grid Card */}
+                    <div className="mt-[44px] sm:mt-[54px] w-full max-w-[850px] rounded-[20px] p-[10px] sm:p-[29px] bg-[#1F3D2B] relative overflow-hidden credix-shadow">
+                        <img
+                            src="/images/credix/hero-canopy.jpg"
+                            alt=""
+                            width={1200}
+                            height={720}
+                            className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55"
+                        />
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#13261B]/62" />
 
-                            <label htmlFor="reg-email" className="flex flex-col gap-1">
-                                <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                    Email Bisnis
-                                </span>
-                                <input
-                                    id="reg-email"
-                                    name="email"
-                                    type="email"
-                                    autoComplete="email"
-                                    value={email}
-                                    onChange={(event) => setEmail(event.target.value)}
-                                    required
-                                    className="optical-well rounded-md px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
-                                />
-                            </label>
-
-                            <label htmlFor="reg-password" className="flex flex-col gap-1">
-                                <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                    Kata Sandi
-                                </span>
-                                <input
-                                    id="reg-password"
-                                    name="password"
-                                    type="password"
-                                    autoComplete="new-password"
-                                    value={password}
-                                    onChange={(event) => setPassword(event.target.value)}
-                                    required
-                                    className="optical-well rounded-md px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
-                                />
-                            </label>
-
-                            <label htmlFor="reg-entity" className="flex flex-col gap-1">
-                                <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                    Nama Entitas Usaha
-                                </span>
-                                <input
-                                    id="reg-entity"
-                                    name="entity_name"
-                                    type="text"
-                                    autoComplete="organization"
-                                    value={businessName}
-                                    onChange={(event) => setBusinessName(event.target.value)}
-                                    required
-                                    className="optical-well rounded-md px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
-                                />
-                            </label>
-
-                            <label htmlFor="reg-npwp" className="flex flex-col gap-1 md:col-span-2">
-                                <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                    NIK / NPWP (Pelacakan Agregat Rp500 Jt/Thn)
-                                </span>
-                                <input
-                                    id="reg-npwp"
-                                    name="tax_id"
-                                    type="text"
-                                    inputMode="numeric"
-                                    value={taxId}
-                                    onChange={(event) => setTaxId(event.target.value)}
-                                    required
-                                    className="optical-well rounded-md px-3.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
-                                />
-                            </label>
-                        </div>
-
-                        {/* Segmented Glass Tax Status Toggle */}
-                        <div className="flex flex-col gap-1.5">
-                            <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                Status Perpajakan (PMK 37/2025)
-                            </span>
-                            <div
-                                className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1 rounded-lg optical-well"
-                                role="group"
-                                aria-label="Status Perpajakan"
-                            >
-                                <button
-                                    type="button"
-                                    aria-pressed={taxStatus === 'under_500m'}
-                                    onClick={() => setTaxStatus('under_500m')}
-                                    className={
-                                        taxStatus === 'under_500m'
-                                            ? 'py-1.5 px-3 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm text-center'
-                                            : 'py-1.5 px-3 rounded-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-center'
-                                    }
-                                >
-                                    WP OP &lt;Rp500 Jt/thn
-                                </button>
-                                <button
-                                    type="button"
-                                    aria-pressed={taxStatus === 'pkp_over_500m'}
-                                    onClick={() => setTaxStatus('pkp_over_500m')}
-                                    className={
-                                        taxStatus === 'pkp_over_500m'
-                                            ? 'py-1.5 px-3 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm text-center'
-                                            : 'py-1.5 px-3 rounded-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-center'
-                                    }
-                                >
-                                    PKP / &gt;Rp500 Jt
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* 3 Tactile Minimal Glass Marketplace Selector Cards */}
-                        <div className="flex flex-col gap-1.5">
-                            <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                                Kanal Marketplace Aktif
-                            </span>
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                {REGISTER_MARKETPLACES.map((marketplace) => (
+                        <form
+                            onSubmit={handleSubmit}
+                            className="relative z-10 p-[18px] sm:p-[30px] flex flex-col gap-[18px]"
+                        >
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+                                <div className="flex flex-col gap-2">
                                     <label
-                                        key={marketplace.id}
-                                        className="optical-well rounded-lg p-2.5 flex items-center justify-between cursor-pointer border-light-secondary dark:border-dark-secondary"
+                                        htmlFor="reg-name"
+                                        className="font-body text-[16px] font-medium text-[#FAF8F3]"
                                     >
-                                        <div>
-                                            <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
-                                                {marketplace.name}
-                                            </p>
-                                            <p className="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                                {marketplace.orders}
-                                            </p>
-                                        </div>
-                                        <input
-                                            type="checkbox"
-                                            checked={Boolean(selectedChannels[marketplace.id])}
-                                            onChange={() => toggleChannel(marketplace.id)}
-                                            className="rounded-sm border-light-primary/30 text-light-primary focus:ring-light-secondary"
-                                        />
+                                        Nama Lengkap
                                     </label>
-                                ))}
+                                    <input
+                                        id="reg-name"
+                                        type="text"
+                                        autoComplete="name"
+                                        placeholder="Nama lengkap Anda"
+                                        value={form.data.name}
+                                        onChange={(event) => form.setData('name', event.target.value)}
+                                        required
+                                        className="credix-input-glass w-full"
+                                    />
+                                    {form.errors.name && (
+                                        <span className="font-body text-[13px] text-[#F2B8B3]">{form.errors.name}</span>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-col gap-2">
+                                    <label
+                                        htmlFor="reg-email"
+                                        className="font-body text-[16px] font-medium text-[#FAF8F3]"
+                                    >
+                                        Email Bisnis
+                                    </label>
+                                    <input
+                                        id="reg-email"
+                                        type="email"
+                                        autoComplete="email"
+                                        placeholder="email@usahaanda.id"
+                                        value={form.data.email}
+                                        onChange={(event) => form.setData('email', event.target.value)}
+                                        required
+                                        className="credix-input-glass w-full"
+                                    />
+                                    {form.errors.email && (
+                                        <span className="font-body text-[13px] text-[#F2B8B3]">
+                                            {form.errors.email}
+                                        </span>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-col gap-2">
+                                    <label
+                                        htmlFor="reg-password"
+                                        className="font-body text-[16px] font-medium text-[#FAF8F3]"
+                                    >
+                                        Kata Sandi (min. 8 karakter)
+                                    </label>
+                                    <input
+                                        id="reg-password"
+                                        type="password"
+                                        autoComplete="new-password"
+                                        minLength={8}
+                                        value={form.data.password}
+                                        onChange={(event) => form.setData('password', event.target.value)}
+                                        required
+                                        className="credix-input-glass w-full"
+                                    />
+                                    {form.errors.password && (
+                                        <span className="font-body text-[13px] text-[#F2B8B3]">
+                                            {form.errors.password}
+                                        </span>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-col gap-2">
+                                    <label
+                                        htmlFor="reg-entity"
+                                        className="font-body text-[16px] font-medium text-[#FAF8F3]"
+                                    >
+                                        Nama Entitas Usaha
+                                    </label>
+                                    <input
+                                        id="reg-entity"
+                                        type="text"
+                                        autoComplete="organization"
+                                        placeholder="Nama toko atau CV Anda"
+                                        value={form.data.entity_name}
+                                        onChange={(event) => form.setData('entity_name', event.target.value)}
+                                        required
+                                        className="credix-input-glass w-full"
+                                    />
+                                </div>
+
+                                <div className="flex flex-col gap-2 md:col-span-2">
+                                    <label
+                                        htmlFor="reg-npwp"
+                                        className="font-body text-[16px] font-medium text-[#FAF8F3]"
+                                    >
+                                        NIK / NPWP 16 Digit (Pelacakan Agregat Rp 500 Jt/Thn)
+                                    </label>
+                                    <input
+                                        id="reg-npwp"
+                                        type="text"
+                                        inputMode="numeric"
+                                        placeholder="16 digit NIK atau NPWP"
+                                        value={form.data.tax_id}
+                                        onChange={(event) => form.setData('tax_id', event.target.value)}
+                                        required
+                                        className="credix-input-glass w-full font-mono tabular-nums"
+                                    />
+                                </div>
                             </div>
-                        </div>
 
-                        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-light-primary/10 dark:border-dark-primary/15">
-                            <span className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                Asisten audit operasional dengan kendali penuh Human-in-the-Loop.
-                            </span>
-                            <button
-                                type="submit"
-                                className="btn-arch-primary px-6 py-2.5 rounded-md font-label text-label-lg whitespace-nowrap hover:opacity-95 transition-opacity duration-state-change"
-                            >
-                                Aktifkan Ruang Kendali
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                            <div className="flex flex-col gap-2">
+                                <span className="font-body text-[16px] font-medium text-[#FAF8F3]">
+                                    Status Perpajakan (PMK 37/2025)
+                                </span>
+                                <div
+                                    className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1 rounded-full bg-white/10 border border-[#E8DCC4]/30"
+                                    role="group"
+                                    aria-label="Status Perpajakan"
+                                >
+                                    <button
+                                        type="button"
+                                        aria-pressed={form.data.tax_status === 'under_500m'}
+                                        onClick={() => form.setData('tax_status', 'under_500m')}
+                                        className={
+                                            form.data.tax_status === 'under_500m'
+                                                ? 'h-[40px] px-4 rounded-full bg-[#E8DCC4] text-[#1F3D2B] font-label text-[14px] font-semibold'
+                                                : 'h-[40px] px-4 rounded-full font-label text-[14px] text-[#E8DCC4] hover:text-[#FAF8F3]'
+                                        }
+                                    >
+                                        WP OP &lt; Rp 500 Jt/thn
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-pressed={form.data.tax_status === 'pkp_over_500m'}
+                                        onClick={() => form.setData('tax_status', 'pkp_over_500m')}
+                                        className={
+                                            form.data.tax_status === 'pkp_over_500m'
+                                                ? 'h-[40px] px-4 rounded-full bg-[#E8DCC4] text-[#1F3D2B] font-label text-[14px] font-semibold'
+                                                : 'h-[40px] px-4 rounded-full font-label text-[14px] text-[#E8DCC4] hover:text-[#FAF8F3]'
+                                        }
+                                    >
+                                        PKP / &gt; Rp 500 Jt
+                                    </button>
+                                </div>
+                            </div>
 
-                <div className="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                    KawalCair · Kepatuhan PMK 37/2025
+                            <div className="flex flex-col gap-2">
+                                <span className="font-body text-[16px] font-medium text-[#FAF8F3]">
+                                    Kanal Marketplace Aktif
+                                </span>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    {(
+                                        [
+                                            { key: 'shopee', name: 'Shopee' },
+                                            { key: 'tiktok', name: 'TikTok Shop' },
+                                            { key: 'tokopedia', name: 'Tokopedia' },
+                                        ] as const
+                                    ).map((mp) => (
+                                        <label
+                                            key={mp.key}
+                                            className="rounded-full bg-white/10 border border-[#E8DCC4]/30 px-4 py-2.5 flex items-center justify-between text-[#FAF8F3]"
+                                        >
+                                            <span className="font-label text-[14px] font-medium">{mp.name}</span>
+                                            <input
+                                                type="checkbox"
+                                                checked={form.data[mp.key]}
+                                                onChange={(event) => form.setData(mp.key, event.target.checked)}
+                                            />
+                                        </label>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="pt-3 border-t border-[#E8DCC4]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <label className="inline-flex items-center gap-2.5">
+                                    <input
+                                        type="checkbox"
+                                        checked={form.data.load_sample}
+                                        onChange={(event) => form.setData('load_sample', event.target.checked)}
+                                    />
+                                    <span className="font-body text-[14px] text-[#E8DCC4]">
+                                        Muat otomatis dataset sampel 450 order siap audit
+                                    </span>
+                                </label>
+
+                                <button
+                                    type="submit"
+                                    disabled={form.processing}
+                                    className="credix-btn sm:w-auto w-full"
+                                >
+                                    {form.processing ? 'Mengaktifkan...' : 'Aktifkan Ruang Kendali'}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <p className="mt-6 font-body text-[15px] text-[#1F3D2B]/80">
+                        Sudah memiliki akun?{' '}
+                        <Link
+                            href="/login"
+                            className="font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9]"
+                        >
+                            Masuk ke KawalCair
+                        </Link>
+                    </p>
                 </div>
             </main>
+
+            <CredixFooter />
         </div>
     );
 }

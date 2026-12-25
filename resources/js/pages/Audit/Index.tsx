@@ -1,131 +1,140 @@
-import { useEffect, useState } from 'react';
+import { router } from '@inertiajs/react';
+import { useState } from 'react';
 
-import { AUDIT_ARTIFACTS, AUDIT_LEDGER_LOGS, type AuditLogCategory } from '../../data/kawalcairStatic';
 import { AppShell } from '../../layouts/AppShell';
 
-const FILTER_TABS: { key: AuditLogCategory; label: string }[] = [
-    { key: 'all', label: 'Semua Log (128)' },
-    { key: 'hitl', label: 'Otorisasi HITL' },
-    { key: 'claim', label: 'Klaim & Sengketa' },
-    { key: 'tax', label: 'Kepatuhan Pajak' },
-];
+type FilterCategory = 'all' | 'hitl' | 'claim' | 'tax' | 'pricing' | 'ingest';
 
-export default function AuditIndex() {
-    const [activeFilter, setActiveFilter] = useState<AuditLogCategory>('all');
-    const [selectedArtifactId, setSelectedArtifactId] = useState<string | null>(null);
+interface PackProp {
+    id: number;
+    category: string;
+    title: string;
+    fileName: string;
+    description: string;
+    status: string;
+    fullHash: string;
+    downloadUrl: string;
+    primaryAction: boolean;
+}
 
-    const visibleLogs =
-        activeFilter === 'all' ? AUDIT_LEDGER_LOGS : AUDIT_LEDGER_LOGS.filter((row) => row.category === activeFilter);
+interface AuditLogProp {
+    id: number;
+    time: string;
+    actor: string;
+    actorType: string;
+    action: string;
+    hash: string;
+    fullHash: string;
+    status: string;
+    category: string;
+}
 
-    const selectedArtifact = AUDIT_ARTIFACTS.find((item) => item.id === selectedArtifactId) ?? null;
+interface AuditProps {
+    packs: PackProp[];
+    logs: AuditLogProp[];
+    canExportTax: boolean;
+}
 
-    useEffect(() => {
-        if (!selectedArtifact) {
-            return;
-        }
+export default function AuditIndex({ packs, logs }: AuditProps) {
+    const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
+    const [sendingAlert, setSendingAlert] = useState(false);
 
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                setSelectedArtifactId(null);
-            }
-        };
+    const visibleLogs = activeFilter === 'all' ? logs : logs.filter((row) => row.category === activeFilter);
 
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedArtifact]);
+    const filterTabs: { key: FilterCategory; label: string }[] = [
+        { key: 'all', label: `Semua Log (${logs.length})` },
+        { key: 'hitl', label: 'Otorisasi HITL' },
+        { key: 'claim', label: 'Klaim & Sengketa' },
+        { key: 'tax', label: 'Kepatuhan Pajak' },
+        { key: 'pricing', label: 'Koreksi Harga' },
+    ];
+
+    const handleTriggerAlerts = () => {
+        setSendingAlert(true);
+        router.post('/audit/alerts/dispatch', {}, { preserveScroll: true, onFinish: () => setSendingAlert(false) });
+    };
 
     return (
         <AppShell activeNav="audit" breadcrumb="Audit & Arsip">
-            {/* Editorial Title */}
-            <div>
-                <h1 className="font-display text-display-lg-mobile xl:text-display-lg text-light-primary dark:text-dark-primary leading-tight">
-                    Jejak Audit &amp;{' '}
-                    <em className="italic text-light-secondary dark:text-dark-secondary">Arsip Kepatuhan</em>
-                </h1>
-                <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1">
-                    Buku besar append-only ber-hash SHA-256 dan paket bukti terverifikasi untuk sanggahan marketplace
-                    &amp; pajak.
-                </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div>
+                    <h1 className="font-display text-display-lg-mobile xl:text-display-lg text-light-primary leading-tight">
+                        Jejak Audit &amp; <span className="text-light-secondary">Arsip Kepatuhan</span>
+                    </h1>
+                    <p className="font-body text-body-md text-light-on-surface-muted mt-1">
+                        Buku besar append-only ber-hash SHA-256 dan berkas PDF/CSV resmi hasil persetujuan HITL.
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    disabled={sendingAlert}
+                    onClick={handleTriggerAlerts}
+                    className="credix-btn-purple px-5 h-[44px] text-label-sm w-fit"
+                >
+                    <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
+                        notifications_active
+                    </span>
+                    <span>{sendingAlert ? 'Mengirim...' : 'Kirim Alert SLA & Rp 500 Jt (T4)'}</span>
+                </button>
             </div>
 
-            {/* 3 Crisp Artifact Cards */}
+            {/* Generated PDF / CSV Artifacts */}
             <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {AUDIT_ARTIFACTS.map((artifact) => (
-                    <article
-                        key={artifact.id}
-                        className="optical-glass rounded-xl p-5 flex flex-col justify-between gap-4"
-                    >
-                        <div className="flex flex-col gap-1.5">
-                            <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">
-                                {artifact.category}
-                            </span>
-                            <h2 className="font-title text-headline-md font-semibold text-light-primary dark:text-dark-primary">
-                                {artifact.title}
-                            </h2>
-                            <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                {artifact.description}
-                            </p>
-                        </div>
-                        <div className="flex items-center justify-between pt-3 border-t border-light-primary/10 dark:border-dark-primary/15">
-                            <span
-                                className={
-                                    artifact.statusTone === 'healthy'
-                                        ? 'font-mono text-mono-sm text-light-on-healthy-soft dark:text-dark-healthy'
-                                        : 'font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted'
-                                }
-                            >
-                                {artifact.status}
-                            </span>
-                            <button
-                                type="button"
-                                onClick={() => setSelectedArtifactId(artifact.id)}
-                                className={
-                                    artifact.primaryAction
-                                        ? 'btn-arch-primary px-3 py-1.5 rounded-md font-label text-label-sm font-medium'
-                                        : 'optical-well px-3 py-1.5 rounded-md font-label text-label-sm font-semibold text-light-primary dark:text-dark-primary'
-                                }
-                            >
-                                {artifact.actionLabel}
-                            </button>
-                        </div>
+                {packs.length === 0 ? (
+                    <article className="md:col-span-3 optical-glass rounded-xl p-6 text-center">
+                        <p className="font-title text-title-md font-semibold text-light-primary">
+                            Belum ada berkas PDF/CSV diterbitkan
+                        </p>
+                        <p className="font-body text-body-sm text-light-on-surface-muted mt-1">
+                            Setujui Gerbang A (Banding PDF), Gerbang B (Snapshot Harga), atau Gerbang C (CSV Coretax) di
+                            Approval Inbox.
+                        </p>
                     </article>
-                ))}
+                ) : (
+                    packs.map((artifact) => (
+                        <article
+                            key={artifact.id}
+                            className="optical-glass rounded-xl p-5 flex flex-col justify-between gap-4"
+                        >
+                            <div className="flex flex-col gap-1.5">
+                                <span className="font-mono text-mono-sm text-light-secondary">{artifact.category}</span>
+                                <h2 className="font-title text-headline-md font-semibold text-light-primary">
+                                    {artifact.title}
+                                </h2>
+                                <p className="font-body text-body-sm text-light-on-surface-muted">
+                                    {artifact.description}
+                                </p>
+                            </div>
+                            <div className="flex items-center justify-between pt-3 border-t border-light-primary/10 gap-2">
+                                <span
+                                    className="font-mono text-[11px] text-light-on-healthy-soft truncate"
+                                    title={artifact.fullHash}
+                                >
+                                    {artifact.status}
+                                </span>
+                                <a
+                                    href={artifact.downloadUrl}
+                                    className={
+                                        artifact.primaryAction
+                                            ? 'credix-btn-solid px-4 h-[36px] text-label-sm shrink-0'
+                                            : 'credix-btn px-4 h-[36px] text-label-sm shrink-0'
+                                    }
+                                >
+                                    Unduh
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                )}
             </section>
 
-            {selectedArtifact && (
-                <section
-                    role="dialog"
-                    aria-label={`Pratinjau ${selectedArtifact.title}`}
-                    className="optical-glass rounded-xl p-5 border-l-4 border-l-light-secondary dark:border-l-dark-secondary flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                    <div className="flex flex-col gap-1">
-                        <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">
-                            {selectedArtifact.category} · {selectedArtifact.status}
-                        </span>
-                        <p className="font-title text-title-md font-semibold text-light-primary dark:text-dark-primary">
-                            {selectedArtifact.title}
-                        </p>
-                        <p className="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                            {selectedArtifact.description}
-                        </p>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={() => setSelectedArtifactId(null)}
-                        className="optical-well px-3.5 py-1.5 rounded-md font-label text-label-sm font-semibold text-light-primary dark:text-dark-primary shrink-0 self-start sm:self-center"
-                    >
-                        Tutup Pratinjau
-                    </button>
-                </section>
-            )}
-
-            {/* Quiet Text-Tab Filter Strip */}
+            {/* Filter Strip */}
             <div
-                className="flex flex-wrap items-center gap-6 border-b border-light-primary/10 dark:border-dark-primary/15"
+                className="flex flex-wrap items-center gap-6 border-b border-light-primary/10"
                 role="tablist"
                 aria-label="Filter log audit"
             >
-                {FILTER_TABS.map((tab) => {
+                {filterTabs.map((tab) => {
                     const isActive = tab.key === activeFilter;
                     return (
                         <button
@@ -136,8 +145,8 @@ export default function AuditIndex() {
                             onClick={() => setActiveFilter(tab.key)}
                             className={
                                 isActive
-                                    ? 'pb-3 border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg font-semibold text-light-primary dark:text-dark-primary'
-                                    : 'pb-3 border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted'
+                                    ? 'pb-3 border-b-[3px] border-brand-purple-deep font-label text-label-lg font-semibold text-light-primary -mb-px'
+                                    : 'pb-3 border-b-[3px] border-transparent font-label text-label-lg text-light-on-surface-muted -mb-px'
                             }
                         >
                             {tab.label}
@@ -146,15 +155,13 @@ export default function AuditIndex() {
                 })}
             </div>
 
-            {/* Append-Only Optical Glass Ledger */}
+            {/* Append-Only Ledger */}
             <section className="optical-glass rounded-xl p-5 flex flex-col gap-3">
-                <div className="flex items-center justify-between border-b border-light-primary/10 dark:border-dark-primary/15 pb-3">
-                    <h2 className="font-title text-headline-md font-semibold text-light-primary dark:text-dark-primary">
+                <div className="flex items-center justify-between border-b border-light-primary/10 pb-3">
+                    <h2 className="font-title text-headline-md font-semibold text-light-primary">
                         Buku Besar Audit Append-Only
                     </h2>
-                    <span className="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                        Immutability Lock: Aktif
-                    </span>
+                    <span className="font-mono text-mono-sm text-light-on-surface-muted">Immutability Lock: Aktif</span>
                 </div>
 
                 <div
@@ -165,31 +172,27 @@ export default function AuditIndex() {
                 >
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-light-primary/10 dark:border-dark-primary/15 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                <th className="py-2.5 pr-4">Waktu (WIB)</th>
+                            <tr className="border-b border-light-primary/10 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted">
+                                <th className="py-2.5 pr-4">Waktu (UTC)</th>
                                 <th className="py-2.5 pr-4">Aktor</th>
                                 <th className="py-2.5 pr-4">Aksi Deterministik</th>
                                 <th className="py-2.5 pr-4">Hash SHA-256</th>
                                 <th className="py-2.5 text-right">Status</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-light-primary/10 dark:divide-dark-primary/15 font-mono text-mono-sm tabular-nums">
+                        <tbody className="divide-y divide-light-primary/10 font-mono text-mono-sm tabular-nums">
                             {visibleLogs.map((row) => (
-                                <tr key={`${row.time}-${row.hash}`}>
-                                    <td className="py-3.5 pr-4 text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                        {row.time}
-                                    </td>
-                                    <td className="py-3.5 pr-4 font-title font-semibold text-light-primary dark:text-dark-primary">
+                                <tr key={row.id}>
+                                    <td className="py-3.5 pr-4 text-light-on-surface-muted">{row.time}</td>
+                                    <td className="py-3.5 pr-4 font-title font-semibold text-light-primary">
                                         {row.actor}
                                     </td>
-                                    <td className="py-3.5 pr-4 font-body text-light-on-surface dark:text-dark-on-surface">
-                                        {row.action}
-                                    </td>
-                                    <td className="py-3.5 pr-4 text-light-secondary dark:text-dark-secondary">
+                                    <td className="py-3.5 pr-4 font-body text-light-on-surface">{row.action}</td>
+                                    <td className="py-3.5 pr-4 text-light-secondary" title={row.fullHash}>
                                         {row.hash}
                                     </td>
-                                    <td className="py-3.5 text-right">
-                                        <span className="tag-healthy px-2 py-0.5 rounded-full text-light-on-healthy-soft dark:text-dark-healthy">
+                                    <td className="py-3.5 text-right whitespace-nowrap">
+                                        <span className="tag-healthy px-2.5 py-0.5 rounded-full text-light-on-healthy-soft whitespace-nowrap inline-block">
                                             {row.status}
                                         </span>
                                     </td>

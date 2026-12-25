@@ -35,9 +35,7 @@ function formatRp(amount: number, showPlus = false): string {
 
 function computeSkuMetrics(sku: BleedingSku, price: number, pauseCod: boolean) {
     const netAfterFee = price * (1 - sku.feeRate);
-    const effectiveCodCost = pauseCod
-        ? sku.codReturnCostPerUnit - sku.codReturnSavedPerUnit
-        : sku.codReturnCostPerUnit;
+    const effectiveCodCost = pauseCod ? sku.codReturnCostPerUnit - sku.codReturnSavedPerUnit : sku.codReturnCostPerUnit;
     const profitPerUnit = Math.round(netAfterFee - sku.hpp - effectiveCodCost);
     const monthlyProfit = profitPerUnit * sku.monthlyUnits;
     const marginPct = price > 0 ? ((profitPerUnit / price) * 100).toFixed(1) : '0.0';
@@ -131,9 +129,7 @@ export default function Welcome({ laravelVersion }: Props) {
     const selectedDisputes = disputes.filter((item) => item.included);
     const selectedClaimTotal = selectedDisputes.reduce((sum, item) => sum + item.amount, 0);
 
-    const totalOrdersLoaded = files
-        .filter((f) => f.channel !== 'Coretax DJP')
-        .reduce((sum, f) => sum + f.rows, 0);
+    const totalOrdersLoaded = files.filter((f) => f.channel !== 'Coretax DJP').reduce((sum, f) => sum + f.rows, 0);
 
     const totalOldMonthlySkuProfit = skus.reduce(
         (sum, sku) => sum + computeSkuMetrics(sku, sku.oldPrice, false).monthlyProfit,
@@ -146,9 +142,7 @@ export default function Welcome({ laravelVersion }: Props) {
     const projectedMonthlyGain = totalNewMonthlySkuProfit - totalOldMonthlySkuProfit;
 
     const allGatesApproved =
-        gates.A.status === 'approved' &&
-        gates.B.status === 'approved' &&
-        gates.C.status === 'approved';
+        gates.A.status === 'approved' && gates.B.status === 'approved' && gates.C.status === 'approved';
 
     const startAgentSimulation = () => {
         stopSimTimer();
@@ -271,9 +265,7 @@ export default function Welcome({ laravelVersion }: Props) {
     };
 
     const toggleDisputeItem = (id: string) => {
-        setDisputes((prev) =>
-            prev.map((item) => (item.id === id ? { ...item, included: !item.included } : item)),
-        );
+        setDisputes((prev) => prev.map((item) => (item.id === id ? { ...item, included: !item.included } : item)));
     };
 
     const updateSkuPrice = (id: string, rawValue: string) => {
@@ -282,9 +274,7 @@ export default function Welcome({ laravelVersion }: Props) {
     };
 
     const toggleSkuCodPause = (id: string) => {
-        setSkus((prev) =>
-            prev.map((s) => (s.id === id ? { ...s, pauseHighRiskCod: !s.pauseHighRiskCod } : s)),
-        );
+        setSkus((prev) => prev.map((s) => (s.id === id ? { ...s, pauseHighRiskCod: !s.pauseHighRiskCod } : s)));
     };
 
     const resetSkuRecommendations = () => {
@@ -371,9 +361,7 @@ export default function Welcome({ laravelVersion }: Props) {
 
         let effect = 'Parameter draf diperbarui agen';
         if (gate === 'A') {
-            setDisputes((prev) =>
-                prev.map((d, idx) => (idx === prev.length - 1 ? { ...d, included: false } : d)),
-            );
+            setDisputes((prev) => prev.map((d, idx) => (idx === prev.length - 1 ? { ...d, included: false } : d)));
             effect = 'Order non-prioritas dikeluarkan dari batch klaim';
         } else if (gate === 'B') {
             setSkus((prev) =>
@@ -387,19 +375,16 @@ export default function Welcome({ laravelVersion }: Props) {
             effect = 'Draf kertas kerja ditandai untuk verifikasi e-Bupot tambahan';
         }
 
-        setReplanNotes((prev) => [
-            { id: `${gate}-${prev.length + 1}`, gate, reason, effect },
-            ...prev,
-        ]);
+        setReplanNotes((prev) => [{ id: `${gate}-${prev.length + 1}`, gate, reason, effect }, ...prev]);
     };
 
     return (
         <>
             <Head title="KawalCair — AI Agent Forensik Payout, Pajak PMK 37/2025 & Proteksi Margin" />
 
-            <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+            <div className="min-h-screen bg-slate-50 text-slate-900">
                 {/* Sticky Top Navigation */}
-                <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+                <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
                     <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
                         <div className="flex items-center gap-3">
                             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-teal-700 via-teal-600 to-indigo-600 text-sm font-extrabold text-white shadow-sm">
@@ -408,14 +393,14 @@ export default function Welcome({ laravelVersion }: Props) {
                             <div>
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h1 className="text-lg font-extrabold tracking-tight">KawalCair</h1>
-                                    <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+                                    <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
                                         Neuro-Symbolic AI Agent
                                     </span>
-                                    <span className="hidden rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 sm:inline-block dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                                    <span className="hidden rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 sm:inline-block">
                                         Laravel Rust v{laravelVersion}
                                     </span>
                                 </div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                <p className="text-xs text-slate-500">
                                     “Setiap rupiah potongan diaudit agen, setiap keputusan uang dikunci manusia.”
                                 </p>
                             </div>
@@ -423,7 +408,7 @@ export default function Welcome({ laravelVersion }: Props) {
 
                         {/* Demo State Switcher */}
                         <div
-                            className="flex items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-slate-100 p-1 text-xs dark:border-slate-800 dark:bg-slate-950"
+                            className="flex items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-slate-100 p-1 text-xs"
                             role="tablist"
                             aria-label="Mode Simulasi Tampilan"
                         >
@@ -441,8 +426,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                     onClick={() => handleSwitchMode(key)}
                                     className={`cursor-pointer rounded-full px-3 py-1.5 font-semibold whitespace-nowrap transition ${
                                         mode === key
-                                            ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white'
-                                            : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                                            ? 'bg-white text-slate-900 shadow-xs'
+                                            : 'text-slate-600 hover:text-slate-900'
                                     }`}
                                 >
                                     {label}
@@ -454,17 +439,18 @@ export default function Welcome({ laravelVersion }: Props) {
 
                 <main className="mx-auto max-w-7xl space-y-5 px-4 py-5 pb-14 sm:px-6">
                     {/* AREA 1: Command Center & Multi-Channel Settlement Ingestion */}
-                    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+                    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
                             <div>
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h2 className="text-base font-bold">Pusat Komando Audit Multi-Marketplace</h2>
-                                    <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
+                                    <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
                                         {MERCHANT_INFO.name} · {MERCHANT_INFO.period}
                                     </span>
                                 </div>
-                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                    Unggah CSV/XLSX settlement Shopee, TikTok Shop, Tokopedia &amp; e-Bupot Coretax, atau muat sampel 450 order.
+                                <p className="mt-0.5 text-xs text-slate-500">
+                                    Unggah CSV/XLSX settlement Shopee, TikTok Shop, Tokopedia &amp; e-Bupot Coretax,
+                                    atau muat sampel 450 order.
                                 </p>
                             </div>
 
@@ -476,11 +462,11 @@ export default function Welcome({ laravelVersion }: Props) {
                                         setFiles(INITIAL_SAMPLE_FILES);
                                         if (mode === 'empty') startAgentSimulation();
                                     }}
-                                    className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                                    className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
                                 >
                                     Load Sample Settlement (3 Toko · 450 Order)
                                 </button>
-                                <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+                                <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50">
                                     Pilih CSV/XLSX
                                     <input
                                         type="file"
@@ -498,8 +484,8 @@ export default function Welcome({ laravelVersion }: Props) {
                             <div
                                 className={`flex flex-col justify-between gap-3 rounded-xl border p-4 lg:col-span-5 ${
                                     filesLoaded
-                                        ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-500/30 dark:bg-emerald-500/10'
-                                        : 'border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950'
+                                        ? 'border-emerald-200 bg-emerald-50/60'
+                                        : 'border-dashed border-slate-300 bg-slate-50'
                                 }`}
                             >
                                 <div className="flex items-start justify-between gap-2">
@@ -509,7 +495,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                                 ? `${files.length} Berkas Settlement & Pajak Siap Diaudit`
                                                 : 'Belum Ada Berkas Settlement Dimuat'}
                                         </p>
-                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                        <p className="mt-0.5 text-xs text-slate-500">
                                             {filesLoaded
                                                 ? 'Skema kolom lintas marketplace otomatis dipetakan ke tabel kanonik.'
                                                 : 'Klik tombol Load Sample Settlement di atas untuk memulai simulasi.'}
@@ -518,8 +504,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                     <span
                                         className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
                                             filesLoaded
-                                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                                : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
+                                                ? 'bg-emerald-100 text-emerald-800'
+                                                : 'bg-amber-100 text-amber-800'
                                         }`}
                                     >
                                         {filesLoaded ? `${totalOrdersLoaded || 450} Order` : '0 Berkas'}
@@ -531,7 +517,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                         {files.map((file) => (
                                             <span
                                                 key={file.name}
-                                                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                                                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-800"
                                             >
                                                 <span className={`h-2 w-2 rounded-full ${file.dotColor}`} />
                                                 <span>{file.name}</span>
@@ -543,12 +529,12 @@ export default function Welcome({ laravelVersion }: Props) {
                             </div>
 
                             {/* Agent Natural Language Instruction Panel */}
-                            <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-7 dark:border-slate-800 dark:bg-slate-950">
+                            <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-7">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <label htmlFor="agent-prompt" className="text-xs font-bold">
                                         Instruksi Agen Tingkat Tinggi (Reasoning &amp; Task Decomposition)
                                     </label>
-                                    <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-800 dark:bg-teal-500/20 dark:text-teal-300">
+                                    <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-800">
                                         Deterministic Rust Math · Anti-Halusinasi Rupiah
                                     </span>
                                 </div>
@@ -558,7 +544,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                     rows={2}
                                     value={prompt}
                                     onChange={(e) => setPrompt(e.target.value)}
-                                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                                 />
 
                                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -568,7 +554,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                                 key={preset.label}
                                                 type="button"
                                                 onClick={() => setPrompt(preset.text)}
-                                                className="cursor-pointer rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                                                className="cursor-pointer rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-teal-600 hover:text-teal-700"
                                             >
                                                 {preset.label}
                                             </button>
@@ -589,7 +575,7 @@ export default function Welcome({ laravelVersion }: Props) {
 
                     {/* AREA 2: 4 Forensic KPI Cards */}
                     <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 bg-white p-4 shadow-xs dark:border-slate-800 dark:border-t-rose-500 dark:bg-slate-900">
+                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 bg-white p-4 shadow-xs">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-bold tracking-wide text-slate-500 uppercase">
                                     Total Selisih Payout
@@ -597,8 +583,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                 <span
                                     className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                                         gates.A.status === 'approved'
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                            : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
+                                            ? 'bg-emerald-100 text-emerald-800'
+                                            : 'bg-rose-100 text-rose-700'
                                     }`}
                                 >
                                     {gates.A.status === 'approved' ? 'Banding Terkirim' : '3 Klaim < 48j SLA'}
@@ -609,17 +595,17 @@ export default function Welcome({ laravelVersion }: Props) {
                                     ? 'Rp0'
                                     : formatRp(selectedClaimTotal)}
                             </p>
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            <p className="mt-1 text-xs text-slate-500">
                                 14 transaksi bermasalah ({selectedDisputes.length} grup klaim aktif)
                             </p>
                         </article>
 
-                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-indigo-600 bg-white p-4 shadow-xs dark:border-slate-800 dark:border-t-indigo-500 dark:bg-slate-900">
+                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-indigo-600 bg-white p-4 shadow-xs">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-bold tracking-wide text-slate-500 uppercase">
                                     Selisih Pajak PPh 22
                                 </span>
-                                <span className="rounded-full bg-indigo-100 px-2 py-0.5 font-mono text-[11px] font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                                <span className="rounded-full bg-indigo-100 px-2 py-0.5 font-mono text-[11px] font-bold text-indigo-700">
                                     PMK 37/2025 · 0,5%
                                 </span>
                             </div>
@@ -628,17 +614,17 @@ export default function Welcome({ laravelVersion }: Props) {
                                     ? 'Rp0'
                                     : formatRp(TAX_AUDIT_SUMMARY.overDeductedDiff)}
                             </p>
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            <p className="mt-1 text-xs text-slate-500">
                                 Lebih potong pada 38 order (voucher toko masuk DPP)
                             </p>
                         </article>
 
-                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 bg-white p-4 shadow-xs dark:border-slate-800 dark:border-t-amber-400 dark:bg-slate-900">
+                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 bg-white p-4 shadow-xs">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-bold tracking-wide text-slate-500 uppercase">
                                     Tracker Omzet Tahunan
                                 </span>
-                                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
                                     93,6% · Peringatan
                                 </span>
                             </div>
@@ -646,7 +632,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                 {mode === 'empty' || (mode === 'running' && runningStep < 3) ? 'Rp0' : 'Rp468 jt'}{' '}
                                 <span className="text-xs font-normal text-slate-500">/ Rp500 jt</span>
                             </p>
-                            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
                                 <div
                                     className="h-full rounded-full bg-linear-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-500"
                                     style={{
@@ -657,17 +643,17 @@ export default function Welcome({ laravelVersion }: Props) {
                                     }}
                                 />
                             </div>
-                            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                            <p className="mt-1.5 text-xs text-slate-500">
                                 Sisa kuota bebas PPh 22 WP OP: Rp32,0 jt lintas 3 toko
                             </p>
                         </article>
 
-                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-rose-500 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+                        <article className="rounded-2xl border border-slate-200 border-t-4 border-t-rose-500 bg-white p-4 shadow-xs">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-bold tracking-wide text-slate-500 uppercase">
                                     SKU Rugi (Bleeding)
                                 </span>
-                                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+                                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
                                     Retur COD 18%
                                 </span>
                             </div>
@@ -675,14 +661,14 @@ export default function Welcome({ laravelVersion }: Props) {
                                 {mode === 'empty' || (mode === 'running' && runningStep < 4) ? (
                                     '0 SKU'
                                 ) : gates.B.status === 'approved' ? (
-                                    <span className="text-emerald-600 dark:text-emerald-400">2 SKU (Aman)</span>
+                                    <span className="text-emerald-600">2 SKU (Aman)</span>
                                 ) : (
                                     <span>
                                         2 SKU <span className="text-base text-rose-600">(-Rp1.320.000)</span>
                                     </span>
                                 )}
                             </p>
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            <p className="mt-1 text-xs text-slate-500">
                                 Omzet kotor Rp24,0 jt namun margin bersih negatif
                             </p>
                         </article>
@@ -693,8 +679,8 @@ export default function Welcome({ laravelVersion }: Props) {
                         {/* AREA 4: 3 Human-in-the-Loop Financial & Legal Gates */}
                         <div className="space-y-5 lg:col-span-7">
                             {/* GATE A */}
-                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
                                     <div>
                                         <div className="flex flex-wrap items-center gap-2">
                                             <h3 className="text-sm font-bold">
@@ -702,23 +688,24 @@ export default function Welcome({ laravelVersion }: Props) {
                                             </h3>
                                             <GateBadge status={gates.A.status} />
                                         </div>
-                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                            Centang transaksi yang diajukan klaim. Agen menyusun bukti resi &amp; mutasi secara deterministik.
+                                        <p className="mt-0.5 text-xs text-slate-500">
+                                            Centang transaksi yang diajukan klaim. Agen menyusun bukti resi &amp; mutasi
+                                            secara deterministik.
                                         </p>
                                     </div>
                                     <div className="text-right">
                                         <span className="block text-[11px] text-slate-500">Nilai Klaim Terpilih</span>
-                                        <strong className="font-mono text-base text-teal-700 dark:text-teal-400">
+                                        <strong className="font-mono text-base text-teal-700">
                                             {formatRp(selectedClaimTotal)}
                                         </strong>
                                     </div>
                                 </div>
 
                                 <div className="space-y-4 p-5">
-                                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                                    <div className="overflow-x-auto rounded-xl border border-slate-200">
                                         <table className="w-full border-collapse text-xs">
                                             <thead>
-                                                <tr className="border-b border-slate-200 bg-slate-50 text-left text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                                                <tr className="border-b border-slate-200 bg-slate-50 text-left text-slate-600">
                                                     <th className="px-3 py-2.5">Ikut</th>
                                                     <th className="px-3 py-2.5">Order / Channel</th>
                                                     <th className="px-3 py-2.5">Temuan Forensik &amp; Bukti</th>
@@ -730,7 +717,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                                 {disputes.map((item) => (
                                                     <tr
                                                         key={item.id}
-                                                        className={`border-b border-slate-100 last:border-none dark:border-slate-800 ${
+                                                        className={`border-b border-slate-100 last:border-none ${
                                                             item.included ? '' : 'line-through opacity-45'
                                                         }`}
                                                     >
@@ -758,8 +745,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                                             <span
                                                                 className={`rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ${
                                                                     item.urgent
-                                                                        ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
-                                                                        : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
+                                                                        ? 'bg-rose-100 text-rose-700'
+                                                                        : 'bg-amber-100 text-amber-800'
                                                                 }`}
                                                             >
                                                                 {item.slaText}
@@ -783,7 +770,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                         />
                                     )}
 
-                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs dark:border-slate-800">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs">
                                         <span className="font-mono text-slate-500">
                                             {gates.A.token
                                                 ? `Token ${gates.A.token} tervalidasi`
@@ -793,16 +780,14 @@ export default function Welcome({ laravelVersion }: Props) {
                                             <button
                                                 type="button"
                                                 onClick={() => setShowPdfModal(true)}
-                                                className="cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 font-bold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                                                className="cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 font-bold hover:bg-slate-50"
                                             >
                                                 Pratinjau PDF
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() =>
-                                                    setOpenRejectGate(openRejectGate === 'A' ? null : 'A')
-                                                }
-                                                className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
+                                                onClick={() => setOpenRejectGate(openRejectGate === 'A' ? null : 'A')}
+                                                className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700"
                                             >
                                                 Reject
                                             </button>
@@ -826,8 +811,8 @@ export default function Welcome({ laravelVersion }: Props) {
                             </section>
 
                             {/* GATE B */}
-                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
                                     <div>
                                         <div className="flex flex-wrap items-center gap-2">
                                             <h3 className="text-sm font-bold">
@@ -835,15 +820,16 @@ export default function Welcome({ laravelVersion }: Props) {
                                             </h3>
                                             <GateBadge status={gates.B.status} />
                                         </div>
-                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                            Sesuaikan harga jual baru atau aktifkan Pause COD pada zona retur &gt;15% sebelum disimpan.
+                                        <p className="mt-0.5 text-xs text-slate-500">
+                                            Sesuaikan harga jual baru atau aktifkan Pause COD pada zona retur &gt;15%
+                                            sebelum disimpan.
                                         </p>
                                     </div>
                                     <div className="text-right">
                                         <span className="block text-[11px] text-slate-500">
                                             Proyeksi Pemulihan Laba
                                         </span>
-                                        <strong className="font-mono text-base text-emerald-600 dark:text-emerald-400">
+                                        <strong className="font-mono text-base text-emerald-600">
                                             {formatRp(projectedMonthlyGain, true)}/bln
                                         </strong>
                                     </div>
@@ -852,23 +838,17 @@ export default function Welcome({ laravelVersion }: Props) {
                                 <div className="space-y-4 p-5">
                                     {skus.map((sku) => {
                                         const oldMetrics = computeSkuMetrics(sku, sku.oldPrice, false);
-                                        const newMetrics = computeSkuMetrics(
-                                            sku,
-                                            sku.draftPrice,
-                                            sku.pauseHighRiskCod,
-                                        );
+                                        const newMetrics = computeSkuMetrics(sku, sku.draftPrice, sku.pauseHighRiskCod);
 
                                         return (
                                             <div
                                                 key={sku.id}
-                                                className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950"
+                                                className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
                                             >
                                                 <div className="flex flex-wrap items-start justify-between gap-2">
                                                     <div>
                                                         <p className="text-sm font-bold">
-                                                            <span className="font-mono text-indigo-600 dark:text-indigo-400">
-                                                                {sku.id}
-                                                            </span>{' '}
+                                                            <span className="font-mono text-indigo-600">{sku.id}</span>{' '}
                                                             · {sku.name}
                                                         </p>
                                                         <p className="text-xs text-slate-500">
@@ -877,13 +857,13 @@ export default function Welcome({ laravelVersion }: Props) {
                                                             {Math.round(sku.feeRate * 100)}%
                                                         </p>
                                                     </div>
-                                                    <span className="rounded-full bg-rose-100 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+                                                    <span className="rounded-full bg-rose-100 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-700">
                                                         Lama: {formatRp(oldMetrics.monthlyProfit)}/bln (
                                                         {oldMetrics.marginPct}%)
                                                     </span>
                                                 </div>
 
-                                                <div className="grid grid-cols-1 items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900">
+                                                <div className="grid grid-cols-1 items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:grid-cols-3">
                                                     <div>
                                                         <span className="mb-1 block text-[11px] font-semibold text-slate-500">
                                                             Harga Lama → Baru (Rp)
@@ -898,10 +878,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                                                 min={50000}
                                                                 disabled={gates.B.status === 'approved'}
                                                                 value={sku.draftPrice}
-                                                                onChange={(e) =>
-                                                                    updateSkuPrice(sku.id, e.target.value)
-                                                                }
-                                                                className="w-full rounded-md border border-slate-300 px-2 py-1 font-mono text-xs font-bold dark:border-slate-700 dark:bg-slate-950"
+                                                                onChange={(e) => updateSkuPrice(sku.id, e.target.value)}
+                                                                className="w-full rounded-md border border-slate-300 px-2 py-1 font-mono text-xs font-bold"
                                                             />
                                                         </div>
                                                     </div>
@@ -928,8 +906,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                                         <div
                                                             className={`font-mono text-sm font-extrabold ${
                                                                 newMetrics.monthlyProfit >= 0
-                                                                    ? 'text-emerald-600 dark:text-emerald-400'
-                                                                    : 'text-rose-600 dark:text-rose-400'
+                                                                    ? 'text-emerald-600'
+                                                                    : 'text-rose-600'
                                                             }`}
                                                         >
                                                             {formatRp(newMetrics.monthlyProfit, true)}/bln (
@@ -950,7 +928,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                         />
                                     )}
 
-                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs dark:border-slate-800">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs">
                                         <span className="font-mono text-slate-500">
                                             {gates.B.token
                                                 ? `Token ${gates.B.token} tersimpan`
@@ -961,16 +939,14 @@ export default function Welcome({ laravelVersion }: Props) {
                                                 type="button"
                                                 disabled={gates.B.status === 'approved'}
                                                 onClick={resetSkuRecommendations}
-                                                className="cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 font-bold hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                                                className="cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 font-bold hover:bg-slate-50 disabled:opacity-50"
                                             >
                                                 Reset
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() =>
-                                                    setOpenRejectGate(openRejectGate === 'B' ? null : 'B')
-                                                }
-                                                className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
+                                                onClick={() => setOpenRejectGate(openRejectGate === 'B' ? null : 'B')}
+                                                className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700"
                                             >
                                                 Reject
                                             </button>
@@ -990,8 +966,8 @@ export default function Welcome({ laravelVersion }: Props) {
                             </section>
 
                             {/* GATE C */}
-                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
                                     <div>
                                         <div className="flex flex-wrap items-center gap-2">
                                             <h3 className="text-sm font-bold">
@@ -999,18 +975,19 @@ export default function Welcome({ laravelVersion }: Props) {
                                             </h3>
                                             <GateBadge status={gates.C.status} />
                                         </div>
-                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                            Audit deterministik PPh 22 (0,5% efektif 1 Okt 2026): mengeluarkan voucher toko dari DPP.
+                                        <p className="mt-0.5 text-xs text-slate-500">
+                                            Audit deterministik PPh 22 (0,5% efektif 1 Okt 2026): mengeluarkan voucher
+                                            toko dari DPP.
                                         </p>
                                     </div>
-                                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700">
                                         {TAX_AUDIT_SUMMARY.affectedOrders} Order Terdampak
                                     </span>
                                 </div>
 
                                 <div className="space-y-4 p-5">
                                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950">
+                                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                                             <p className="text-xs text-slate-500">Dipotong Platform (e-Bupot)</p>
                                             <p className="mt-1 font-mono text-lg font-extrabold">
                                                 {formatRp(TAX_AUDIT_SUMMARY.pphDeductedByPlatform)}
@@ -1019,33 +996,33 @@ export default function Welcome({ laravelVersion }: Props) {
                                                 DPP Bruto: {formatRp(TAX_AUDIT_SUMMARY.grossDppReportedByPlatform)}
                                             </span>
                                         </div>
-                                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950">
+                                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                                             <p className="text-xs text-slate-500">Seharusnya (DPP Neto)</p>
-                                            <p className="mt-1 font-mono text-lg font-extrabold text-emerald-600 dark:text-emerald-400">
+                                            <p className="mt-1 font-mono text-lg font-extrabold text-emerald-600">
                                                 {formatRp(TAX_AUDIT_SUMMARY.pphExpectedDeterministic)}
                                             </p>
                                             <span className="text-[11px] text-slate-400">
                                                 DPP Neto: {formatRp(TAX_AUDIT_SUMMARY.correctNetDpp)}
                                             </span>
                                         </div>
-                                        <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 dark:border-indigo-500/30 dark:bg-indigo-500/10">
-                                            <p className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                                                Selisih Lebih Potong
-                                            </p>
-                                            <p className="mt-1 font-mono text-lg font-extrabold text-indigo-700 dark:text-indigo-300">
+                                        <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5">
+                                            <p className="text-xs font-bold text-indigo-700">Selisih Lebih Potong</p>
+                                            <p className="mt-1 font-mono text-lg font-extrabold text-indigo-700">
                                                 {formatRp(TAX_AUDIT_SUMMARY.overDeductedDiff)}
                                             </p>
-                                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                            <span className="text-[11px] text-slate-500">
                                                 Siap ekspor ke CSV Coretax
                                             </span>
                                         </div>
                                     </div>
 
-                                    <div className="rounded-lg border-l-4 border-l-indigo-600 bg-slate-100 p-3 text-xs text-slate-600 dark:bg-slate-950 dark:text-slate-400">
+                                    <div className="rounded-lg border-l-4 border-l-indigo-600 bg-slate-100 p-3 text-xs text-slate-600">
                                         <strong>Catatan Kepatuhan WP OP:</strong> Akumulasi omzet lintas 3 toko saat ini{' '}
-                                        <strong>Rp468.000.000 (93,6%)</strong> mendekati ambang bebas PPh 22 Rp500 juta/tahun.{' '}
+                                        <strong>Rp468.000.000 (93,6%)</strong> mendekati ambang bebas PPh 22 Rp500
+                                        juta/tahun.{' '}
                                         <em>
-                                            Membantu rekonsiliasi internal Coretax, bukan pengganti konsultan pajak resmi.
+                                            Membantu rekonsiliasi internal Coretax, bukan pengganti konsultan pajak
+                                            resmi.
                                         </em>
                                     </div>
 
@@ -1058,7 +1035,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                         />
                                     )}
 
-                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs dark:border-slate-800">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs">
                                         <span className="font-mono text-slate-500">
                                             {gates.C.token
                                                 ? `Token ${gates.C.token} terkunci`
@@ -1067,10 +1044,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                         <div className="flex flex-wrap gap-2">
                                             <button
                                                 type="button"
-                                                onClick={() =>
-                                                    setOpenRejectGate(openRejectGate === 'C' ? null : 'C')
-                                                }
-                                                className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
+                                                onClick={() => setOpenRejectGate(openRejectGate === 'C' ? null : 'C')}
+                                                className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 font-bold text-rose-700"
                                             >
                                                 Reject
                                             </button>
@@ -1161,9 +1136,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                                         {isDone ? '[✓]' : isRunning ? '[↻]' : '[·]'}
                                                     </span>
                                                     <div>
-                                                        <div className="font-mono font-bold text-white">
-                                                            {tool.fn}
-                                                        </div>
+                                                        <div className="font-mono font-bold text-white">{tool.fn}</div>
                                                         <div className="mt-0.5 text-slate-400">
                                                             {mode === 'empty'
                                                                 ? 'Menunggu instruksi audit...'
@@ -1285,15 +1258,15 @@ export default function Welcome({ laravelVersion }: Props) {
                             </section>
 
                             {/* Immutable Audit Logs */}
-                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                                <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+                            <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+                                <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
                                     <div>
                                         <h3 className="text-sm font-bold">Immutable Audit Logs</h3>
                                         <p className="text-xs text-slate-500">
                                             Jejak otorisasi manusia &amp; token eksekusi backend
                                         </p>
                                     </div>
-                                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700">
                                         {auditLogs.length} Log
                                     </span>
                                 </div>
@@ -1301,13 +1274,14 @@ export default function Welcome({ laravelVersion }: Props) {
                                 <div className="space-y-2.5 p-4 text-xs">
                                     {auditLogs.length === 0 ? (
                                         <p className="py-3 text-center text-slate-500">
-                                            Belum ada aksi finansial yang dieksekusi. Klik <strong>Approve</strong> pada salah satu Gate HITL.
+                                            Belum ada aksi finansial yang dieksekusi. Klik <strong>Approve</strong> pada
+                                            salah satu Gate HITL.
                                         </p>
                                     ) : (
                                         auditLogs.map((log) => (
                                             <div
                                                 key={log.id}
-                                                className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950"
+                                                className="rounded-xl border border-slate-200 bg-slate-50 p-3"
                                             >
                                                 <div className="flex items-center justify-between gap-2 font-bold">
                                                     <span>{log.action}</span>
@@ -1315,12 +1289,8 @@ export default function Welcome({ laravelVersion }: Props) {
                                                         {log.time}
                                                     </span>
                                                 </div>
-                                                <div className="mt-1 font-mono text-teal-700 dark:text-teal-400">
-                                                    token: {log.token}
-                                                </div>
-                                                <div className="mt-1 text-slate-600 dark:text-slate-400">
-                                                    {log.summary}
-                                                </div>
+                                                <div className="mt-1 font-mono text-teal-700">token: {log.token}</div>
+                                                <div className="mt-1 text-slate-600">{log.summary}</div>
                                             </div>
                                         ))
                                     )}
@@ -1337,8 +1307,8 @@ export default function Welcome({ laravelVersion }: Props) {
                         role="dialog"
                         aria-modal="true"
                     >
-                        <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+                        <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
+                            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                                 <div>
                                     <h3 className="text-sm font-bold">
                                         Pratinjau Berkas Banding Klaim (PDF Dispute Pack)
@@ -1350,14 +1320,14 @@ export default function Welcome({ laravelVersion }: Props) {
                                 <button
                                     type="button"
                                     onClick={() => setShowPdfModal(false)}
-                                    className="cursor-pointer rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold dark:border-slate-700"
+                                    className="cursor-pointer rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold"
                                 >
                                     Tutup
                                 </button>
                             </div>
 
                             <div className="space-y-4 p-5 text-xs">
-                                <div className="flex flex-wrap justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+                                <div className="flex flex-wrap justify-between gap-2 border-b border-slate-200 pb-3">
                                     <div>
                                         <p className="font-bold">BERKAS BANDING KLAIM PENCAIRAN MARKETPLACE</p>
                                         <p className="text-slate-500">
@@ -1366,16 +1336,16 @@ export default function Welcome({ laravelVersion }: Props) {
                                     </div>
                                     <div className="text-right font-mono">
                                         <div>ID: DSP-202612-KC01</div>
-                                        <div className="font-bold text-teal-700 dark:text-teal-400">
+                                        <div className="font-bold text-teal-700">
                                             Total: {formatRp(selectedClaimTotal)}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                                <div className="overflow-x-auto rounded-xl border border-slate-200">
                                     <table className="w-full border-collapse">
                                         <thead>
-                                            <tr className="border-b border-slate-200 bg-slate-50 text-left dark:border-slate-800 dark:bg-slate-950">
+                                            <tr className="border-b border-slate-200 bg-slate-50 text-left">
                                                 <th className="px-3 py-2">Order</th>
                                                 <th className="px-3 py-2">Channel</th>
                                                 <th className="px-3 py-2">Temuan &amp; Bukti</th>
@@ -1386,7 +1356,7 @@ export default function Welcome({ laravelVersion }: Props) {
                                             {selectedDisputes.map((item) => (
                                                 <tr
                                                     key={item.id}
-                                                    className="border-b border-slate-100 last:border-none dark:border-slate-800"
+                                                    className="border-b border-slate-100 last:border-none"
                                                 >
                                                     <td className="px-3 py-2 font-mono">{item.orderCode}</td>
                                                     <td className="px-3 py-2">{item.channel}</td>
@@ -1424,7 +1394,7 @@ export default function Welcome({ laravelVersion }: Props) {
 function GateBadge({ status }: { status: GateStatus }) {
     if (status === 'approved') {
         return (
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
                 APPROVED
             </span>
         );
@@ -1432,14 +1402,14 @@ function GateBadge({ status }: { status: GateStatus }) {
 
     if (status === 'rejected') {
         return (
-            <span className="rounded-full bg-rose-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+            <span className="rounded-full bg-rose-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-rose-700">
                 REJECTED · RE-PLAN
             </span>
         );
     }
 
     return (
-        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-800">
             AWAITING_APPROVAL
         </span>
     );
@@ -1457,8 +1427,8 @@ function RejectBox({
     onSubmit: () => void;
 }) {
     return (
-        <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs dark:border-rose-500/30 dark:bg-rose-500/10">
-            <p className="font-bold text-rose-700 dark:text-rose-300">
+        <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs">
+            <p className="font-bold text-rose-700">
                 Alasan Penolakan / Instruksi Koreksi ke Agen (Memicu Re-Planning):
             </p>
             <div className="flex flex-wrap gap-2">
@@ -1467,7 +1437,7 @@ function RejectBox({
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     placeholder={placeholder}
-                    className="grow rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs dark:border-rose-500/40 dark:bg-slate-900"
+                    className="grow rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs"
                 />
                 <button
                     type="button"

@@ -65,10 +65,12 @@ dependencies = [
 name = "ai_tolong_buatkan"
 version = "0.1.0"
 dependencies = [
+ "hex",
  "laravel-rust",
  "mimalloc",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "thiserror",
  "tokio",
  "tracing",

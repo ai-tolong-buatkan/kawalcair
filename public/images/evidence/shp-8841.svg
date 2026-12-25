@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#243344"/>
+  <rect x="28" y="28" width="584" height="304" rx="14" fill="#2F4156" stroke="#C8D9E6" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="52" y="54" width="136" height="28" rx="14" fill="#EE4D2D" fill-opacity="0.22" stroke="#EE4D2D" stroke-opacity="0.55"/>
+  <text x="120" y="73" text-anchor="middle" fill="#F5EFEB" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">SHOPEE</text>
+  <text x="588" y="73" text-anchor="end" fill="#C8D9E6" font-family="JetBrains Mono, monospace" font-size="13">SHA-256 VERIFIED</text>
+  <rect x="52" y="108" width="210" height="168" rx="10" fill="#16202B" stroke="#C8D9E6" stroke-opacity="0.25"/>
+  <path d="M108 168 L157 142 L206 168 L206 226 L157 252 L108 226 Z" fill="#567C8D" fill-opacity="0.45" stroke="#C8D9E6" stroke-width="2"/>
+  <line x1="157" y1="142" x2="157" y2="252" stroke="#C8D9E6" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="157" y="266" text-anchor="middle" fill="#C8D9E6" font-family="JetBrains Mono, monospace" font-size="12">1,42 KG AKTUAL</text>
+  <text x="292" y="140" fill="#F5EFEB" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="700">#SHP-2612-8841</text>
+  <text x="292" y="172" fill="#C8D9E6" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Foto Timbangan &amp; Resi Packing</text>
+  <text x="292" y="206" fill="#F2D199" font-family="JetBrains Mono, monospace" font-size="15">Selisih Berat: +0,58 kg</text>
+  <text x="292" y="236" fill="#A7DBD0" font-family="JetBrains Mono, monospace" font-size="13">Klaim: Rp 284.000</text>
+  <text x="292" y="268" fill="#C8D9E6" fill-opacity="0.8" font-family="JetBrains Mono, monospace" font-size="12">Hash: a39f...71c2</text>
+</svg>

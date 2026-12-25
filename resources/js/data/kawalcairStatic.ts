@@ -1,9 +1,9 @@
 export type ChannelFilter = 'all' | 'shopee' | 'tiktok' | 'tokopedia';
 
 export const LOGIN_PREVIEW_CHANNELS = [
-    { name: 'Shopee', share: '48%', widthClass: 'w-[48%]', barClass: 'bg-brand-sky' },
-    { name: 'TikTok Shop', share: '34%', widthClass: 'w-[34%]', barClass: 'bg-brand-teal' },
-    { name: 'Tokopedia', share: '18%', widthClass: 'w-[18%]', barClass: 'bg-brand-beige/70' },
+    { name: 'Shopee', share: '48%', widthClass: 'w-[48%]', barClass: 'bg-[#C4B5FD]' },
+    { name: 'TikTok Shop', share: '34%', widthClass: 'w-[34%]', barClass: 'bg-[#E8DCC4]' },
+    { name: 'Tokopedia', share: '18%', widthClass: 'w-[18%]', barClass: 'bg-[#E8DCC4]/55' },
 ] as const;
 
 export const SANDBOX_ROLE_CHIPS = ['Owner', 'Admin', 'Gudang', 'Akuntan'] as const;
@@ -84,8 +84,7 @@ export const INGEST_EVIDENCE_ITEMS = [
         weight: '1,42 kg',
         description: 'Shopee · Klaim selisih berat +0,58 kg',
         hash: 'SHA-256: a39f...71c2',
-        imageUrl:
-            'https://lh3.googleusercontent.com/aida/ALJJyrBU-MMaLQztS2k-4B9E1gZWdb_62zfxSTOFNtCJM5W3Uy4CAATqQmuVqDQRQWGbiqAEXmdrGq-RwVrFLl9HGP_kewDv3YCQpmqd30IbDTOIw_v5841rv71C6xvSDkVei78O98loRFWUagb6iUDM7dW0lsL44YJjyzJI32OdFaqzWsvNEJeNLLo-OHrdsk07ij_9ctUmSAnWYnYoBM7_Ly_Et1dk1bVtq6KdV4xEdKpS0yaS2NDLZ1H3BSkBkw',
+        imageUrl: '/images/evidence/shp-8841.svg',
         alt: 'Bukti packing dan timbangan order Shopee #SHP-2612-8841',
     },
     {
@@ -93,8 +92,7 @@ export const INGEST_EVIDENCE_ITEMS = [
         weight: '0,85 kg',
         description: 'TikTok Shop · Klaim COD retur utuh',
         hash: 'SHA-256: d91b...04e8',
-        imageUrl:
-            'https://lh3.googleusercontent.com/aida/ALJJyrAh88GxlCTFeQ8gXxpW6RfP3XWMMz7wic220zwW4E5cD7n-ZFEAYJ-WALOImdMis8t3sZIi96dgOxrjxP8hIUl4ToSMco8Q98dPvfgeHuQOVg3VRr0hI0oQTwyeBU1k7BTRGSEpLKGNVTEApGb0lTpmsEntmIq3u8yuJfaWZF9dCxAXpOp7jyyx-Wx4jyFDl3nrztSAt2KB4np7-dIRbys2J2BcVeT2DPkOZLsvmuvcMfy179pXFWJZGXARxA',
+        imageUrl: '/images/evidence/tik-3092.svg',
         alt: 'Bukti packing dan timbangan order TikTok Shop #TIK-2612-3092',
     },
     {
@@ -102,8 +100,7 @@ export const INGEST_EVIDENCE_ITEMS = [
         weight: '2,10 kg',
         description: 'Tokopedia · Klaim selisih ongkir',
         hash: 'SHA-256: 7c2e...99b1',
-        imageUrl:
-            'https://lh3.googleusercontent.com/aida/ALJJyrBxE_ysTtRwiyB_5Twd4Uhk3URqvARq-tmGdzO39qNab5-U0CcR2rjWTFI1D60ZMifXmf2TLOxcQDWfu069VFbCW83YwIeWdCSQHG6jIv0LdkN6dSHeLmlOAwhEulKZ9u5aV8PF5y86sKHIYitd_nNjP6zV74ariqHCxR6OvJSsnCiF_pfCu2AnJehuuZOI3hRlLs2iL0F45YXfzcsvcaWds6BRFgXIcZoPorJQV-Uom7CNvNGML7shHnuFhw',
+        imageUrl: '/images/evidence/tkp-1174.svg',
         alt: 'Bukti packing dan timbangan order Tokopedia #TKP-2612-1174',
     },
 ] as const;

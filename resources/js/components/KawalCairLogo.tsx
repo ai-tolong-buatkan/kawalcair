@@ -2,58 +2,60 @@ interface KawalCairLogoProps {
     variant?: 'on-dark' | 'adaptive';
 }
 
+const SHIELD_PATH =
+    'M32 4.5L53.5 12.6C55.2 13.2 56.3 14.8 56.3 16.6V31.2C56.3 45.6 46 55.2 33.4 59.3C32.5 59.6 31.5 59.6 30.6 59.3C18 55.2 7.7 45.6 7.7 31.2V16.6C7.7 14.8 8.8 13.2 10.5 12.6L32 4.5Z';
+const UPPER_WAVE_PATH = 'M16.5 31.2C21.5 25 27.2 25 32 30C36.8 35 42.3 34.2 47.5 24.4';
+const LOWER_WAVE_PATH = 'M18.8 41.4C23.4 36 28.5 36 32.8 40.2C37.1 44.4 42 43.4 46 35.4';
+
 export function KawalCairLogo({ variant = 'adaptive' }: KawalCairLogoProps) {
     if (variant === 'on-dark') {
         return (
-            <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-md border border-brand-beige/25 bg-brand-white/10 flex items-center justify-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path
-                            d="M12 2.5L4.5 5.8V11.6C4.5 16.4 7.7 20.8 12 22C16.3 20.8 19.5 16.4 19.5 11.6V5.8L12 2.5Z"
-                            stroke="#F5EFEB"
-                            strokeWidth="1.6"
-                        />
-                        <path
-                            d="M7.5 12.2C9.2 10.5 10.8 10.5 12 12.2C13.2 13.9 14.8 13.9 16.5 12.2"
-                            stroke="#C8D9E6"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                        />
-                    </svg>
-                </div>
-                <span className="font-display text-headline-lg tracking-tight text-brand-beige">
-                    Kawal
-                    <span className="font-title text-headline-md font-semibold tracking-tight text-brand-sky">
-                        Cair
-                    </span>
+            <div className="flex items-center gap-2.5 shrink-0">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0">
+                    <path d={SHIELD_PATH} fill="#FAF8F3" />
+                    <path
+                        d={UPPER_WAVE_PATH}
+                        stroke="#1F3D2B"
+                        strokeWidth="6.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                    <path
+                        d={LOWER_WAVE_PATH}
+                        stroke="#7C3AED"
+                        strokeWidth="5.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                </svg>
+                <span className="font-display text-[19px] font-extrabold tracking-[0.04em] uppercase text-brand-alabaster leading-none">
+                    Kawal<span className="text-brand-purple-soft">Cair</span>
                 </span>
             </div>
         );
     }
 
     return (
-        <div className="flex items-center gap-2.5 px-1">
-            <div className="w-7 h-7 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                        d="M12 2.5L4.5 5.8V11.6C4.5 16.4 7.7 20.8 12 22C16.3 20.8 19.5 16.4 19.5 11.6V5.8L12 2.5Z"
-                        stroke="currentColor"
-                        className="text-brand-beige dark:text-brand-navy"
-                        strokeWidth="1.7"
-                    />
-                    <path
-                        d="M7.5 12.2C9.2 10.5 10.8 10.5 12 12.2C13.2 13.9 14.8 13.9 16.5 12.2"
-                        stroke="#C8D9E6"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                    />
-                </svg>
-            </div>
-            <span className="font-display text-headline-lg tracking-tight text-light-primary dark:text-dark-primary leading-none">
-                Kawal
-                <span className="font-title text-headline-md font-semibold text-light-secondary dark:text-dark-secondary">
-                    Cair
-                </span>
+        <div className="flex items-center gap-2.5 shrink-0">
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0">
+                <path d={SHIELD_PATH} className="fill-[#1F3D2B]" />
+                <path
+                    d={UPPER_WAVE_PATH}
+                    className="stroke-[#E8DCC4]"
+                    strokeWidth="6.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+                <path
+                    d={LOWER_WAVE_PATH}
+                    className="stroke-[#8B5CF6]"
+                    strokeWidth="5.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            </svg>
+            <span className="font-display text-[19px] font-extrabold tracking-[0.04em] uppercase text-light-primary leading-none">
+                Kawal<span className="text-light-secondary">Cair</span>
             </span>
         </div>
     );
