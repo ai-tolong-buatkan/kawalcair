@@ -69,70 +69,44 @@ export function LandingHeroPreviewSkeleton() {
             role="status"
             aria-live="polite"
             aria-busy="true"
-            className="rounded-[32px] bg-[#FAF8F3] credix-shadow overflow-hidden grid grid-cols-1 md:grid-cols-12"
+            className="rounded-[32px] bg-[#E8DCC4] credix-shadow overflow-hidden grid grid-cols-1 md:grid-cols-12 md:h-[510px]"
         >
             <span className="sr-only">Memuat pratinjau dataset sandbox...</span>
 
-            {/* Mock Left Sidebar Skeleton */}
-            <div className="hidden md:flex md:col-span-3 bg-[#E8DCC4]/65 border-r border-[#1F3D2B]/12 p-5 flex-col justify-between gap-6">
-                <div className="flex flex-col gap-5">
-                    <div className="flex items-center justify-between">
-                        <div className="h-[16px] w-[92px] rounded-full kc-skeleton" />
-                        <div className="h-[18px] w-[52px] rounded-full kc-skeleton-purple" />
-                    </div>
+            {/* Left Sidebar Skeleton matching AppShell.tsx */}
+            <div className="hidden md:flex md:col-span-3 bg-[#E8DCC4] p-4 flex-col justify-between gap-4">
+                <div className="flex flex-col gap-4">
+                    <div className="h-[26px] w-[142px] rounded-full kc-skeleton" />
                     <div className="flex flex-col gap-2">
-                        <div className="h-[36px] w-full rounded-full kc-skeleton" />
-                        <div className="h-[34px] w-[88%] rounded-full kc-skeleton" />
-                        <div className="h-[34px] w-[82%] rounded-full kc-skeleton" />
-                        <div className="h-[34px] w-[92%] rounded-full kc-skeleton" />
+                        <div className="h-[10px] w-[72px] rounded-full kc-skeleton" />
+                        <div className="h-[32px] w-full rounded-full kc-skeleton" />
+                        <div className="h-[28px] w-[88%] rounded-full kc-skeleton" />
+                        <div className="h-[28px] w-[90%] rounded-full kc-skeleton" />
+                        <div className="h-[28px] w-[94%] rounded-full kc-skeleton" />
+                    </div>
+                    <div className="flex flex-col gap-2 pt-2">
+                        <div className="h-[10px] w-[66px] rounded-full kc-skeleton" />
+                        <div className="h-[28px] w-[86%] rounded-full kc-skeleton" />
+                        <div className="h-[28px] w-[78%] rounded-full kc-skeleton" />
                     </div>
                 </div>
-                <div className="rounded-[18px] bg-[#1F3D2B] p-4 flex flex-col gap-2.5">
-                    <div className="h-[11px] w-[72px] rounded-full kc-skeleton-purple" />
-                    <div className="h-[24px] w-[66px] rounded-[8px] kc-skeleton-dark" />
-                    <div className="h-[6px] w-full rounded-full kc-skeleton-dark" />
+                <div className="flex flex-col gap-2">
+                    <div className="h-[24px] w-full rounded-full kc-skeleton-purple" />
+                    <div className="h-[30px] w-[85%] rounded-full kc-skeleton" />
                 </div>
             </div>
 
-            {/* Mock Right Main Skeleton */}
-            <div className="md:col-span-9 p-5 sm:p-7 flex flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-col gap-2">
-                        <div className="h-[12px] w-[184px] rounded-full kc-skeleton" />
-                        <div className="h-[32px] w-[228px] rounded-[10px] kc-skeleton" />
-                    </div>
-                    <div className="h-[40px] w-[256px] max-w-full rounded-full kc-skeleton" />
+            {/* Right Main Skeleton matching AppShell frame */}
+            <div className="md:col-span-9 bg-[#FAF8F3] md:m-2.5 md:ml-0 md:rounded-[24px] md:border md:border-[#1F3D2B]/10 p-4 sm:p-5 flex flex-col gap-3.5">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[#1F3D2B]/10">
+                    <div className="h-[14px] w-[156px] rounded-full kc-skeleton" />
+                    <div className="h-[28px] w-[124px] rounded-full kc-skeleton" />
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <div className="sm:col-span-6 rounded-[20px] bg-[#1F3D2B] p-4 min-h-[116px] flex flex-col justify-between">
-                        <div className="h-[11px] w-[112px] rounded-full kc-skeleton-purple" />
-                        <div className="h-[28px] w-[176px] rounded-[8px] kc-skeleton-dark" />
-                        <div className="h-[11px] w-[140px] rounded-full kc-skeleton-dark" />
-                    </div>
-                    <div className="sm:col-span-3 rounded-[20px] bg-[#E8DCC4]/55 p-4 min-h-[116px] flex flex-col justify-between">
-                        <div className="w-8 h-8 rounded-full kc-skeleton" />
-                        <div className="flex flex-col gap-1.5">
-                            <div className="h-[11px] w-[68px] rounded-full kc-skeleton" />
-                            <div className="h-[20px] w-[72px] rounded-[6px] kc-skeleton" />
-                        </div>
-                    </div>
-                    <div className="sm:col-span-3 rounded-[20px] bg-[#E8DCC4]/55 p-4 min-h-[116px] flex flex-col justify-between">
-                        <div className="w-8 h-8 rounded-full kc-skeleton-purple" />
-                        <div className="flex flex-col gap-1.5">
-                            <div className="h-[11px] w-[68px] rounded-full kc-skeleton" />
-                            <div className="h-[20px] w-[58px] rounded-[6px] kc-skeleton-purple" />
-                        </div>
-                    </div>
+                <div className="flex items-center justify-between gap-2">
+                    <div className="h-[22px] w-[240px] rounded-full kc-skeleton" />
+                    <div className="h-[28px] w-[210px] rounded-full kc-skeleton" />
                 </div>
-
-                <div className="rounded-[20px] bg-white border border-[#1F3D2B]/12 p-4">
-                    <div className="flex items-center justify-between mb-3">
-                        <div className="h-[14px] w-[156px] rounded-full kc-skeleton" />
-                        <div className="h-[22px] w-[112px] rounded-full kc-skeleton" />
-                    </div>
-                    <div className="h-[148px] sm:h-[176px] w-full rounded-[14px] kc-skeleton-purple" />
-                </div>
+                <LandingHeroBodySkeleton />
             </div>
         </div>
     );
@@ -140,36 +114,39 @@ export function LandingHeroPreviewSkeleton() {
 
 export function LandingHeroBodySkeleton() {
     return (
-        <div role="status" aria-live="polite" aria-busy="true" className="flex flex-col gap-5">
+        <div role="status" aria-live="polite" aria-busy="true" className="flex-1 flex flex-col gap-3 min-h-0">
             <span className="sr-only">Memuat data kanal...</span>
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <div className="sm:col-span-6 rounded-[20px] bg-[#1F3D2B] p-4 min-h-[116px] flex flex-col justify-between">
-                    <div className="h-[11px] w-[112px] rounded-full kc-skeleton-purple" />
-                    <div className="h-[28px] w-[176px] rounded-[8px] kc-skeleton-dark" />
-                    <div className="h-[11px] w-[140px] rounded-full kc-skeleton-dark" />
+            <div className="grid grid-cols-2 sm:grid-cols-12 gap-2.5">
+                <div className="col-span-2 sm:col-span-5 rounded-[16px] bg-[#1F3D2B] p-3.5 min-h-[104px] flex flex-col justify-between">
+                    <div className="h-[10px] w-[96px] rounded-full kc-skeleton-purple" />
+                    <div className="h-[24px] w-[148px] rounded-[8px] kc-skeleton-dark" />
+                    <div className="h-[10px] w-[132px] rounded-full kc-skeleton-dark" />
                 </div>
-                <div className="sm:col-span-3 rounded-[20px] bg-[#E8DCC4]/55 p-4 min-h-[116px] flex flex-col justify-between">
-                    <div className="w-8 h-8 rounded-full kc-skeleton" />
-                    <div className="flex flex-col gap-1.5">
-                        <div className="h-[11px] w-[68px] rounded-full kc-skeleton" />
-                        <div className="h-[20px] w-[72px] rounded-[6px] kc-skeleton" />
-                    </div>
+                <div className="col-span-1 sm:col-span-2 rounded-[16px] bg-[#E8DCC4]/55 p-3 min-h-[104px] flex flex-col justify-between">
+                    <div className="w-6 h-6 rounded-full kc-skeleton" />
+                    <div className="h-[18px] w-[80%] rounded-[6px] kc-skeleton" />
                 </div>
-                <div className="sm:col-span-3 rounded-[20px] bg-[#E8DCC4]/55 p-4 min-h-[116px] flex flex-col justify-between">
-                    <div className="w-8 h-8 rounded-full kc-skeleton-purple" />
-                    <div className="flex flex-col gap-1.5">
-                        <div className="h-[11px] w-[68px] rounded-full kc-skeleton" />
-                        <div className="h-[20px] w-[58px] rounded-[6px] kc-skeleton-purple" />
-                    </div>
+                <div className="col-span-1 sm:col-span-3 rounded-[16px] bg-[#E8DCC4]/55 p-3 min-h-[104px] flex flex-col justify-between">
+                    <div className="w-6 h-6 rounded-full kc-skeleton" />
+                    <div className="h-[20px] w-[62%] rounded-[6px] kc-skeleton" />
+                </div>
+                <div className="col-span-2 sm:col-span-2 rounded-[16px] bg-[#E8DCC4]/55 p-3 min-h-[104px] flex flex-col justify-between">
+                    <div className="w-6 h-6 rounded-full kc-skeleton" />
+                    <div className="h-[18px] w-[70%] rounded-[6px] kc-skeleton" />
                 </div>
             </div>
 
-            <div className="rounded-[20px] bg-white border border-[#1F3D2B]/12 p-4">
-                <div className="flex items-center justify-between mb-3">
-                    <div className="h-[14px] w-[156px] rounded-full kc-skeleton" />
-                    <div className="h-[22px] w-[112px] rounded-full kc-skeleton" />
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-2.5 min-h-0">
+                <div className="sm:col-span-8 rounded-[18px] bg-white border border-[#1F3D2B]/10 p-3.5 flex flex-col justify-between min-h-[175px]">
+                    <div className="h-[12px] w-[160px] rounded-full kc-skeleton" />
+                    <div className="h-[126px] w-full rounded-[12px] kc-skeleton-purple" />
                 </div>
-                <div className="h-[148px] sm:h-[176px] w-full rounded-[14px] kc-skeleton-purple" />
+                <div className="sm:col-span-4 rounded-[18px] bg-[#E8DCC4]/55 p-3 flex flex-col gap-2">
+                    <div className="h-[12px] w-[110px] rounded-full kc-skeleton" />
+                    <div className="h-[44px] w-full rounded-[10px] kc-skeleton" />
+                    <div className="h-[44px] w-full rounded-[10px] kc-skeleton" />
+                    <div className="h-[44px] w-full rounded-[10px] kc-skeleton" />
+                </div>
             </div>
         </div>
     );

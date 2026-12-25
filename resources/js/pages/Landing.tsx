@@ -1,12 +1,11 @@
 import { router } from '@inertiajs/react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
-import { CountUpNumber } from '../components/CountUpNumber';
 import { CredixCtaBanner } from '../components/CredixCtaBanner';
 import { CredixFooter } from '../components/CredixFooter';
 import { CredixNavbar } from '../components/CredixNavbar';
 import { FaqStackingCards } from '../components/FaqStackingCards';
-import { LandingHeroBodySkeleton, LandingHeroPreviewSkeleton } from '../components/PreviewSkeletons';
+import { HeroSandboxPreview } from '../components/HeroSandboxPreview';
 import {
     easeOutCubic,
     rangeProgress,
@@ -58,51 +57,8 @@ function Reveal({ variant = 'up', delayMs = 0, className = '', children }: Revea
     );
 }
 
-type PreviewChannel = 'all' | 'shopee' | 'tiktok' | 'tokopedia';
 type WorkflowTabKey = 'ingest' | 'agent' | 'hitl' | 'execute';
 type GateTabKey = 'GATE_A' | 'GATE_B' | 'GATE_C';
-
-const HERO_CHANNEL_DATA: Record<
-    PreviewChannel,
-    { label: string; payout: number; orders: number; gap: number; taxPct: number; path: string; peakY: number }
-> = {
-    all: {
-        label: 'Semua Kanal',
-        payout: 284_650_000,
-        orders: 450,
-        gap: 4_572_500,
-        taxPct: 89.7,
-        path: 'M 8 118 C 52 108, 88 86, 134 90 C 180 94, 212 52, 260 56 C 308 60, 344 30, 396 26 C 430 23, 456 18, 476 14',
-        peakY: 26,
-    },
-    shopee: {
-        label: 'Shopee',
-        payout: 141_200_000,
-        orders: 225,
-        gap: 2_184_000,
-        taxPct: 89.7,
-        path: 'M 8 122 C 52 114, 88 94, 134 96 C 180 98, 212 66, 260 68 C 308 70, 344 44, 396 38 C 430 34, 456 26, 476 22',
-        peakY: 38,
-    },
-    tiktok: {
-        label: 'TikTok Shop',
-        payout: 94_800_000,
-        orders: 135,
-        gap: 1_498_500,
-        taxPct: 89.7,
-        path: 'M 8 112 C 52 102, 88 76, 134 80 C 180 84, 212 46, 260 50 C 308 54, 344 26, 396 22 C 430 20, 456 14, 476 10',
-        peakY: 22,
-    },
-    tokopedia: {
-        label: 'Tokopedia',
-        payout: 48_650_000,
-        orders: 90,
-        gap: 890_000,
-        taxPct: 89.7,
-        path: 'M 8 128 C 52 122, 88 108, 134 106 C 180 104, 212 88, 260 84 C 308 80, 344 62, 396 54 C 430 48, 456 44, 476 38',
-        peakY: 54,
-    },
-};
 
 const MARQUEE_ITEMS = [
     { icon: 'storefront', name: 'Shopee Seller' },
@@ -315,10 +271,7 @@ const FAQ_ITEMS = [
 export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps) {
     const reducedMotion = usePrefersReducedMotion();
     const [heroEmail, setHeroEmail] = useState('');
-    const [previewChannel, setPreviewChannel] = useState<PreviewChannel>('all');
     const [heroPreviewLoading, setHeroPreviewLoading] = useState(() => !reducedMotion);
-    const [channelSwitching, setChannelSwitching] = useState(false);
-    const channelTimerRef = useRef<number | null>(null);
     const [activeSlide, setActiveSlide] = useState(0);
 
     useEffect(() => {
@@ -329,32 +282,6 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
         const timer = window.setTimeout(() => setHeroPreviewLoading(false), 650);
         return () => window.clearTimeout(timer);
     }, [reducedMotion]);
-
-    useEffect(() => {
-        return () => {
-            if (channelTimerRef.current !== null) {
-                window.clearTimeout(channelTimerRef.current);
-            }
-        };
-    }, []);
-
-    const handleSelectPreviewChannel = (channel: PreviewChannel) => {
-        if (channel === previewChannel) {
-            return;
-        }
-        setPreviewChannel(channel);
-        if (reducedMotion) {
-            return;
-        }
-        setChannelSwitching(true);
-        if (channelTimerRef.current !== null) {
-            window.clearTimeout(channelTimerRef.current);
-        }
-        channelTimerRef.current = window.setTimeout(() => {
-            setChannelSwitching(false);
-            channelTimerRef.current = null;
-        }, 320);
-    };
     const GATE_KEYS: readonly GateTabKey[] = ['GATE_A', 'GATE_B', 'GATE_C'];
     const [activeGateTab, setActiveGateTab] = useState<GateTabKey>('GATE_A');
     const [gateMotion, setGateMotion] = useState<{ seq: number; dir: 1 | -1; jump: 1 | 2 }>({
@@ -497,7 +424,6 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
         router.get(trimmed ? `/register?email=${encodeURIComponent(trimmed)}` : '/register');
     };
 
-    const channelData = HERO_CHANNEL_DATA[previewChannel];
     const gateData = HITL_GATES[activeGateTab];
     const workflowData = WORKFLOW_TABS[activeWorkflow];
 
@@ -646,320 +572,17 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                         ref={heroDashRef}
                                         className="mx-auto w-full max-w-[1140px] rounded-[36px] credix-bezel text-left origin-right will-change-transform [backface-visibility:hidden]"
                                     >
-                                        {heroPreviewLoading ? (
-                                            <LandingHeroPreviewSkeleton />
-                                        ) : (
-                                            <div className="kc-tab-enter rounded-[32px] bg-[#FAF8F3] credix-shadow overflow-hidden grid grid-cols-1 md:grid-cols-12">
-                                                {/* Mock Left Sidebar */}
-                                                <div className="hidden md:flex md:col-span-3 bg-[#E8DCC4]/65 border-r border-[#1F3D2B]/12 p-5 flex-col justify-between gap-6">
-                                                    <div className="flex flex-col gap-5">
-                                                        <div className="flex items-center justify-between">
-                                                            <span className="font-display text-[14px] font-extrabold uppercase tracking-[0.04em] text-[#1F3D2B]">
-                                                                KawalCair
-                                                            </span>
-                                                            <span className="px-2 py-0.5 rounded-full bg-[#EDE9FE] font-mono text-[10px] font-semibold text-[#6D28D9]">
-                                                                Sandbox
-                                                            </span>
-                                                        </div>
-                                                        <div className="flex flex-col gap-1.5 font-label text-[13px]">
-                                                            <div className="px-3 py-2 rounded-full bg-[#1F3D2B] text-[#FAF8F3] font-semibold flex items-center gap-2">
-                                                                <span
-                                                                    className="material-symbols-outlined text-[16px] text-[#C4B5FD]"
-                                                                    aria-hidden="true"
-                                                                >
-                                                                    space_dashboard
-                                                                </span>
-                                                                Ringkasan Kas
-                                                            </div>
-                                                            <div className="px-3 py-2 rounded-full text-[#355240] flex items-center gap-2">
-                                                                <span
-                                                                    className="material-symbols-outlined text-[16px]"
-                                                                    aria-hidden="true"
-                                                                >
-                                                                    inventory_2
-                                                                </span>
-                                                                Evidence Vault
-                                                            </div>
-                                                            <div className="px-3 py-2 rounded-full text-[#355240] flex items-center gap-2">
-                                                                <span
-                                                                    className="material-symbols-outlined text-[16px]"
-                                                                    aria-hidden="true"
-                                                                >
-                                                                    terminal
-                                                                </span>
-                                                                Agent Trace
-                                                            </div>
-                                                            <div className="px-3 py-2 rounded-full text-[#355240] flex items-center justify-between gap-2">
-                                                                <span className="flex items-center gap-2">
-                                                                    <span
-                                                                        className="material-symbols-outlined text-[16px]"
-                                                                        aria-hidden="true"
-                                                                    >
-                                                                        verified_user
-                                                                    </span>
-                                                                    Approval HITL
-                                                                </span>
-                                                                <span className="px-1.5 py-0.5 rounded-full bg-[#7C3AED] text-white font-mono text-[10px]">
-                                                                    <CountUpNumber
-                                                                        value={stats.gatesEnforced}
-                                                                        durationMs={800}
-                                                                    />
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div className="rounded-[18px] bg-[#1F3D2B] p-4 text-[#FAF8F3]">
-                                                        <p className="font-mono text-[11px] text-[#C4B5FD]">
-                                                            PMK 37/2025
-                                                        </p>
-                                                        <p className="font-mono text-[20px] font-bold mt-1 tabular-nums">
-                                                            <CountUpNumber
-                                                                value={channelData.taxPct}
-                                                                decimals={1}
-                                                                suffix="%"
-                                                                durationMs={1200}
-                                                            />
-                                                        </p>
-                                                        <div className="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden">
-                                                            <div className="h-full w-[90%] rounded-full bg-[#C4B5FD]" />
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                {/* Mock Right Main (Credix Virtual Card + Upcoming + Chart) */}
-                                                <div className="md:col-span-9 p-5 sm:p-7 flex flex-col gap-5">
-                                                    <div className="flex flex-wrap items-center justify-between gap-3">
-                                                        <div>
-                                                            <p className="font-label text-[12px] text-[#355240]">
-                                                                Pratinjau Dataset Sandbox · {channelData.label}
-                                                            </p>
-                                                            <p className="font-mono text-[24px] sm:text-[28px] font-bold text-[#1F3D2B] tabular-nums tracking-[-0.02em]">
-                                                                <CountUpNumber
-                                                                    value={channelData.payout}
-                                                                    prefix="Rp "
-                                                                    durationMs={1250}
-                                                                />
-                                                            </p>
-                                                        </div>
-                                                        <div
-                                                            className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-full bg-[#E8DCC4]/75 border border-[#1F3D2B]/14 max-w-full overflow-x-auto"
-                                                            role="group"
-                                                            aria-label="Filter kanal pratinjau dashboard"
-                                                        >
-                                                            {(
-                                                                [
-                                                                    'all',
-                                                                    'shopee',
-                                                                    'tiktok',
-                                                                    'tokopedia',
-                                                                ] as PreviewChannel[]
-                                                            ).map((ch) => {
-                                                                const active = previewChannel === ch;
-                                                                const text =
-                                                                    ch === 'all'
-                                                                        ? 'Semua'
-                                                                        : ch === 'tiktok'
-                                                                          ? 'TikTok'
-                                                                          : ch.charAt(0).toUpperCase() + ch.slice(1);
-                                                                return (
-                                                                    <button
-                                                                        key={ch}
-                                                                        type="button"
-                                                                        aria-pressed={active}
-                                                                        onClick={() => handleSelectPreviewChannel(ch)}
-                                                                        className={
-                                                                            active
-                                                                                ? 'px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#7C3AED] text-white font-label text-[11.5px] sm:text-[12px] font-semibold whitespace-nowrap shrink-0'
-                                                                                : 'px-2.5 sm:px-3.5 py-1.5 rounded-full font-label text-[11.5px] sm:text-[12px] font-medium text-[#355240] hover:text-[#1F3D2B] whitespace-nowrap shrink-0'
-                                                                        }
-                                                                    >
-                                                                        {text}
-                                                                    </button>
-                                                                );
-                                                            })}
-                                                        </div>
-                                                    </div>
-
-                                                    {channelSwitching ? (
-                                                        <LandingHeroBodySkeleton />
-                                                    ) : (
-                                                        <div className="kc-tab-enter flex flex-col gap-5">
-                                                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                                                                <div className="sm:col-span-6 rounded-[20px] bg-gradient-to-br from-[#1F3D2B] via-[#1F3D2B] to-[#2B533B] text-[#FAF8F3] p-4 flex flex-col justify-between min-h-[116px] relative overflow-hidden">
-                                                                    <div className="flex items-center justify-between">
-                                                                        <span className="font-mono text-[11px] text-[#C4B5FD]">
-                                                                            KLAIM SIAP AJUKAN
-                                                                        </span>
-                                                                        <span
-                                                                            className="material-symbols-outlined text-[18px] text-[#E8DCC4]"
-                                                                            aria-hidden="true"
-                                                                        >
-                                                                            verified_user
-                                                                        </span>
-                                                                    </div>
-                                                                    <p className="font-mono text-[22px] font-bold tabular-nums mt-2">
-                                                                        <CountUpNumber
-                                                                            value={channelData.gap}
-                                                                            prefix="Rp "
-                                                                            durationMs={1150}
-                                                                        />
-                                                                    </p>
-                                                                    <p className="font-mono text-[11px] text-[#E8DCC4]/85">
-                                                                        <CountUpNumber
-                                                                            value={
-                                                                                previewChannel === 'all'
-                                                                                    ? stats.ordersAudited
-                                                                                    : channelData.orders
-                                                                            }
-                                                                            suffix=" order"
-                                                                            durationMs={1000}
-                                                                        />{' '}
-                                                                        ·{' '}
-                                                                        <CountUpNumber
-                                                                            value={stats.storesConnected}
-                                                                            suffix=" toko aktif"
-                                                                            durationMs={850}
-                                                                        />
-                                                                    </p>
-                                                                </div>
-                                                                <div className="sm:col-span-3 rounded-[20px] bg-[#E8DCC4]/75 p-4 flex flex-col justify-between min-h-[116px]">
-                                                                    <div className="w-8 h-8 rounded-full bg-[#1F3D2B] text-[#E8DCC4] flex items-center justify-center">
-                                                                        <span
-                                                                            className="material-symbols-outlined text-[16px]"
-                                                                            aria-hidden="true"
-                                                                        >
-                                                                            gavel
-                                                                        </span>
-                                                                    </div>
-                                                                    <div>
-                                                                        <p className="font-label text-[11px] text-[#355240]">
-                                                                            Gerbang HITL
-                                                                        </p>
-                                                                        <p className="font-mono text-[18px] font-bold text-[#1F3D2B] tabular-nums">
-                                                                            <CountUpNumber
-                                                                                value={stats.gatesEnforced}
-                                                                                suffix=" Aktif"
-                                                                                durationMs={850}
-                                                                            />
-                                                                        </p>
-                                                                    </div>
-                                                                </div>
-                                                                <div className="sm:col-span-3 rounded-[20px] bg-[#E8DCC4]/75 p-4 flex flex-col justify-between min-h-[116px]">
-                                                                    <div className="w-8 h-8 rounded-full bg-[#7C3AED] text-white flex items-center justify-center">
-                                                                        <span
-                                                                            className="material-symbols-outlined text-[16px]"
-                                                                            aria-hidden="true"
-                                                                        >
-                                                                            balance
-                                                                        </span>
-                                                                    </div>
-                                                                    <div>
-                                                                        <p className="font-label text-[11px] text-[#355240]">
-                                                                            Status Pajak
-                                                                        </p>
-                                                                        <p className="font-mono text-[18px] font-bold text-[#6D28D9] tabular-nums">
-                                                                            <CountUpNumber
-                                                                                value={channelData.taxPct}
-                                                                                decimals={1}
-                                                                                suffix="%"
-                                                                                durationMs={1200}
-                                                                            />
-                                                                        </p>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                            <div className="rounded-[20px] bg-white border border-[#1F3D2B]/12 p-4">
-                                                                <div className="flex items-center justify-between mb-2">
-                                                                    <span className="font-label text-[12px] font-semibold text-[#1F3D2B]">
-                                                                        Tren Pencairan Bersih 14 Hari
-                                                                    </span>
-                                                                    <span className="px-2.5 py-0.5 rounded-full bg-[#1F3D2B] text-[#FAF8F3] font-mono text-[11px] font-semibold">
-                                                                        <CountUpNumber
-                                                                            value={channelData.payout}
-                                                                            prefix="Rp "
-                                                                            durationMs={1250}
-                                                                        />
-                                                                    </span>
-                                                                </div>
-                                                                <svg
-                                                                    viewBox="0 0 484 140"
-                                                                    className="w-full h-[148px] sm:h-[176px]"
-                                                                    role="img"
-                                                                    aria-label={`Grafik tren pencairan ${channelData.label}`}
-                                                                >
-                                                                    <defs>
-                                                                        <linearGradient
-                                                                            id="kc-landing-purple"
-                                                                            x1="0"
-                                                                            y1="0"
-                                                                            x2="0"
-                                                                            y2="1"
-                                                                        >
-                                                                            <stop
-                                                                                offset="0%"
-                                                                                stopColor="#8B5CF6"
-                                                                                stopOpacity="0.3"
-                                                                            />
-                                                                            <stop
-                                                                                offset="100%"
-                                                                                stopColor="#8B5CF6"
-                                                                                stopOpacity="0.02"
-                                                                            />
-                                                                        </linearGradient>
-                                                                    </defs>
-                                                                    <line
-                                                                        x1="8"
-                                                                        y1="36"
-                                                                        x2="476"
-                                                                        y2="36"
-                                                                        stroke="currentColor"
-                                                                        strokeOpacity="0.08"
-                                                                        strokeDasharray="4 4"
-                                                                    />
-                                                                    <line
-                                                                        x1="8"
-                                                                        y1="82"
-                                                                        x2="476"
-                                                                        y2="82"
-                                                                        stroke="currentColor"
-                                                                        strokeOpacity="0.08"
-                                                                        strokeDasharray="4 4"
-                                                                    />
-                                                                    <line
-                                                                        x1="8"
-                                                                        y1="128"
-                                                                        x2="476"
-                                                                        y2="128"
-                                                                        stroke="currentColor"
-                                                                        strokeOpacity="0.14"
-                                                                    />
-                                                                    <path
-                                                                        d={`${channelData.path} L 476 132 L 8 132 Z`}
-                                                                        fill="url(#kc-landing-purple)"
-                                                                    />
-                                                                    <path
-                                                                        d={channelData.path}
-                                                                        fill="none"
-                                                                        stroke="#8B5CF6"
-                                                                        strokeWidth="3"
-                                                                        strokeLinecap="round"
-                                                                    />
-                                                                    <circle
-                                                                        cx="396"
-                                                                        cy={channelData.peakY}
-                                                                        r="5.5"
-                                                                        fill="#1F3D2B"
-                                                                        stroke="#C4B5FD"
-                                                                        strokeWidth="2.5"
-                                                                    />
-                                                                </svg>
-                                                            </div>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        )}
+                                        <HeroSandboxPreview
+                                            signedIn={signedIn}
+                                            aiEngineMode={aiEngineMode}
+                                            ordersAudited={stats.ordersAudited}
+                                            storesConnected={stats.storesConnected}
+                                            gatesEnforced={stats.gatesEnforced}
+                                            loading={heroPreviewLoading}
+                                            reducedMotion={reducedMotion}
+                                            onEnterSandbox={() => enterSandbox('owner')}
+                                            entering={enteringRole === 'owner'}
+                                        />
                                     </div>
                                 </div>
                             </div>

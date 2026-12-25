@@ -494,46 +494,49 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                     />
                 </section>
 
-                {/* 2. Ecosystem Marquee Strip (matches Credix /features) */}
-                <section aria-label="Ekosistem dan standar KawalCair" className="py-10 overflow-hidden">
-                    <div className="credix-container relative">
-                        <div className="relative overflow-hidden py-3">
+                {/* 2. Ecosystem Marquee Strip (matches Landing.tsx 1:1) */}
+                <section aria-label="Ekosistem dan standar KawalCair" className="py-10 sm:py-12">
+                    <div className="credix-container">
+                        <div className="relative overflow-hidden py-2">
                             <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10 credix-fade-left"
+                                className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-[100px] credix-fade-left z-10"
                             />
                             <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 right-0 w-16 z-10 credix-fade-right"
+                                className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-[100px] credix-fade-right z-10"
                             />
-                            <div className="credix-marquee-track gap-12 sm:gap-16">
+                            <div className="credix-marquee-track">
                                 {MARQUEE_ITEMS.map((item) => (
                                     <div
-                                        key={item.name}
-                                        className="flex items-center gap-2.5 text-[#1F3D2B]/72 shrink-0"
+                                        key={`a-${item.name}`}
+                                        className="flex items-center gap-2.5 px-8 text-[#1F3D2B]/70 font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap"
                                     >
-                                        <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
+                                        <span
+                                            className="material-symbols-outlined text-[22px] text-[#6D28D9]"
+                                            aria-hidden="true"
+                                        >
                                             {item.icon}
                                         </span>
-                                        <span className="font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap">
-                                            {item.name}
-                                        </span>
+                                        <span>{item.name}</span>
                                     </div>
                                 ))}
-                                {MARQUEE_ITEMS.map((item) => (
-                                    <div
-                                        key={`dup-${item.name}`}
-                                        aria-hidden="true"
-                                        className="credix-marquee-dup flex items-center gap-2.5 text-[#1F3D2B]/72 shrink-0"
-                                    >
-                                        <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
-                                        <span className="font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap">
-                                            {item.name}
-                                        </span>
-                                    </div>
-                                ))}
+                                <div className="credix-marquee-dup flex items-center" aria-hidden="true">
+                                    {MARQUEE_ITEMS.map((item) => (
+                                        <div
+                                            key={`b-${item.name}`}
+                                            className="flex items-center gap-2.5 px-8 text-[#1F3D2B]/70 font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap"
+                                        >
+                                            <span className="material-symbols-outlined text-[22px] text-[#6D28D9]">
+                                                {item.icon}
+                                            </span>
+                                            <span>{item.name}</span>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </div>
+                        <div className="credix-line mt-8" />
                     </div>
                 </section>
 
@@ -888,16 +891,10 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                         onClick={() => setActivePillar(tab.key)}
                                         className={
                                             isActive
-                                                ? 'relative overflow-hidden text-left rounded-[16px] bg-[#1F3D2B] text-[#FAF8F3] pt-7 pb-6 px-6 lg:py-6 lg:pl-10 lg:pr-6 transition-all duration-300 credix-shadow'
+                                                ? 'relative overflow-hidden text-left rounded-[16px] bg-[#1F3D2B] text-[#FAF8F3] py-6 px-6 transition-all duration-300 credix-shadow'
                                                 : 'relative overflow-hidden text-left rounded-[16px] bg-[#E8DCC4] text-[#1F3D2B] py-5 px-6 hover:bg-[#DFD0B2] transition-colors duration-300'
                                         }
                                     >
-                                        {isActive && (
-                                            <span
-                                                aria-hidden="true"
-                                                className="absolute inset-x-0 top-0 h-[12px] lg:inset-y-0 lg:right-auto lg:left-0 lg:h-auto lg:w-[18px] bg-[#8B5CF6]"
-                                            />
-                                        )}
                                         <span className="block font-display text-[19px] sm:text-[21px] font-medium leading-[1.25]">
                                             {tab.title}
                                         </span>
