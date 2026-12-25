@@ -109,13 +109,13 @@ pub async fn submit_contact(Valid(input): Valid<ContactInput>) -> laravel::Resul
         last_name = %input.last_name,
         email = %input.email,
         agreed = input.agreed,
-        "KawalCair public contact inquiry received"
+        "Nusawache public contact inquiry received"
     );
 
     inertia::flash(
         "contact_sent",
         format!(
-            "Terima kasih, {}! Pesan Anda sudah kami terima dan akan segera ditindaklanjuti oleh tim KawalCair.",
+            "Terima kasih, {}! Pesan Anda sudah kami terima dan akan segera ditindaklanjuti oleh tim Nusawache.",
             input.first_name.trim()
         ),
     )?;

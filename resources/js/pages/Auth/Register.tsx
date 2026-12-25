@@ -259,9 +259,9 @@ export default function Register() {
                         Sudah memiliki akun?{' '}
                         <Link
                             href="/login"
-                            className="font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9]"
+                            className="font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F]"
                         >
-                            Masuk ke KawalCair
+                            Masuk ke Nusawache
                         </Link>
                     </p>
                 </div>

@@ -205,7 +205,7 @@ export function FaqStackingCards({
                                 className="w-full p-[22px] sm:p-[32px] flex items-center justify-between gap-4 text-left"
                             >
                                 <span className="flex items-start sm:items-center gap-3.5 sm:gap-5 min-w-0">
-                                    <span className="font-mono text-[12px] sm:text-[13px] font-bold text-[#6D28D9] shrink-0 pt-1 sm:pt-0 tabular-nums">
+                                    <span className="font-mono text-[12px] sm:text-[13px] font-bold text-[#4A551F] shrink-0 pt-1 sm:pt-0 tabular-nums">
                                         {numberLabel}
                                     </span>
                                     <span className="font-display text-[18px] sm:text-[22px] font-medium leading-[1.3] text-[#1F3D2B]">

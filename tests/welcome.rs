@@ -31,7 +31,7 @@ async fn contact_form_submits_and_redirects_back_with_confirmation(app: Applicat
             "first_name": "Haikal",
             "last_name": "Pratama",
             "email": "haikal@toko-contoh.id",
-            "message": "Ingin berdiskusi mengenai integrasi KawalCair dan demo Tech League.",
+            "message": "Ingin berdiskusi mengenai integrasi Nusawache dan demo Tech League.",
             "agreed": true,
         }))
         .await

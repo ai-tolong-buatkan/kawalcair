@@ -1,9 +1,9 @@
-# KawalCair — Agen AI Forensik Pencairan, Kepatuhan PMK 37/2025 & Proteksi Margin
+# Nusawache — Agen AI Forensik Pencairan, Kepatuhan PMK 37/2025 & Proteksi Margin
 
 > Karya **Tim Universitas Siliwangi** untuk **Tech League 2026 — GDGoC IPB University** (Cabang *Software Development*)  
 > Tema: **“Agentic Era: Human-AI Collaboration in the Digital Economy”**
 
-**KawalCair** adalah platform web berbasis **Laravel for Rust (`laravel-rust 0.5`) + Inertia v3 + React 19 + TypeScript + Tailwind CSS v4** dengan tipografi **Plus Jakarta Sans** yang membantu UMKM *seller multi-channel* (Shopee, TikTok Shop, Tokopedia) mengaudit kebocoran dana pencairan, menjaga kepatuhan **PPh Pasal 22 (0,5%) PMK 37/2025** menuju **Coretax**, serta melindungi margin bersih SKU melalui arsitektur **Neuro-Symbolic Agent + 3 Gerbang Human-in-the-Loop (HITL)**.
+**Nusawache** adalah platform web berbasis **Laravel for Rust (`laravel-rust 0.5`) + Inertia v3 + React 19 + TypeScript + Tailwind CSS v4** dengan tipografi **Plus Jakarta Sans** yang membantu UMKM *seller multi-channel* (Shopee, TikTok Shop, Tokopedia) mengaudit kebocoran dana pencairan, menjaga kepatuhan **PPh Pasal 22 (0,5%) PMK 37/2025** menuju **Coretax**, serta melindungi margin bersih SKU melalui arsitektur **Neuro-Symbolic Agent + 3 Gerbang Human-in-the-Loop (HITL)**.
 
 > *“Setiap rupiah potongan diaudit agen, setiap keputusan uang dikunci manusia.”*
 
@@ -103,4 +103,4 @@ npm run build
 - **Wisnu** (`267006111029`) — Anggota 2
 - **Uvi Nuraeni** (`267006111148`) — Anggota 3
 
-> **Disclaimer:** KawalCair merupakan perangkat lunak bantu audit operasional dan penyusun kertas kerja rekonsiliasi berdasarkan data yang diunggah pengguna. Pelaporan resmi akhir SPT pada portal Coretax DJP tetap menjadi tanggung jawab wajib pajak / konsultan pajak berlisensi.
+> **Disclaimer:** Nusawache merupakan perangkat lunak bantu audit operasional dan penyusun kertas kerja rekonsiliasi berdasarkan data yang diunggah pengguna. Pelaporan resmi akhir SPT pada portal Coretax DJP tetap menjadi tanggung jawab wajib pajak / konsultan pajak berlisensi.

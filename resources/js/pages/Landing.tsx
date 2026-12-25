@@ -251,20 +251,20 @@ const RBAC_CARDS = [
 
 const FAQ_ITEMS = [
     {
-        q: 'Apakah KawalCair bisa dicoba langsung tanpa memasukkan API key AI?',
-        a: 'Bisa. Saat GEMINI_API_KEY kosong, KawalCair berjalan otomatis dalam Deterministic Fallback Mode dengan dataset Judge Sandbox 450 order lintas Shopee, TikTok Shop, dan Tokopedia sehingga seluruh alur audit, 3 Gerbang HITL, hingga unduhan PDF/CSV langsung berfungsi.',
+        q: 'Apakah Nusawache bisa dicoba langsung tanpa memasukkan API key AI?',
+        a: 'Bisa. Saat GEMINI_API_KEY kosong, Nusawache berjalan otomatis dalam Deterministic Fallback Mode dengan dataset Judge Sandbox 450 order lintas Shopee, TikTok Shop, dan Tokopedia sehingga seluruh alur audit, 3 Gerbang HITL, hingga unduhan PDF/CSV langsung berfungsi.',
     },
     {
-        q: 'Apa bedanya KawalCair dengan chatbot AI biasa?',
-        a: 'KawalCair tidak hanya membalas teks. Sistem memproses berkas CSV, menghitung selisih rupiah di kode Rust, menautkan foto bukti SHA-256, menjeda eksekusi pada 3 Gerbang HITL, menerbitkan berkas PDF Banding dan CSV Coretax nyata, serta mengirim notifikasi Telegram/Webhook/Resend Email.',
+        q: 'Apa bedanya Nusawache dengan chatbot AI biasa?',
+        a: 'Nusawache tidak hanya membalas teks. Sistem memproses berkas CSV, menghitung selisih rupiah di kode Rust, menautkan foto bukti SHA-256, menjeda eksekusi pada 3 Gerbang HITL, menerbitkan berkas PDF Banding dan CSV Coretax nyata, serta mengirim notifikasi Telegram/Webhook/Resend Email.',
     },
     {
         q: 'Bagaimana sistem mencegah agen mengubah harga atau dokumen pajak tanpa izin?',
         a: 'Setiap aksi berisiko tinggi dikunci oleh middleware backend menggunakan signed approval token, pengecekan peran RBAC (Gate C menolak peran selain Owner dengan HTTP 403), serta idempotency lock (HTTP 409) untuk mencegah eksekusi ganda.',
     },
     {
-        q: 'Apakah laporan PMK 37/2025 di KawalCair menggantikan konsultan pajak resmi?',
-        a: 'Tidak. KawalCair adalah alat bantu rekonsiliasi dan audit operasional untuk menyiapkan kertas kerja DPP PPh 22, memantau agregat omzet Rp 500 juta lintas toko, serta mengekspor CSV Coretax sebelum ditinjau oleh pemilik usaha atau akuntan berlisensi.',
+        q: 'Apakah laporan PMK 37/2025 di Nusawache menggantikan konsultan pajak resmi?',
+        a: 'Tidak. Nusawache adalah alat bantu rekonsiliasi dan audit operasional untuk menyiapkan kertas kerja DPP PPh 22, memantau agregat omzet Rp 500 juta lintas toko, serta mengekspor CSV Coretax sebelum ditinjau oleh pemilik usaha atau akuntan berlisensi.',
     },
 ] as const;
 
@@ -475,7 +475,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                         </h1>
 
                         <p className="kc-load-2 mt-5 font-body text-[16px] leading-[1.55] tracking-[0.02em] text-[#FAF8F3]/95 max-w-[610px]">
-                            KawalCair memburu selisih ongkir retur COD, mengawal pajak PPh 22 PMK 37/2025 lintas toko,
+                            Nusawache memburu selisih ongkir retur COD, mengawal pajak PPh 22 PMK 37/2025 lintas toko,
                             dan menjaga margin bersih UMKM dengan 3 Gerbang Human-in-the-Loop.
                         </p>
 
@@ -505,7 +505,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                 type="button"
                                 disabled={enteringRole !== null}
                                 onClick={() => enterSandbox('owner')}
-                                className="font-semibold text-[#FAF8F3] underline underline-offset-4 decoration-[#C4B5FD] hover:text-[#C4B5FD] transition-colors"
+                                className="font-semibold text-[#FAF8F3] underline underline-offset-4 decoration-[#ACBD5E] hover:text-[#ACBD5E] transition-colors"
                             >
                                 {enteringRole === 'owner'
                                     ? 'Menyiapkan 450 order...'
@@ -514,7 +514,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                             <span aria-hidden="true" className="hidden sm:inline opacity-50">
                                 ·
                             </span>
-                            <span className="font-mono text-[12px] text-[#C4B5FD]">
+                            <span className="font-mono text-[12px] text-[#ACBD5E]">
                                 {aiEngineMode === 'gemini_live'
                                     ? 'Engine: Gemini API Live'
                                     : 'Engine: Deterministic Fallback Siap Pakai'}
@@ -551,7 +551,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                         </button>
                                         <a
                                             href="#gerbang"
-                                            className="font-label text-[14px] font-semibold text-[#C4B5FD] underline underline-offset-4 hover:text-[#FAF8F3] transition-colors"
+                                            className="font-label text-[14px] font-semibold text-[#ACBD5E] underline underline-offset-4 hover:text-[#FAF8F3] transition-colors"
                                         >
                                             Lihat 3 Gerbang
                                         </a>
@@ -561,7 +561,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                 <div
                                     aria-hidden="true"
                                     ref={heroGlowRef}
-                                    className="pointer-events-none hidden lg:block absolute right-[6%] top-1/2 -translate-y-1/2 w-[520px] h-[380px] rounded-full bg-[#8B5CF6] blur-[110px] opacity-0 z-0 will-change-[transform,opacity]"
+                                    className="pointer-events-none hidden lg:block absolute right-[6%] top-1/2 -translate-y-1/2 w-[520px] h-[380px] rounded-full bg-[#ACBD5E] blur-[110px] opacity-0 z-0 will-change-[transform,opacity]"
                                 />
 
                                 <div
@@ -614,7 +614,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                         className="flex items-center gap-2.5 px-8 text-[#1F3D2B]/70 font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap"
                                     >
                                         <span
-                                            className="material-symbols-outlined text-[22px] text-[#6D28D9]"
+                                            className="material-symbols-outlined text-[22px] text-[#4A551F]"
                                             aria-hidden="true"
                                         >
                                             {item.icon}
@@ -629,7 +629,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                             className="flex items-center gap-2.5 px-8 text-[#1F3D2B]/70 font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap"
                                         >
                                             <span
-                                                className="material-symbols-outlined text-[22px] text-[#6D28D9]"
+                                                className="material-symbols-outlined text-[22px] text-[#4A551F]"
                                                 aria-hidden="true"
                                             >
                                                 {item.icon}
@@ -653,7 +653,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                 Audit Pencairan yang Jelas, Akurat, dan Terkendali
                             </h2>
                             <p className="font-body text-[16px] leading-[1.5] tracking-[0.02em] text-[#1F3D2B]/80 max-w-[540px]">
-                                Enam modul inti KawalCair memproses perhitungan rupiah secara deterministik di backend
+                                Enam modul inti Nusawache memproses perhitungan rupiah secara deterministik di backend
                                 Rust sebelum meminta persetujuan akhir Anda.
                             </p>
                         </div>
@@ -687,7 +687,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                 <section id="keunggulan" className="py-[68px] scroll-mt-20">
                     <div className="credix-container flex flex-col gap-[48px]">
                         <div className="flex flex-col items-center text-center gap-[9px]">
-                            <span className="credix-tag">Mengapa KawalCair</span>
+                            <span className="credix-tag">Mengapa Nusawache</span>
                             <h2 className="font-display text-[32px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#1F3D2B] max-w-[780px]">
                                 Bukan Sekadar Chatbot, Setiap Klaim Didukung Bukti
                             </h2>
@@ -705,7 +705,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                         Bukti Packing Tertaut Otomatis ke Berkas Banding
                                     </h3>
                                     <p className="font-body text-[16px] leading-[1.55] tracking-[0.02em] text-[#1F3D2B]/80">
-                                        Ketika ongkir atau potongan berat membengkak, KawalCair menautkan foto timbangan
+                                        Ketika ongkir atau potongan berat membengkak, Nusawache menautkan foto timbangan
                                         dari Evidence Vault beserta hash SHA-256 langsung ke lampiran PDF Berkas
                                         Banding.
                                     </p>
@@ -777,7 +777,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                     </h3>
                                     <p className="font-body text-[16px] leading-[1.55] tracking-[0.02em] text-[#1F3D2B]/80">
                                         Kesalahan menghitung voucher toko dalam DPP dan agregasi omzet lintas toko rawan
-                                        menggerus kas. KawalCair menyiapkan CSV Coretax dan draf surat pernyataan yang
+                                        menggerus kas. Nusawache menyiapkan CSV Coretax dan draf surat pernyataan yang
                                         hanya dapat dikunci oleh Owner di Gate C.
                                     </p>
                                 </Reveal>
@@ -815,7 +815,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
 
                                     const subClass = isSand ? 'text-[#1F3D2B]/80' : 'text-[#FAF8F3]/90';
 
-                                    const accentClass = isSand ? 'text-[#6D28D9]' : 'text-[#C4B5FD]';
+                                    const accentClass = isSand ? 'text-[#4A551F]' : 'text-[#ACBD5E]';
 
                                     return (
                                         <article
@@ -927,7 +927,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                 >
                     <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[#8B5CF6]/24 blur-[64px]"
+                        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[#ACBD5E]/24 blur-[64px]"
                     />
 
                     <div className="credix-container relative z-10 flex flex-col items-center text-center">
@@ -969,7 +969,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                     }}
                                 >
                                     <div className="relative grid grid-cols-3">
-                                        {/* Sliding Electric Purple Pill with Squash & Stretch */}
+                                        {/* Sliding Lime Green Pill with Squash & Stretch */}
                                         <div
                                             aria-hidden="true"
                                             className="kc-gate-pill-track pointer-events-none absolute inset-y-0 left-0 w-1/3 z-0"
@@ -977,7 +977,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                         >
                                             <div
                                                 key={gateMotion.seq}
-                                                className={`h-full w-full rounded-full bg-[#7C3AED] shadow-[0_4px_14px_rgba(124,58,237,0.42)] ${
+                                                className={`h-full w-full rounded-full bg-[#ACBD5E] shadow-[0_4px_14px_rgba(172, 189, 94,0.42)] ${
                                                     gateMotion.seq === 0
                                                         ? ''
                                                         : gateMotion.jump === 2
@@ -1001,7 +1001,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                                     onClick={() => selectGateTab(key)}
                                                     className={
                                                         active
-                                                            ? 'relative z-10 py-1.5 rounded-full text-white font-label text-[12px] font-semibold transition-colors duration-200'
+                                                            ? 'relative z-10 py-1.5 rounded-full text-[#1F3D2B] font-label text-[12px] font-bold transition-colors duration-200'
                                                             : 'relative z-10 py-1.5 rounded-full font-label text-[12px] text-[#E8DCC4]/85 hover:text-[#FAF8F3] transition-colors duration-200'
                                                     }
                                                 >
@@ -1020,7 +1020,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                     } flex flex-col gap-3`}
                                 >
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#C4B5FD]">
+                                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#ACBD5E]">
                                             {gateData.label}
                                         </span>
                                         <span className="px-2 py-0.5 rounded-full bg-[#E8DCC4] text-[#1F3D2B] font-mono text-[10px] font-bold">
@@ -1033,7 +1033,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                     <p className="font-body text-[14px] leading-[1.55] text-[#E8DCC4]/90">
                                         {gateData.summary}
                                     </p>
-                                    <div className="pt-3 border-t border-[#E8DCC4]/15 font-mono text-[11px] text-[#C4B5FD]">
+                                    <div className="pt-3 border-t border-[#E8DCC4]/15 font-mono text-[11px] text-[#ACBD5E]">
                                         Output: {gateData.output}
                                     </div>
                                 </div>
@@ -1072,7 +1072,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                             <div
                                 className="relative w-full max-w-[620px] mb-[18px] grid grid-cols-2 sm:grid-cols-4"
                                 role="tablist"
-                                aria-label="Tahap alur kerja KawalCair"
+                                aria-label="Tahap alur kerja Nusawache"
                                 onKeyDown={(event) => {
                                     if (event.key === 'ArrowRight') {
                                         event.preventDefault();
@@ -1149,7 +1149,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                             cy="168"
                                             r="138"
                                             fill="none"
-                                            stroke="#8B5CF6"
+                                            stroke="#6D7C30"
                                             strokeWidth="1.2"
                                             className="kc-wf-ring"
                                             style={{ animationDelay: '150ms' }}
@@ -1177,7 +1177,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                     </svg>
                                     {/* Dead-center icon circle pinned directly on SVG ring bullseye (50%, 50%) */}
                                     <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-                                        <div className="kc-wf-icon w-[74px] h-[74px] rounded-full bg-[#1F3D2B] text-[#C4B5FD] flex items-center justify-center shadow-[0_8px_24px_rgba(31,61,43,0.18)]">
+                                        <div className="kc-wf-icon w-[74px] h-[74px] rounded-full bg-[#1F3D2B] text-[#ACBD5E] flex items-center justify-center shadow-[0_8px_24px_rgba(31,61,43,0.18)]">
                                             <span className="material-symbols-outlined text-[34px]" aria-hidden="true">
                                                 {workflowData.icon}
                                             </span>
@@ -1237,7 +1237,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                                         <h3 className="font-display text-[24px] font-semibold leading-[1.2] text-[#1F3D2B]">
                                             {card.title}
                                         </h3>
-                                        <span className="font-mono text-[12px] font-semibold text-[#6D28D9]">
+                                        <span className="font-mono text-[12px] font-semibold text-[#4A551F]">
                                             {card.scope}
                                         </span>
                                     </div>
@@ -1276,7 +1276,7 @@ export default function Landing({ signedIn, aiEngineMode, stats }: LandingProps)
                         <div className="flex flex-col items-center text-center gap-[9px]">
                             <span className="credix-tag">FAQ</span>
                             <h2 className="font-display text-[32px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#1F3D2B]">
-                                Pertanyaan Seputar KawalCair
+                                Pertanyaan Seputar Nusawache
                             </h2>
                             <p className="font-body text-[16px] leading-[1.5] tracking-[0.02em] text-[#1F3D2B]/80 max-w-[540px]">
                                 Ringkasan teknis mengenai mode demo tanpa API key, batas agen AI, dan kepatuhan PMK

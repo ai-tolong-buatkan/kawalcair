@@ -380,7 +380,7 @@ export default function Welcome({ laravelVersion }: Props) {
 
     return (
         <>
-            <Head title="KawalCair — AI Agent Forensik Payout, Pajak PMK 37/2025 & Proteksi Margin" />
+            <Head title="Nusawache — AI Agent Forensik Payout, Pajak PMK 37/2025 & Proteksi Margin" />
 
             <div className="min-h-screen bg-slate-50 text-slate-900">
                 {/* Sticky Top Navigation */}
@@ -392,7 +392,7 @@ export default function Welcome({ laravelVersion }: Props) {
                             </div>
                             <div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h1 className="text-lg font-extrabold tracking-tight">KawalCair</h1>
+                                    <h1 className="text-lg font-extrabold tracking-tight">Nusawache</h1>
                                     <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
                                         Neuro-Symbolic AI Agent
                                     </span>

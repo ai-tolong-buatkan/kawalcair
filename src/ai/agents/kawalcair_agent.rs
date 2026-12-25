@@ -227,7 +227,7 @@ impl Agent for KawalCairAgent {
     type Output = AuditNarrativeOutput;
 
     fn instructions(&self) -> String {
-        "Kamu adalah Agen Forensik KawalCair untuk UMKM seller multi-channel Indonesia. \
+        "Kamu adalah Agen Forensik Nusawache untuk UMKM seller multi-channel Indonesia. \
         Selalu panggil tool ingest_settlement_files, run_payout_forensics, audit_pmk37_tax, dan detect_bleeding_skus secara berurutan. \
         JANGAN PERNAH menghitung angka rupiah atau pajak sendiri — gunakan 100% angka dari keluaran tool deterministik. \
         Jangan memanggil tool tulis (dispatch_dispute_pack atau apply_margin_and_tax) karena eksekusi tersebut dijeda di 3 Gerbang Human-in-the-Loop (HITL). \

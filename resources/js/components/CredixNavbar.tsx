@@ -140,7 +140,7 @@ export function CredixNavbar({
                                     ? `hidden sm:inline-flex px-3 py-1.5 font-body text-[14.5px] whitespace-nowrap transition-colors ${
                                           activeRoute === 'login'
                                               ? 'font-extrabold text-[#1F3D2B]'
-                                              : 'font-medium text-[#1F3D2B]/85 hover:text-[#6D28D9]'
+                                              : 'font-medium text-[#1F3D2B]/85 hover:text-[#4A551F]'
                                       }`
                                     : 'hidden sm:inline-flex px-3 py-1.5 font-body text-[14.5px] font-medium text-[#FAF8F3]/92 hover:text-[#FAF8F3] whitespace-nowrap transition-colors'
                             }

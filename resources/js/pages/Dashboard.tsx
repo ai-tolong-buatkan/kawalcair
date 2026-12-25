@@ -70,7 +70,7 @@ export default function Dashboard({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
                 <div>
                     <h1 className="font-display text-display-lg-mobile xl:text-display-lg text-[#1F3D2B] leading-tight">
-                        Ringkasan <span className="text-[#6D28D9]">Pemulihan</span> Kas &amp; Pajak
+                        Ringkasan <span className="text-[#4A551F]">Pemulihan</span> Kas &amp; Pajak
                     </h1>
                     <p className="font-body text-body-sm xl:text-body-md text-[#1F3D2B]/78 mt-1">
                         {totalOrders} total order tersimpan ({decemberOrders} order Des 2026) · {anomalyCount} anomali
@@ -94,10 +94,10 @@ export default function Dashboard({
                     <div className="sm:col-span-2 xl:col-span-1 rounded-[24px] bg-gradient-to-br from-[#13261B] via-[#1F3D2B] to-[#2B533B] text-[#FAF8F3] p-6 flex flex-col justify-between min-h-[168px] relative overflow-hidden credix-shadow">
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#8B5CF6]/25 blur-[40px]"
+                            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#ACBD5E]/25 blur-[40px]"
                         />
                         <div className="relative z-10 flex items-center justify-between gap-2">
-                            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#C4B5FD]">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#ACBD5E]">
                                 {primaryKpi.label}
                             </span>
                             <span className="px-2.5 py-0.5 rounded-full bg-[#E8DCC4] text-[#1F3D2B] font-mono text-[11px] font-semibold whitespace-nowrap shrink-0">
@@ -111,7 +111,7 @@ export default function Dashboard({
                             <span className="font-body text-[13px] text-[#E8DCC4]/90 truncate">
                                 {primaryKpi.subtitle}
                             </span>
-                            <span className="material-symbols-outlined text-[20px] text-[#C4B5FD]" aria-hidden="true">
+                            <span className="material-symbols-outlined text-[20px] text-[#ACBD5E]" aria-hidden="true">
                                 contactless
                             </span>
                         </div>
@@ -173,7 +173,7 @@ export default function Dashboard({
                                         onClick={() => setSelectedChannel(tab.key)}
                                         className={
                                             isActive
-                                                ? 'px-3 py-1 rounded-full font-label text-label-sm font-semibold bg-[#7C3AED] text-white'
+                                                ? 'px-3 py-1 rounded-full font-label text-label-sm font-semibold bg-[#ACBD5E] text-[#1F3D2B]'
                                                 : 'px-3 py-1 rounded-full font-label text-label-sm text-[#355240]'
                                         }
                                     >
@@ -194,8 +194,8 @@ export default function Dashboard({
                         >
                             <defs>
                                 <linearGradient id="kc-area" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.3" />
-                                    <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.01" />
+                                    <stop offset="0%" stopColor="#ACBD5E" stopOpacity="0.3" />
+                                    <stop offset="100%" stopColor="#ACBD5E" stopOpacity="0.01" />
                                 </linearGradient>
                             </defs>
                             <line
@@ -221,7 +221,7 @@ export default function Dashboard({
                             <path
                                 d={linePath}
                                 fill="none"
-                                stroke="#8B5CF6"
+                                stroke="#6D7C30"
                                 strokeWidth="3"
                                 strokeLinecap="round"
                                 vectorEffect="non-scaling-stroke"
@@ -245,7 +245,7 @@ export default function Dashboard({
                             <h2 className="font-title text-headline-md font-semibold text-[#1F3D2B]">
                                 Antrean HITL Aktif
                             </h2>
-                            <span className="font-mono text-mono-sm font-semibold text-[#6D28D9] tabular-nums">
+                            <span className="font-mono text-mono-sm font-semibold text-[#4A551F] tabular-nums">
                                 {hitlQueue.length} Gerbang
                             </span>
                         </div>
@@ -265,10 +265,10 @@ export default function Dashboard({
                                     <Link
                                         key={item.id}
                                         href="/approvals"
-                                        className="rounded-[16px] bg-[#FAF8F3] border border-[#1F3D2B]/10 p-3.5 flex flex-col gap-1 hover:border-[#7C3AED] transition-colors"
+                                        className="rounded-[16px] bg-[#FAF8F3] border border-[#1F3D2B]/10 p-3.5 flex flex-col gap-1 hover:border-[#ACBD5E] transition-colors"
                                     >
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="font-mono text-[11px] font-bold text-[#6D28D9]">
+                                            <span className="font-mono text-[11px] font-bold text-[#4A551F]">
                                                 {item.gate_code}
                                             </span>
                                             <span className="tag-warning px-2 py-0.5 rounded-full font-mono text-[11px] text-light-on-warning-soft tabular-nums">

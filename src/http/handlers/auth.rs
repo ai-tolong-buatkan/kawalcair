@@ -58,7 +58,7 @@ pub async fn login(auth: Auth<User>, Valid(form): Valid<LoginInput>) -> laravel:
         .throttle(Limit::per_minute(10))
         .await?;
 
-    inertia::flash("toast", "Selamat datang kembali di Ruang Kendali KawalCair.")?;
+    inertia::flash("toast", "Selamat datang kembali di Ruang Kendali Nusawache.")?;
     Ok(Redirect::intended(dashboard::show, ()))
 }
 
@@ -137,6 +137,6 @@ pub async fn register(
 pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {
     auth.logout().await?;
     inertia.clear_history();
-    inertia::flash("toast", "Anda telah keluar dari KawalCair.")?;
+    inertia::flash("toast", "Anda telah keluar dari Nusawache.")?;
     Ok(Redirect::to("/"))
 }

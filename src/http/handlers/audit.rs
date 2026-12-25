@@ -120,7 +120,7 @@ pub async fn dispatch_alerts(Authenticated(user): Authenticated<User>) -> larave
         tax_report.utilization_pct
     );
 
-    let delivery = webhook::dispatch_notification("KawalCair · Peringatan Dini SLA & PMK 37", &message).await;
+    let delivery = webhook::dispatch_notification("Nusawache · Peringatan Dini SLA & PMK 37", &message).await;
 
     audit::record(
         user.id,

@@ -13,23 +13,23 @@
     --color-brand-sand: #e8dcc4;
     --color-brand-sand-soft: #f3ecde;
     --color-brand-alabaster: #faf8f3;
-    --color-brand-purple: #8b5cf6;
-    --color-brand-purple-deep: #7c3aed;
-    --color-brand-purple-text: #6d28d9;
-    --color-brand-purple-soft: #c4b5fd;
-    --color-brand-purple-mist: #ede9fe;
+    --color-brand-purple: #acbd5e;
+    --color-brand-purple-deep: #98a84b;
+    --color-brand-purple-text: #4a551f;
+    --color-brand-purple-soft: #acbd5e;
+    --color-brand-purple-mist: #edf1dc;
     --color-brand-white: #ffffff;
 
     /* Backward-compatible semantic aliases remapped cleanly to Forest/Sand/Purple */
     --color-brand-navy: #1f3d2b;
-    --color-brand-teal: #7c3aed;
+    --color-brand-teal: #acbd5e;
     --color-brand-beige: #e8dcc4;
-    --color-brand-sky: #c4b5fd;
+    --color-brand-sky: #acbd5e;
 
     /* Light Theme Tokens (verified WCAG AA >= 4.5:1) */
     --color-light-primary: #1f3d2b;
     --color-light-on-primary: #faf8f3;
-    --color-light-secondary: #6d28d9;
+    --color-light-secondary: #4a551f;
     --color-light-on-secondary: #ffffff;
     --color-light-tertiary: #e8dcc4;
     --color-light-on-tertiary: #1f3d2b;
@@ -67,7 +67,8 @@
     --font-title: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-label: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-numeric: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
@@ -141,7 +142,7 @@
         scroll-behavior: smooth;
     }
     ::selection {
-        background: rgba(139, 92, 246, 0.22);
+        background: rgba(172, 189, 94, 0.38);
         color: #1f3d2b;
     }
     input[type='text'],
@@ -152,12 +153,12 @@
     select {
         appearance: none;
         outline: none;
-        caret-color: #7c3aed;
+        caret-color: #4a551f;
     }
     input[type='checkbox'] {
         width: 1rem;
         height: 1rem;
-        accent-color: #7c3aed;
+        accent-color: #4a551f;
     }
     a[href],
     button:not(:disabled),
@@ -180,8 +181,14 @@
     }
 
     :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-        outline: 2px solid #7c3aed;
+        outline: 2px solid #4a551f;
         outline-offset: 2px;
+    }
+
+    .font-mono,
+    .tabular-nums {
+        font-family: var(--font-numeric);
+        font-variant-numeric: tabular-nums lining-nums;
     }
     ::-webkit-scrollbar {
         width: 10px;
@@ -229,7 +236,7 @@
 /* Credix-Inspired Architectural Stages & Surfaces (Forest Green / Sand Beige / Electric Purple) */
 .credix-hero-stage {
     background:
-        radial-gradient(ellipse 72% 48% at 50% 8%, rgba(139, 92, 246, 0.22) 0%, transparent 62%),
+        radial-gradient(ellipse 72% 48% at 50% 8%, rgba(172, 189, 94, 0.22) 0%, transparent 62%),
         radial-gradient(circle at 82% 28%, rgba(232, 220, 196, 0.14) 0%, transparent 48%),
         radial-gradient(circle at 16% 62%, rgba(31, 61, 43, 0.65) 0%, transparent 55%),
         linear-gradient(180deg, #13261b 0%, #1f3d2b 58%, #284c36 100%);
@@ -308,17 +315,18 @@
     transform: translateY(-1px);
 }
 .credix-pill-purple {
-    background: #7c3aed;
-    color: #ffffff;
-    border: 1px solid #7c3aed;
+    background: #acbd5e;
+    color: #1f3d2b;
+    border: 1px solid #acbd5e;
     transition:
         transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
         background-color 180ms ease;
 }
 
 .credix-pill-purple:hover:not(:disabled) {
-    background: #6d28d9;
-    border-color: #6d28d9;
+    background: #98a84b;
+    border-color: #98a84b;
+    color: #1f3d2b;
     transform: translateY(-1px);
 }
 
@@ -330,7 +338,7 @@
 }
 .credix-carousel-photo {
     background:
-        radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.42) 0%, transparent 50%),
+        radial-gradient(circle at 82% 18%, rgba(172, 189, 94, 0.42) 0%, transparent 50%),
         radial-gradient(circle at 15% 85%, rgba(232, 220, 196, 0.16) 0%, transparent 48%),
         linear-gradient(155deg, #1b3626 0%, #13261b 100%);
 }
@@ -338,14 +346,14 @@
 /* Workspace & Auth compatibility helpers remapped to crisp Forest/Sand/Purple surfaces */
 .arch-navy-stage {
     background:
-        radial-gradient(ellipse 72% 48% at 75% 16%, rgba(139, 92, 246, 0.24) 0%, transparent 58%),
+        radial-gradient(ellipse 72% 48% at 75% 16%, rgba(172, 189, 94, 0.24) 0%, transparent 58%),
         radial-gradient(circle at 18% 82%, rgba(232, 220, 196, 0.12) 0%, transparent 52%),
         linear-gradient(160deg, #13261b 0%, #1f3d2b 62%, #284c36 100%);
 }
 
 .arch-navy-rail {
     background:
-        radial-gradient(circle at 82% 16%, rgba(139, 92, 246, 0.2) 0%, transparent 52%),
+        radial-gradient(circle at 82% 16%, rgba(172, 189, 94, 0.2) 0%, transparent 52%),
         linear-gradient(168deg, #13261b 0%, #1f3d2b 70%, #264834 100%);
 }
 
@@ -398,8 +406,8 @@
     border: 1px solid rgba(30, 92, 80, 0.32);
 }
 .tag-purple {
-    background: #ede9fe;
-    border: 1px solid rgba(109, 40, 217, 0.28);
+    background: #edf1dc;
+    border: 1px solid rgba(74, 85, 31, 0.28);
 }
 .credix-fade-left {
     background: linear-gradient(90deg, #faf8f3 0%, rgba(250, 248, 243, 0) 100%);
@@ -588,7 +596,7 @@ html[data-kc-nav='fade-enter'] main {
         90deg,
         transparent 0%,
         rgba(232, 220, 196, 0.22) 38%,
-        rgba(139, 92, 246, 0.12) 52%,
+        rgba(172, 189, 94, 0.12) 52%,
         rgba(232, 220, 196, 0.16) 66%,
         transparent 100%
     );
@@ -629,9 +637,9 @@ html[data-kc-nav='fade-enter'] main {
 .kc-skeleton-purple {
     background: linear-gradient(
         90deg,
-        rgba(139, 92, 246, 0.16) 25%,
-        rgba(196, 181, 253, 0.34) 50%,
-        rgba(139, 92, 246, 0.16) 75%
+        rgba(172, 189, 94, 0.16) 25%,
+        rgba(172, 189, 94, 0.34) 50%,
+        rgba(172, 189, 94, 0.16) 75%
     );
     background-size: 200% 100%;
     animation: kc-shimmer 1.35s ease-in-out infinite;
@@ -838,7 +846,7 @@ html[data-kc-nav='fade-enter'] main {
     }
 }
 
-/* Exact Credix Component Primitives (Forest Green #1F3D2B / Sand Beige #E8DCC4 / Electric Purple #8B5CF6) */
+/* Exact Credix Component Primitives (Forest Green #1F3D2B / Sand Beige #E8DCC4 / Electric Purple #ACBD5E) */
 .credix-container {
     width: 100%;
     max-width: 1270px;
@@ -885,7 +893,7 @@ html[data-kc-nav='fade-enter'] main {
     font-weight: 500;
     line-height: 1.1;
     color: #1f3d2b;
-    border: 1px solid rgba(139, 92, 246, 0.34);
+    border: 1px solid rgba(172, 189, 94, 0.34);
     background-image: linear-gradient(180deg, #dfd2b7 0%, #f5efe2 50%, #dfd2b7 100%);
     transition:
         transform 325ms cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -945,9 +953,9 @@ html[data-kc-nav='fade-enter'] main {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.1;
-    background: #7c3aed;
-    color: #ffffff;
-    border: 1px solid #7c3aed;
+    background: #acbd5e;
+    color: #1f3d2b;
+    border: 1px solid #acbd5e;
     transition:
         transform 325ms cubic-bezier(0.175, 0.885, 0.32, 1.275),
         background-color 250ms ease,
@@ -957,8 +965,9 @@ html[data-kc-nav='fade-enter'] main {
 
 .credix-btn-purple:hover:not(:disabled) {
     transform: scale(1.04);
-    background: #6d28d9;
-    border-color: #6d28d9;
+    background: #98a84b;
+    border-color: #98a84b;
+    color: #1f3d2b;
 }
 
 .credix-btn-purple:disabled {
@@ -993,8 +1002,8 @@ html[data-kc-nav='fade-enter'] main {
 }
 
 .credix-input-glass:focus {
-    border-color: #c4b5fd;
-    box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.25);
+    border-color: #acbd5e;
+    box-shadow: 0 0 0 3px rgba(172, 189, 94, 0.25);
 }
 
 .credix-textarea-glass {
@@ -1018,8 +1027,8 @@ html[data-kc-nav='fade-enter'] main {
 }
 
 .credix-textarea-glass:focus {
-    border-color: #c4b5fd;
-    box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.25);
+    border-color: #acbd5e;
+    box-shadow: 0 0 0 3px rgba(172, 189, 94, 0.25);
 }
 
 .credix-footer-input {
@@ -1040,7 +1049,7 @@ html[data-kc-nav='fade-enter'] main {
 }
 
 .credix-footer-input:focus {
-    border-color: #6d28d9;
+    border-color: #4a551f;
 }
 /* Marquee Strip (Credix seamless loop with pause toggle & reduced-motion support) */
 @keyframes kc-marquee {

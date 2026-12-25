@@ -145,7 +145,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 void createInertiaApp({
     serverHead: true,
     progress: {
-        color: '#8B5CF6',
+        color: '#ACBD5E',
     },
 });
 

@@ -328,7 +328,7 @@ pub async fn seed_sandbox_for_user(user: &User, reset: bool) -> laravel::Result<
     audit::record(
         user.id,
         "SYSTEM",
-        "KawalCair Sandbox Seeder",
+        "Nusawache Sandbox Seeder",
         "ingest",
         "SEED_SANDBOX · 450 order lintas Shopee, TikTok Shop & Tokopedia dimuat",
         "SANDBOX-450",

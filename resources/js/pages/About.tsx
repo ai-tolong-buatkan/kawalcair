@@ -50,7 +50,7 @@ const TEAM_MEMBERS = [
         role: 'Ketua Tim · Arsitektur Sistem & Agen AI',
         focus: 'Orkestrasi 6 tool Rust, SSE streaming, dan integrasi Gemini Live.',
         bg: 'bg-[#1F3D2B] text-[#FAF8F3]',
-        accent: 'text-[#C4B5FD]',
+        accent: 'text-[#ACBD5E]',
     },
     {
         initials: 'KF',
@@ -68,7 +68,7 @@ const TEAM_MEMBERS = [
         role: 'Antarmuka Pengguna & Sistem Desain',
         focus: 'Desain Plus Jakarta Sans, antarmuka responsif Inertia React, dan aksesibilitas.',
         bg: 'bg-[#E8DCC4] text-[#1F3D2B]',
-        accent: 'text-[#6D28D9]',
+        accent: 'text-[#4A551F]',
     },
     {
         initials: 'UN',
@@ -76,8 +76,8 @@ const TEAM_MEMBERS = [
         nim: '267006111148',
         role: 'Riset Domain UMKM, Pajak & Pengujian',
         focus: 'Pemodelan aturan PMK 37/2025, skenario 450 order sandbox, dan validasi QA.',
-        bg: 'bg-[#7C3AED] text-white',
-        accent: 'text-[#EDE9FE]',
+        bg: 'bg-[#ACBD5E] text-[#1F3D2B]',
+        accent: 'text-[#1F3D2B]',
     },
 ] as const;
 
@@ -206,7 +206,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                                     Merancang Kolaborasi Agen AI dan Manusia yang Dapat Diaudit
                                 </h1>
                                 <p className="kc-load-2 mt-5 font-body text-[16px] sm:text-[18px] leading-[1.6] text-[#E8DCC4]/95 max-w-[610px]">
-                                    KawalCair dibangun oleh tim mahasiswa Universitas Siliwangi untuk menjawab masalah
+                                    Nusawache dibangun oleh tim mahasiswa Universitas Siliwangi untuk menjawab masalah
                                     nyata UMKM multi-marketplace: potongan tersembunyi, retur COD, dan kepatuhan pajak
                                     PMK 37/2025.
                                 </p>
@@ -250,7 +250,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                                             rawan salah hitung dan tidak terhubung ke aksi nyata.
                                         </p>
                                         <p className="font-body text-[16px] leading-[1.65] text-[#1F3D2B]/84">
-                                            KawalCair memisahkan tugas secara disiplin: mesin Rust menghitung setiap
+                                            Nusawache memisahkan tugas secara disiplin: mesin Rust menghitung setiap
                                             Rupiah secara deterministik, agen AI merencanakan alur kerja lintas 6 tool,
                                             dan pemilik usaha tetap menjadi validator akhir melalui 3 gerbang
                                             persetujuan.
@@ -259,7 +259,7 @@ export default function About({ signedIn, stats }: AboutProps) {
 
                                     <div className="pt-6 border-t border-[#1F3D2B]/16 flex flex-wrap items-center justify-between gap-4">
                                         <div>
-                                            <p className="font-mono text-[12px] font-bold text-[#6D28D9]">
+                                            <p className="font-mono text-[12px] font-bold text-[#4A551F]">
                                                 TECH LEAGUE 2026 · GDGoC IPB
                                             </p>
                                             <p className="font-body text-[13.5px] text-[#1F3D2B]/78">
@@ -342,7 +342,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                                     className={
                                         idx === activeSlide
                                             ? 'w-8 h-2.5 rounded-full bg-[#1F3D2B] transition-all'
-                                            : 'w-2.5 h-2.5 rounded-full bg-[#1F3D2B]/25 hover:bg-[#6D28D9] transition-all'
+                                            : 'w-2.5 h-2.5 rounded-full bg-[#1F3D2B]/25 hover:bg-[#98A84B] transition-all'
                                     }
                                 />
                             ))}
@@ -378,7 +378,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                     <Reveal className="max-w-[740px]">
                         <span className="credix-tag">TIM PENGEMBANG</span>
                         <h2 className="mt-4 font-display text-[32px] sm:text-[46px] font-medium leading-[1.18] tracking-[-0.02em]">
-                            Empat Mahasiswa Universitas Siliwangi di Balik KawalCair
+                            Empat Mahasiswa Universitas Siliwangi di Balik Nusawache
                         </h2>
                         <p className="mt-4 font-body text-[16px] leading-[1.6] text-[#1F3D2B]/78">
                             Seluruh arsitektur backend, desain antarmuka, dan pengujian skenario kompetisi dikerjakan
@@ -406,7 +406,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                                 <h3 className="mt-4 font-display text-[20px] font-semibold leading-[1.25]">
                                     {member.name}
                                 </h3>
-                                <p className="mt-1 font-label text-[14.5px] font-medium text-[#6D28D9]">
+                                <p className="mt-1 font-label text-[14.5px] font-medium text-[#4A551F]">
                                     {member.role}
                                 </p>
                                 <p className="mt-2 font-body text-[14px] leading-[1.55] text-[#1F3D2B]/76">
@@ -437,7 +437,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                                 Langkah Keberlanjutan Pasca-Kompetisi
                             </h2>
                             <p className="mt-4 font-body text-[16px] leading-[1.6] text-[#1F3D2B]/78">
-                                Arsitektur KawalCair disiapkan untuk bertumbuh dari prototipe kompetisi menjadi alat
+                                Arsitektur Nusawache disiapkan untuk bertumbuh dari prototipe kompetisi menjadi alat
                                 operasional harian bagi seller UMKM dan mitra akuntan di seluruh Indonesia.
                             </p>
                         </Reveal>
@@ -450,7 +450,7 @@ export default function About({ signedIn, stats }: AboutProps) {
                                     className="group border-b border-[#1F3D2B]/16 px-5 py-7 rounded-[16px] hover:bg-[#E8DCC4] transition-colors flex items-start justify-between gap-5"
                                 >
                                     <div className="flex flex-col gap-1.5">
-                                        <span className="font-mono text-[12px] font-semibold text-[#6D28D9]">
+                                        <span className="font-mono text-[12px] font-semibold text-[#4A551F]">
                                             {item.phase}
                                         </span>
                                         <span className="font-display text-[20px] sm:text-[23px] font-medium leading-[1.3]">

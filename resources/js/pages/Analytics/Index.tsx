@@ -126,7 +126,7 @@ export default function AnalyticsIndex({ skus, codHeatmap, tariffAlerts, isTaxEx
                                 max={25}
                                 value={promo}
                                 onChange={(e) => setPromo(Number(e.target.value))}
-                                className="w-full accent-[#7C3AED]"
+                                className="w-full accent-[#ACBD5E]"
                             />
                         </div>
 
@@ -143,7 +143,7 @@ export default function AnalyticsIndex({ skus, codHeatmap, tariffAlerts, isTaxEx
                                 step={0.5}
                                 value={admin}
                                 onChange={(e) => setAdmin(Number(e.target.value))}
-                                className="w-full accent-[#7C3AED]"
+                                className="w-full accent-[#ACBD5E]"
                             />
                         </div>
 
@@ -159,7 +159,7 @@ export default function AnalyticsIndex({ skus, codHeatmap, tariffAlerts, isTaxEx
                                 max={20}
                                 value={affiliate}
                                 onChange={(e) => setAffiliate(Number(e.target.value))}
-                                className="w-full accent-[#7C3AED]"
+                                className="w-full accent-[#ACBD5E]"
                             />
                         </div>
 
@@ -176,7 +176,7 @@ export default function AnalyticsIndex({ skus, codHeatmap, tariffAlerts, isTaxEx
                                 step={1000}
                                 value={ongkir}
                                 onChange={(e) => setOngkir(Number(e.target.value))}
-                                className="w-full accent-[#7C3AED]"
+                                className="w-full accent-[#ACBD5E]"
                             />
                         </div>
                     </div>

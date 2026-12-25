@@ -56,7 +56,7 @@ const FEATURED_ARTICLE: ArticleItem = {
     paragraphs: [
         'Banyak pelaku UMKM mengira batas peredaran bruto tidak kena pajak Rp 500 juta per tahun berlaku terpisah untuk tiap akun toko di Shopee, TikTok Shop, dan Tokopedia. Padahal perhitungan ambang berlaku secara kumulatif pada satu Nomor Pokok Wajib Pajak (NPWP 16 digit) dalam satu tahun pajak.',
         'Kesalahan kedua yang paling sering terjadi adalah memasukkan potongan voucher subsidi platform ke dalam pengurang Dasar Pengenaan Pajak (DPP), padahal secara fiskal hanya diskon yang ditanggung penjual sendiri yang mengurangi nilai peredaran bruto. Tanpa pemisahan otomatis di tingkat baris mutasi, angka omzet di pembukuan internal sering meleset dari catatan marketplace.',
-        'Melalui modul F3 Tax Guard di KawalCair, mesin Rust menggabungkan omzet bruto lintas kanal secara deterministik, memisahkan voucher toko dan platform, lalu memberi peringatan dini saat kuota melewati 80% serta menyiapkan CSV Coretax melalui Gerbang Persetujuan Gate C.',
+        'Melalui modul F3 Tax Guard di Nusawache, mesin Rust menggabungkan omzet bruto lintas kanal secara deterministik, memisahkan voucher toko dan platform, lalu memberi peringatan dini saat kuota melewati 80% serta menyiapkan CSV Coretax melalui Gerbang Persetujuan Gate C.',
     ],
     takeaways: [
         'Batas Rp 500 juta per tahun dihitung gabungan lintas seluruh toko dalam satu NPWP 16 digit.',
@@ -79,7 +79,7 @@ const ARTICLES: ArticleItem[] = [
         paragraphs: [
             'Ketika puluhan hingga ratusan pesanan cair sekaligus, laporan ringkas di beranda seller center jarang memperlihatkan detail mengapa nilai bersih yang masuk rekening lebih kecil 2% hingga 5% dari perkiraan awal.',
             'Audit baris demi baris biasanya menemukan lima pola utama: tarif kategori komisi berubah mendadak, biaya partisipasi kampanye ekstra ganda, selisih berat volumetrik ekspedisi, ongkir retur yang dibebankan dua kali, serta pesanan COD berstatus hilang di hub transit yang melewati batas SLA klaim.',
-            'KawalCair menandai setiap invoice yang menyimpang di atas ambang toleransi dan menampilkan hitungan mundur SLA banding sehingga pemilik toko cukup meninjau paket yang benar-benar mendesak.',
+            'Nusawache menandai setiap invoice yang menyimpang di atas ambang toleransi dan menampilkan hitungan mundur SLA banding sehingga pemilik toko cukup meninjau paket yang benar-benar mendesak.',
         ],
         takeaways: [
             'Cocokkan nilai cair per nomor pesanan, bukan hanya total pencairan mingguan.',
@@ -100,7 +100,7 @@ const ARTICLES: ArticleItem[] = [
         paragraphs: [
             'Dalam penjualan daring modern, potongan biaya tidak berhenti pada komisi dasar marketplace. Ada biaya layanan gratis ongkir ekstra, potongan flash sale, komisi kreator afiliasi, biaya iklan per klik, serta biaya pengemasan ulang untuk paket COD yang kembali.',
             'Ketika sebuah SKU dijual dengan margin kotor tipis lalu digabungkan dengan voucher toko dan komisi afiliasi 8%, setiap transaksi tambahan justru memperbesar kerugian tunai. Fenomena inilah yang disebut Bleeding SKU.',
-            'Detektor F4 dan Simulator What-If T2 pada KawalCair menghitung margin bersih per SKU langsung dari mutasi historis dan memungkinkan pemilik menguji kenaikan harga atau penyesuaian voucher sebelum menerbitkan keputusan di Gate B.',
+            'Detektor F4 dan Simulator What-If T2 pada Nusawache menghitung margin bersih per SKU langsung dari mutasi historis dan memungkinkan pemilik menguji kenaikan harga atau penyesuaian voucher sebelum menerbitkan keputusan di Gate B.',
         ],
         takeaways: [
             'Hitung margin bersih dengan memasukkan biaya iklan, afiliasi, dan cadangan retur COD.',
@@ -121,7 +121,7 @@ const ARTICLES: ArticleItem[] = [
         paragraphs: [
             'Mematikan metode Bayar di Tempat (COD) di seluruh Indonesia sering kali menurunkan volume pesanan hingga 30% di kategori fashion dan perlengkapan rumah tangga. Namun membiarkannya terbuka tanpa kendali di wilayah dengan tingkat gagal kirim tinggi membuat biaya pengemasan dan ongkir retur membengkak.',
             'Pendekatan berbasis data jauh lebih efektif: kelompokkan tingkat retur gagal kirim per provinsi dan kabupaten, lalu terapkan kebijakan konfirmasi alamat otomatis atau batas maksimal nilai belanja COD khusus pada zona merah.',
-            'Heatmap COD Zona Merah (T1) di KawalCair memvisualisasikan provinsi berisiko tinggi lengkap dengan estimasi kerugian ongkir retur sehingga keputusan operasional tetap terukur.',
+            'Heatmap COD Zona Merah (T1) di Nusawache memvisualisasikan provinsi berisiko tinggi lengkap dengan estimasi kerugian ongkir retur sehingga keputusan operasional tetap terukur.',
         ],
         takeaways: [
             'Pisahkan wilayah aman dan zona merah berdasarkan rasio retur historis.',
@@ -141,7 +141,7 @@ const ARTICLES: ArticleItem[] = [
         imageAlt: 'Ilustrasi tata kelola persetujuan finansial manusia dan agen AI',
         paragraphs: [
             'Dalam sistem keuangan UMKM, satu kesalahan perubahan harga katalog atau pengiriman dokumen pajak yang keliru dapat langsung berdampak pada arus kas dan kepatuhan hukum. Karena itu, otomasi penuh tanpa jeda verifikasi tidak cocok untuk aksi berisiko tinggi.',
-            'KawalCair membagi pekerjaan secara tegas: agen AI menjalankan 6 tool baca dan simulasi secara otonom untuk mengumpulkan anomali, menyusun draf banding, dan menghitung proyeksi margin, lalu selalu berhenti pada 3 gerbang HITL (Gate A Sengketa, Gate B Harga SKU, dan Gate C Ekspor Pajak).',
+            'Nusawache membagi pekerjaan secara tegas: agen AI menjalankan 6 tool baca dan simulasi secara otonom untuk mengumpulkan anomali, menyusun draf banding, dan menghitung proyeksi margin, lalu selalu berhenti pada 3 gerbang HITL (Gate A Sengketa, Gate B Harga SKU, dan Gate C Ekspor Pajak).',
             'Setiap gerbang dilindungi pengecekan peran RBAC (HTTP 403 bila peran tidak berwenang), token persetujuan bertanda tangan, serta kunci idempotensi (HTTP 409) agar eksekusi tidak pernah terjadi dua kali.',
         ],
         takeaways: [
@@ -157,12 +157,12 @@ const ARTICLES: ArticleItem[] = [
         readTime: '5 menit baca',
         title: 'Mode Ganda Gemini Live & Deterministic Fallback untuk Keandalan Skala Produksi',
         excerpt:
-            'Bagaimana KawalCair menggabungkan penalaran fleksibel Google Gemini dengan mesin orkestrasi cadangan deterministik di backend Laravel Rust.',
+            'Bagaimana Nusawache menggabungkan penalaran fleksibel Google Gemini dengan mesin orkestrasi cadangan deterministik di backend Laravel Rust.',
         image: '/images/credix/hero-canopy.jpg',
         imageAlt: 'Arsitektur rekayasa sistem dengan keandalan tinggi',
         paragraphs: [
             'Ketergantungan penuh pada satu API model bahasa eksternal membawa dua risiko nyata: gangguan jaringan atau batas kuota di saat kritis, serta potensi ketidaktepatan aritmetika bila model menghitung angka secara langsung di dalam teks.',
-            'Pada KawalCair, Google Gemini berperan sebagai perencana yang memilih urutan pemanggilan tool dan menyusun ringkasan bahasa Indonesia yang mudah dipahami. Seluruh angka Rupiah dihitung oleh fungsi Rust murni yang membaca MySQL.',
+            'Pada Nusawache, Google Gemini berperan sebagai perencana yang memilih urutan pemanggilan tool dan menyusun ringkasan bahasa Indonesia yang mudah dipahami. Seluruh angka Rupiah dihitung oleh fungsi Rust murni yang membaca MySQL.',
             'Ketika variabel GEMINI_API_KEY tidak terpasang atau terjadi batas kuota, sistem otomatis beralih ke Deterministic Fallback Orchestrator yang tetap mengeksekusi 6 tool identik dan menerbitkan gerbang HITL yang sama persis.',
         ],
         takeaways: [
@@ -183,7 +183,7 @@ const ARTICLES: ArticleItem[] = [
         imageAlt: 'Verifikasi dokumentasi bukti pengiriman untuk arsip sengketa',
         paragraphs: [
             'Banyak pengajuan banding penjual ditolak bukan karena klaimnya salah, melainkan karena bukti resi, foto timbangan, dan rincian selisih nominal tercecer di obrolan terpisah atau terlambat dikirim melewati batas waktu.',
-            'Evidence Vault pada KawalCair menautkan langsung dokumen foto timbang dari Admin Gudang ke nomor invoice anomali dan mencatat sidik jari kriptografi SHA-256 saat berkas diunggah.',
+            'Evidence Vault pada Nusawache menautkan langsung dokumen foto timbang dari Admin Gudang ke nomor invoice anomali dan mencatat sidik jari kriptografi SHA-256 saat berkas diunggah.',
             'Begitu pemilik menekan Setujui pada Gate A, generator PDF 1.4 native Rust langsung merakit lembar ringkasan sengketa lengkap dengan tabel selisih dan referensi bukti yang siap diunggah ke pusat resolusi marketplace.',
         ],
         takeaways: [
@@ -234,7 +234,7 @@ export default function Blog({ signedIn }: BlogProps) {
                             Wawasan &amp; Panduan Operasional UMKM
                         </h1>
                         <p className="kc-load-2 font-body text-[16px] leading-[1.6] text-[#1F3D2B]/78">
-                            Catatan domain dan arsitektur dari tim KawalCair seputar PMK 37/2025, forensik selisih
+                            Catatan domain dan arsitektur dari tim Nusawache seputar PMK 37/2025, forensik selisih
                             pencairan marketplace, analisis margin SKU, dan tata kelola agen AI.
                         </p>
                     </div>
@@ -259,7 +259,7 @@ export default function Blog({ signedIn }: BlogProps) {
                                 <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] text-[#355240]">
                                     <span>{FEATURED_ARTICLE.date}</span>
                                     <span>·</span>
-                                    <span className="font-semibold text-[#6D28D9]">{FEATURED_ARTICLE.category}</span>
+                                    <span className="font-semibold text-[#4A551F]">{FEATURED_ARTICLE.category}</span>
                                     <span>·</span>
                                     <span>{FEATURED_ARTICLE.readTime}</span>
                                 </div>
@@ -309,7 +309,7 @@ export default function Blog({ signedIn }: BlogProps) {
                                         <div>
                                             <div className="flex items-center justify-between gap-2 font-mono text-[11.5px] text-[#355240]">
                                                 <span>{article.date}</span>
-                                                <span className="font-semibold text-[#6D28D9]">{article.category}</span>
+                                                <span className="font-semibold text-[#4A551F]">{article.category}</span>
                                             </div>
                                             <h3 className="mt-3 font-display text-[20px] font-medium leading-[1.3] tracking-[-0.015em]">
                                                 {article.title}
@@ -319,7 +319,7 @@ export default function Blog({ signedIn }: BlogProps) {
                                             </p>
                                         </div>
 
-                                        <span className="inline-flex items-center gap-1.5 font-label text-[13.5px] font-semibold text-[#1F3D2B] group-hover:text-[#6D28D9] transition-colors">
+                                        <span className="inline-flex items-center gap-1.5 font-label text-[13.5px] font-semibold text-[#1F3D2B] group-hover:text-[#4A551F] transition-colors">
                                             Baca panduan · {article.readTime}
                                         </span>
                                     </div>
@@ -350,7 +350,7 @@ export default function Blog({ signedIn }: BlogProps) {
                 >
                     <div className="w-full max-w-[760px] max-h-[88vh] overflow-y-auto rounded-[24px] bg-[#FAF8F3] border border-[#1F3D2B]/20 credix-shadow">
                         <div className="sticky top-0 z-10 px-6 sm:px-8 py-4 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#1F3D2B]/14 flex items-center justify-between gap-4">
-                            <span className="font-mono text-[12px] font-semibold text-[#6D28D9]">
+                            <span className="font-mono text-[12px] font-semibold text-[#4A551F]">
                                 {openArticle.category} · {openArticle.date} · {openArticle.readTime}
                             </span>
                             <button
@@ -412,7 +412,7 @@ export default function Blog({ signedIn }: BlogProps) {
                                 <Link
                                     href="/features"
                                     onClick={() => setOpenArticle(null)}
-                                    className="font-label text-[14.5px] font-semibold text-[#6D28D9] underline underline-offset-4"
+                                    className="font-label text-[14.5px] font-semibold text-[#4A551F] underline underline-offset-4"
                                 >
                                     Lihat modul terkait di halaman Fitur
                                 </Link>

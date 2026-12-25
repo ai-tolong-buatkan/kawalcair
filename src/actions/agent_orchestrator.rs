@@ -297,7 +297,7 @@ pub async fn execute_audit_run(
     audit::record(
         user.id,
         "AGENT",
-        "Agen KawalCair",
+        "Agen Nusawache",
         "hitl",
         "PAUSE_HITL · Antrean Gerbang A, B, C",
         &run.run_code,
@@ -311,7 +311,7 @@ pub async fn execute_audit_run(
             "Audit {} selesai: {} order selisih (SLA min {} jam), kuota PMK 37/2025 di {:.1}% dari Rp 500 Jt.",
             run.run_code, payout_report.anomaly_count, gate_a_sla, tax_report.utilization_pct
         );
-        let _ = webhook::dispatch_notification("KawalCair · Peringatan Dini Audit", &alert_msg).await;
+        let _ = webhook::dispatch_notification("Nusawache · Peringatan Dini Audit", &alert_msg).await;
     }
 
     Ok(run)
@@ -464,13 +464,13 @@ pub async fn decide_approval_gate(
                 ]);
             }
 
-            let file_name = format!("Banding_KawalCair_GateA_{}.pdf", gate.id);
+            let file_name = format!("Banding_Nusawache_GateA_{}.pdf", gate.id);
             let rel_path = format!("storage/app/kawalcair/packs/{file_name}");
             let seal_seed = format!("GATE_A|{}|{}|{}", gate.id, total_claim, user.npwp16);
             let provisional_seal = sha256_hex(seal_seed.as_bytes());
             let pdf_bytes = build_pdf_document(
                 "BERKAS BANDING PENCAIRAN MARKETPLACE",
-                "Dokumen Resmi Sanggahan Selisih Fee & Ongkir Retur COD - KawalCair",
+                "Dokumen Resmi Sanggahan Selisih Fee & Ongkir Retur COD - Nusawache",
                 &[
                     ("Entitas Usaha".into(), user.entity_name.clone()),
                     ("NPWP / NIK (16 Digit)".into(), user.npwp16.clone()),
@@ -482,7 +482,7 @@ pub async fn decide_approval_gate(
                 &["Order".into(), "Kanal".into(), "Temuan Anomali".into(), "Klaim".into(), "Bukti SHA-256".into()],
                 &table_rows,
                 &[
-                    "Seluruh angka dihitung oleh mesin forensik deterministik KawalCair (0% halusinasi LLM).".into(),
+                    "Seluruh angka dihitung oleh mesin forensik deterministik Nusawache (0% halusinasi LLM).".into(),
                     "Berkas ini telah melalui verifikasi Gerbang A (Human-in-the-Loop) sebelum diterbitkan.".into(),
                 ],
                 &short_hash(&provisional_seal),
@@ -491,7 +491,7 @@ pub async fn decide_approval_gate(
             tokio::fs::write(&rel_path, &pdf_bytes).await?;
 
             let wh_status = webhook::dispatch_notification(
-                "KawalCair · Berkas Banding Gate A Diterbitkan",
+                "Nusawache · Berkas Banding Gate A Diterbitkan",
                 &format!(
                     "{} menyetujui {} order senilai {} ({file_name}).",
                     user.name,
@@ -590,7 +590,7 @@ pub async fn decide_approval_gate(
             let seal = sha256_hex(format!("GATE_B|{}|{}", gate.id, updated_skus).as_bytes());
             let pdf_bytes = build_pdf_document(
                 "LAMPIRAN REVISI HARGA & PEMBATASAN COD",
-                "Dokumen Perubahan Harga Terotorisasi HITL - KawalCair",
+                "Dokumen Perubahan Harga Terotorisasi HITL - Nusawache",
                 &[
                     ("Entitas Usaha".into(), user.entity_name.clone()),
                     ("Disetujui Oleh".into(), format!("{} ({})", user.name, user.role_label())),
@@ -599,14 +599,14 @@ pub async fn decide_approval_gate(
                 ],
                 &["SKU".into(), "Harga Lama".into(), "Harga Baru".into(), "Pause COD Wilayah".into()],
                 &snapshot_rows,
-                &["Perubahan harga telah disimpan ke tabel sku_costs di basis data KawalCair.".into()],
+                &["Perubahan harga telah disimpan ke tabel sku_costs di basis data Nusawache.".into()],
                 &short_hash(&seal),
             );
             let file_hash = sha256_hex(&pdf_bytes);
             tokio::fs::write(&rel_path, &pdf_bytes).await?;
 
             let wh_status = webhook::dispatch_notification(
-                "KawalCair · Koreksi Harga Gate B Diterapkan",
+                "Nusawache · Koreksi Harga Gate B Diterapkan",
                 &format!("{} menyetujui penyesuaian {updated_skus} SKU.", user.name),
             )
             .await;
@@ -654,7 +654,7 @@ pub async fn decide_approval_gate(
             tokio::fs::write(&csv_path, csv_content.as_bytes()).await?;
 
             let wh_status = webhook::dispatch_notification(
-                "KawalCair · Rekonsiliasi PMK 37/2025 Dikunci",
+                "Nusawache · Rekonsiliasi PMK 37/2025 Dikunci",
                 &format!(
                     "{} mengunci {} baris e-Bupot Coretax (kuota {:.1}%).",
                     user.name,
@@ -698,7 +698,7 @@ pub async fn decide_approval_gate(
                 .collect();
             let pdf_bytes = build_pdf_document(
                 "SURAT PERNYATAAN & REKONSILIASI PMK 37/2025",
-                "Lampiran Kepatuhan PPh Pasal 22 (0,5%) Lintas Marketplace - KawalCair",
+                "Lampiran Kepatuhan PPh Pasal 22 (0,5%) Lintas Marketplace - Nusawache",
                 &[
                     ("Nama Entitas".into(), user.entity_name.clone()),
                     ("NPWP / NIK (16 Digit)".into(), user.npwp16.clone()),

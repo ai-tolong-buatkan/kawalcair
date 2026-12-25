@@ -47,7 +47,7 @@ export default function Login() {
                     <div className="flex flex-col items-center text-center gap-[9px]">
                         <span className="credix-tag">Ruang Kendali</span>
                         <h1 className="font-display text-[34px] sm:text-[48px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1F3D2B]">
-                            Masuk ke KawalCair
+                            Masuk ke Nusawache
                         </h1>
                         <p className="font-body text-[16px] leading-[1.55] tracking-[0.02em] text-[#1F3D2B]/80 max-w-[520px]">
                             Kelola audit pencairan lintas marketplace, kepatuhan PMK 37/2025, dan otorisasi HITL dalam
@@ -158,7 +158,7 @@ export default function Login() {
                                         type="button"
                                         disabled={enteringSandbox}
                                         onClick={handleEnterSandbox}
-                                        className="font-label text-[13px] font-semibold text-[#E8DCC4] underline underline-offset-4 decoration-[#C4B5FD] hover:text-[#FAF8F3] disabled:opacity-60"
+                                        className="font-label text-[13px] font-semibold text-[#E8DCC4] underline underline-offset-4 decoration-[#ACBD5E] hover:text-[#FAF8F3] disabled:opacity-60"
                                     >
                                         {enteringSandbox ? 'Memuat...' : 'Masuk Tanpa Akun'}
                                     </button>
@@ -178,7 +178,7 @@ export default function Login() {
                                                 onClick={() => setSelectedRole(chip.key)}
                                                 className={
                                                     isActive
-                                                        ? 'py-1.5 rounded-full bg-[#7C3AED] text-white font-label text-[12px] font-semibold'
+                                                        ? 'py-1.5 rounded-full bg-[#ACBD5E] text-[#1F3D2B] font-label text-[12px] font-semibold'
                                                         : 'py-1.5 rounded-full font-label text-[12px] text-[#E8DCC4] hover:text-[#FAF8F3]'
                                                 }
                                             >
@@ -195,7 +195,7 @@ export default function Login() {
                         Belum punya akun?{' '}
                         <Link
                             href="/register"
-                            className="font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9]"
+                            className="font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F]"
                         >
                             Daftar UMKM
                         </Link>

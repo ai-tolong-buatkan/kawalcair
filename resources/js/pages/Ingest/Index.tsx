@@ -319,7 +319,7 @@ export default function IngestIndex({
                                         <thead>
                                             <tr className="border-b border-light-primary/10 font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted">
                                                 <th className="py-2.5 pr-4">Kolom Sumber</th>
-                                                <th className="py-2.5 pr-4">Skema KawalCair</th>
+                                                <th className="py-2.5 pr-4">Skema Nusawache</th>
                                                 <th className="py-2.5 text-right">Akurasi</th>
                                             </tr>
                                         </thead>

@@ -230,7 +230,7 @@ export function HeroSandboxPreview({
                                             <span className="flex items-center gap-2 truncate">
                                                 <span
                                                     className={`material-symbols-outlined text-[16px] shrink-0 ${
-                                                        active ? 'text-[#6D28D9]' : 'text-[#355240]'
+                                                        active ? 'text-[#4A551F]' : 'text-[#355240]'
                                                     }`}
                                                     aria-hidden="true"
                                                 >
@@ -239,7 +239,7 @@ export function HeroSandboxPreview({
                                                 <span className="truncate">{item.label}</span>
                                             </span>
                                             {item.badge && (
-                                                <span className="px-1.5 py-0.5 rounded-full bg-[#7C3AED] text-white font-mono text-[10px] leading-none shrink-0">
+                                                <span className="px-1.5 py-0.5 rounded-full bg-[#ACBD5E] text-[#1F3D2B] font-mono text-[10px] leading-none shrink-0">
                                                     <CountUpNumber value={gatesEnforced} durationMs={750} />
                                                 </span>
                                             )}
@@ -252,7 +252,7 @@ export function HeroSandboxPreview({
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <div className="px-2.5 py-1 rounded-full bg-[#EDE9FE] border border-[#6D28D9]/18 font-mono text-[10px] font-semibold text-[#6D28D9] text-center truncate">
+                    <div className="px-2.5 py-1 rounded-full bg-[#EDF1DC] border border-[#4A551F]/18 font-mono text-[10px] font-semibold text-[#4A551F] text-center truncate">
                         {aiEngineMode === 'gemini_live' ? '● Gemini API Live' : '● Fallback Deterministik'}
                     </div>
                     <div className="flex items-center gap-2 px-1">
@@ -301,7 +301,7 @@ export function HeroSandboxPreview({
                 {/* Top Breadcrumb Bar matching Sandbox header */}
                 <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#1F3D2B]/10">
                     <span className="font-mono text-[11px] text-[#355240] truncate">
-                        KawalCair /{' '}
+                        Nusawache /{' '}
                         <strong className="text-[#1F3D2B]">
                             {SIDEBAR_GROUPS.flatMap((g) => g.items).find((i) => i.key === activeTab)?.label}
                         </strong>
@@ -323,7 +323,7 @@ export function HeroSandboxPreview({
                     <div key="tab-dashboard" className="kc-tab-enter flex-1 flex flex-col gap-3 min-h-0">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <h3 className="font-display text-[17px] sm:text-[19px] font-bold text-[#1F3D2B] leading-tight">
-                                Ringkasan <span className="text-[#6D28D9]">Pemulihan</span> Kas &amp; Pajak
+                                Ringkasan <span className="text-[#4A551F]">Pemulihan</span> Kas &amp; Pajak
                             </h3>
                             <div
                                 className="flex items-center gap-0.5 p-0.5 rounded-full bg-[#E8DCC4]/70 border border-[#1F3D2B]/12"
@@ -346,7 +346,7 @@ export function HeroSandboxPreview({
                                             onClick={() => handleSelectChannel(ch)}
                                             className={
                                                 active
-                                                    ? 'px-2.5 py-1 rounded-full bg-[#7C3AED] text-white font-label text-[10.5px] font-semibold whitespace-nowrap'
+                                                    ? 'px-2.5 py-1 rounded-full bg-[#ACBD5E] text-[#1F3D2B] font-label text-[10.5px] font-semibold whitespace-nowrap'
                                                     : 'px-2.5 py-1 rounded-full font-label text-[10.5px] font-medium text-[#355240] hover:text-[#1F3D2B] whitespace-nowrap'
                                             }
                                         >
@@ -365,7 +365,7 @@ export function HeroSandboxPreview({
                                 <div className="grid grid-cols-2 sm:grid-cols-12 gap-2.5">
                                     <div className="col-span-2 sm:col-span-5 rounded-[16px] bg-gradient-to-br from-[#13261B] via-[#1F3D2B] to-[#2B533B] text-[#FAF8F3] p-3.5 flex flex-col justify-between">
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="font-mono text-[9.5px] uppercase tracking-[0.04em] text-[#C4B5FD]">
+                                            <span className="font-mono text-[9.5px] uppercase tracking-[0.04em] text-[#ACBD5E]">
                                                 Kas Terpulihkan
                                             </span>
                                             <span className="px-2 py-0.5 rounded-full bg-[#E8DCC4] text-[#1F3D2B] font-mono text-[9.5px] font-semibold">
@@ -462,8 +462,8 @@ export function HeroSandboxPreview({
                                         >
                                             <defs>
                                                 <linearGradient id="kc-hero-sandbox-grad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.32" />
-                                                    <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.02" />
+                                                    <stop offset="0%" stopColor="#ACBD5E" stopOpacity="0.32" />
+                                                    <stop offset="100%" stopColor="#ACBD5E" stopOpacity="0.02" />
                                                 </linearGradient>
                                             </defs>
                                             <path
@@ -473,7 +473,7 @@ export function HeroSandboxPreview({
                                             <path
                                                 d={metric.path}
                                                 fill="none"
-                                                stroke="#8B5CF6"
+                                                stroke="#6D7C30"
                                                 strokeWidth="2.5"
                                                 strokeLinecap="round"
                                             />
@@ -490,7 +490,7 @@ export function HeroSandboxPreview({
                                             <span className="font-label text-[11.5px] font-semibold text-[#1F3D2B]">
                                                 Antrean HITL
                                             </span>
-                                            <span className="font-mono text-[10px] font-semibold text-[#6D28D9]">
+                                            <span className="font-mono text-[10px] font-semibold text-[#4A551F]">
                                                 {gatesEnforced} Gerbang
                                             </span>
                                         </div>
@@ -503,7 +503,7 @@ export function HeroSandboxPreview({
                                                     className="w-full text-left rounded-[10px] bg-white/92 hover:bg-white border border-[#1F3D2B]/10 px-2.5 py-1.5 transition-colors"
                                                 >
                                                     <div className="flex items-center justify-between gap-1">
-                                                        <span className="font-mono text-[9.5px] font-bold text-[#6D28D9]">
+                                                        <span className="font-mono text-[9.5px] font-bold text-[#4A551F]">
                                                             {gate.code}
                                                         </span>
                                                         <span className="font-mono text-[9px] text-[#355240]">
@@ -527,7 +527,7 @@ export function HeroSandboxPreview({
                     <div key="tab-ingest" className="kc-tab-enter flex-1 flex flex-col gap-3">
                         <div>
                             <h3 className="font-display text-[18px] font-bold text-[#1F3D2B]">
-                                Impor CSV &amp; <span className="text-[#6D28D9]">Evidence Vault</span>
+                                Impor CSV &amp; <span className="text-[#4A551F]">Evidence Vault</span>
                             </h3>
                             <p className="font-body text-[12px] text-[#355240]">
                                 Lampiran foto timbangan &amp; label resi terverifikasi hash SHA-256.
@@ -540,7 +540,7 @@ export function HeroSandboxPreview({
                                     className="rounded-[14px] bg-[#E8DCC4]/55 border border-[#1F3D2B]/10 p-3.5 flex items-center justify-between gap-3"
                                 >
                                     <div className="min-w-0">
-                                        <p className="font-mono text-[11px] font-bold text-[#6D28D9]">
+                                        <p className="font-mono text-[11px] font-bold text-[#4A551F]">
                                             {item.id} · {item.store}
                                         </p>
                                         <p className="font-body text-[12.5px] text-[#1F3D2B] truncate">{item.note}</p>
@@ -558,7 +558,7 @@ export function HeroSandboxPreview({
                     <div key="tab-agent" className="kc-tab-enter flex-1 flex flex-col gap-3">
                         <div>
                             <h3 className="font-display text-[18px] font-bold text-[#1F3D2B]">
-                                Agentic <span className="text-[#6D28D9]">Command Center</span>
+                                Agentic <span className="text-[#4A551F]">Command Center</span>
                             </h3>
                             <p className="font-body text-[12px] text-[#355240]">
                                 Orkestrasi 6 tool Rust deterministik dengan jejak SSE langsung.
@@ -571,7 +571,7 @@ export function HeroSandboxPreview({
                                     className="rounded-[14px] bg-[#1F3D2B] text-[#FAF8F3] p-3.5 flex items-center justify-between gap-3"
                                 >
                                     <div className="min-w-0">
-                                        <p className="font-mono text-[11.5px] font-bold text-[#C4B5FD] truncate">
+                                        <p className="font-mono text-[11.5px] font-bold text-[#ACBD5E] truncate">
                                             {step.tool}
                                         </p>
                                         <p className="font-body text-[12px] text-[#E8DCC4]/90 truncate mt-0.5">
@@ -591,7 +591,7 @@ export function HeroSandboxPreview({
                     <div key="tab-approvals" className="kc-tab-enter flex-1 flex flex-col gap-3">
                         <div>
                             <h3 className="font-display text-[18px] font-bold text-[#1F3D2B]">
-                                Approval Inbox · <span className="text-[#6D28D9]">{gatesEnforced} Gerbang HITL</span>
+                                Approval Inbox · <span className="text-[#4A551F]">{gatesEnforced} Gerbang HITL</span>
                             </h3>
                             <p className="font-body text-[12px] text-[#355240]">
                                 Seluruh aksi berisiko menunggu otorisasi manusia (RBAC 403 &amp; Idempoten 409).
@@ -604,7 +604,7 @@ export function HeroSandboxPreview({
                                     className="rounded-[14px] bg-white border border-[#1F3D2B]/14 p-3.5 flex items-center justify-between gap-3"
                                 >
                                     <div className="min-w-0">
-                                        <span className="font-mono text-[10.5px] font-bold text-[#6D28D9]">
+                                        <span className="font-mono text-[10.5px] font-bold text-[#4A551F]">
                                             {gate.code} · {gate.sla}
                                         </span>
                                         <p className="font-label text-[12.5px] font-semibold text-[#1F3D2B] truncate">
@@ -624,7 +624,7 @@ export function HeroSandboxPreview({
                     <div key="tab-analytics" className="kc-tab-enter flex-1 flex flex-col gap-3">
                         <div>
                             <h3 className="font-display text-[18px] font-bold text-[#1F3D2B]">
-                                Margin &amp; <span className="text-[#6D28D9]">COD Lab</span>
+                                Margin &amp; <span className="text-[#4A551F]">COD Lab</span>
                             </h3>
                             <p className="font-body text-[12px] text-[#355240]">
                                 Deteksi 3 SKU margin negatif &amp; simulasi koreksi harga sebelum Gate B.
@@ -660,7 +660,7 @@ export function HeroSandboxPreview({
                     <div key="tab-audit" className="kc-tab-enter flex-1 flex flex-col gap-3">
                         <div>
                             <h3 className="font-display text-[18px] font-bold text-[#1F3D2B]">
-                                Audit Trail &amp; <span className="text-[#6D28D9]">Arsip SHA-256</span>
+                                Audit Trail &amp; <span className="text-[#4A551F]">Arsip SHA-256</span>
                             </h3>
                             <p className="font-body text-[12px] text-[#355240]">
                                 Catatan append-only dan unduhan PDF Banding / CSV Coretax DJP.
@@ -673,7 +673,7 @@ export function HeroSandboxPreview({
                                     className="rounded-[14px] bg-white border border-[#1F3D2B]/12 p-3.5 flex items-center justify-between gap-3"
                                 >
                                     <div className="min-w-0">
-                                        <p className="font-mono text-[10.5px] font-bold text-[#6D28D9]">
+                                        <p className="font-mono text-[10.5px] font-bold text-[#4A551F]">
                                             {row.ref} · {row.actor}
                                         </p>
                                         <p className="font-body text-[12.5px] text-[#1F3D2B] truncate">{row.action}</p>

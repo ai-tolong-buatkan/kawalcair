@@ -12,24 +12,24 @@ interface ContactProps {
 
 const CONTACT_FAQS = [
     {
-        q: 'Apakah saya bisa menguji KawalCair tanpa mengunggah data toko sendiri?',
+        q: 'Apakah saya bisa menguji Nusawache tanpa mengunggah data toko sendiri?',
         a: 'Ya. Klik tombol Coba Sandbox di navbar atau bagian bawah halaman untuk langsung masuk ke Judge Sandbox berisi 450 order sintetis lintas Shopee, TikTok Shop, dan Tokopedia lengkap dengan 3 gerbang persetujuan HITL.',
     },
     {
-        q: 'Apakah KawalCair membutuhkan kunci API Google Gemini agar bisa berjalan?',
+        q: 'Apakah Nusawache membutuhkan kunci API Google Gemini agar bisa berjalan?',
         a: 'Tidak wajib. Bila kunci GEMINI_API_KEY diisi di server, agen berjalan dalam mode Gemini Live Function Calling. Bila kosong, sistem otomatis beralih ke Deterministic Fallback Orchestrator yang menjalankan seluruh 6 tool Rust secara identik.',
     },
     {
-        q: 'Bagaimana pembagian hak akses antar peran pengguna di KawalCair?',
+        q: 'Bagaimana pembagian hak akses antar peran pengguna di Nusawache?',
         a: 'Terdapat empat peran: Owner (akses penuh dan pengesahan Gate A, B, C), Admin Keuangan (audit dan draf Gate B), Admin Gudang (unggah bukti timbang ke Evidence Vault), serta Akuntan Eksternal (reviu dan finalisasi CSV Coretax Gate C). Aksi di luar peran ditolak server dengan HTTP 403.',
     },
     {
-        q: 'Apakah KawalCair menggantikan peran konsultan pajak resmi?',
-        a: 'Tidak. KawalCair adalah alat bantu operasional untuk forensik selisih payout, pemantauan kuota omzet Rp 500 juta PMK 37/2025, dan penyusunan CSV e-Bupot Coretax. Keputusan pelaporan pajak final tetap berada di tangan pemilik usaha atau konsultan pajak.',
+        q: 'Apakah Nusawache menggantikan peran konsultan pajak resmi?',
+        a: 'Tidak. Nusawache adalah alat bantu operasional untuk forensik selisih payout, pemantauan kuota omzet Rp 500 juta PMK 37/2025, dan penyusunan CSV e-Bupot Coretax. Keputusan pelaporan pajak final tetap berada di tangan pemilik usaha atau konsultan pajak.',
     },
     {
         q: 'Siapa yang dapat dihubungi untuk pertanyaan demo Tech League 2026?',
-        a: 'Gunakan formulir kontak di atas untuk menghubungi Tim KawalCair Universitas Siliwangi (Muhammad Fikri Haikal, Mohammad Keanu Raadhia Fasya, Wisnu, dan Uvi Nuraeni). Kami siap membantu verifikasi teknis maupun sesi uji coba langsung.',
+        a: 'Gunakan formulir kontak di atas untuk menghubungi Tim Nusawache Universitas Siliwangi (Muhammad Fikri Haikal, Mohammad Keanu Raadhia Fasya, Wisnu, dan Uvi Nuraeni). Kami siap membantu verifikasi teknis maupun sesi uji coba langsung.',
     },
 ] as const;
 
@@ -78,7 +78,7 @@ export default function Contact({ signedIn }: ContactProps) {
                     <div className="max-w-[680px] mx-auto text-center">
                         <span className="kc-load-1 credix-tag">KONTAK</span>
                         <h1 className="kc-load-2 mt-4 font-display text-[38px] sm:text-[48px] font-medium leading-[1.15] tracking-[-0.025em]">
-                            Hubungi Tim KawalCair
+                            Hubungi Tim Nusawache
                         </h1>
                         <p className="kc-load-3 mt-4 font-body text-[16px] sm:text-[17px] leading-[1.6] text-[#1F3D2B]/78">
                             Diskusikan kebutuhan rekonsiliasi toko, integrasi CSV marketplace, atau pengujian teknis
@@ -238,7 +238,7 @@ export default function Contact({ signedIn }: ContactProps) {
                                             onChange={(e) => form.setData('agreed', e.target.checked)}
                                             className="mt-0.5 sm:mt-0 shrink-0"
                                         />
-                                        <span>Saya setuju tim KawalCair menghubungi saya melalui email di atas.</span>
+                                        <span>Saya setuju tim Nusawache menghubungi saya melalui email di atas.</span>
                                     </label>
 
                                     <button type="submit" disabled={form.processing} className="credix-btn shrink-0">

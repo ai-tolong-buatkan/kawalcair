@@ -1,11 +1,11 @@
-# Deklarasi Penggunaan AI & Pustaka Pihak Ketiga — KawalCair
+# Deklarasi Penggunaan AI & Pustaka Pihak Ketiga — Nusawache
 
 Dokumen ini disusun untuk kepatuhan transparansi karya **Tech League 2026 — GDGoC IPB University** (Cabang *Software Development*).
 
 ## 1. Model & Alat AI
 | Nama Alat / Model | Peran dalam Karya |
 | --- | --- |
-| **Google Gemini API (`gemini-2.5-flash`)** | Mesin penalaran *tool calling* & narasi eksekutif di dalam produk KawalCair melalui `laravel::ai` (dengan *Deterministic Fallback Mode* untuk keandalan kalkulasi). |
+| **Google Gemini API (`gemini-2.5-flash`)** | Mesin penalaran *tool calling* & narasi eksekutif di dalam produk Nusawache melalui `laravel::ai` (dengan *Deterministic Fallback Mode* untuk keandalan kalkulasi). |
 | **Google Antigravity (Gemini)** | Alat bantu pengembangan untuk riset masalah, perancangan arsitektur, penyusunan dokumentasi, dan asistensi penulisan kode. Seluruh logika bisnis, validasi, pengujian, dan keputusan akhir tetap menjadi tanggung jawab tim. |
 
 ## 2. Pustaka Utama Backend (Rust)
@@ -18,9 +18,9 @@ Dokumen ini disusun untuk kepatuhan transparansi karya **Tech League 2026 — GD
 
 ## 3. Pustaka Utama Frontend (TypeScript / React)
 - `react` & `react-dom` `19` + `@inertiajs/react` `3` — Antarmuka SPA terintegrasi server.
-- `tailwindcss` `4` + `@tailwindcss/vite` — Sistem desain responsif light/dark mode.
+- `tailwindcss` `4` + `@tailwindcss/vite` — Sistem desain responsif mode terang (Forest Green, Sand Beige, Olive Moss `#ACBD5E`).
 - `typescript` `5.9` + `vite-plus` — Pemeriksaan tipe & bundling produksi.
-- Google Fonts: **Plus Jakarta Sans** (tipografi utama), **JetBrains Mono** (angka tabular & hash), dan **Material Symbols Outlined** (ikon).
+- Google Fonts: **Plus Jakarta Sans** (tipografi utama), **Manrope** (angka tabular & hash), dan **Material Symbols Outlined** (ikon).
 
 ## 4. Data Uji
 - Seluruh data dalam *Judge Sandbox* (3 toko, 6 SKU, 450 order, 38 anomali pajak PPh 22, dan 3 ilustrasi SVG bukti packing) bersifat **sintetis/fiktif** dan tidak memuat data pribadi (PII) individu nyata.

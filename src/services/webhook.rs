@@ -32,7 +32,7 @@ pub async fn dispatch_notification(title: &str, message: &str) -> String {
         let url = cfg.webhook_url.as_deref().unwrap_or_default().trim();
         match client::post(url)
             .json(json!({
-                "source": "KawalCair",
+                "source": "Nusawache",
                 "title": title,
                 "message": message,
                 "sent_at": laravel::now().to_string(),
@@ -71,7 +71,7 @@ pub async fn dispatch_notification(title: &str, message: &str) -> String {
     }
 
     if statuses.is_empty() {
-        tracing::info!(title, message, "KawalCair notification logged locally");
+        tracing::info!(title, message, "Nusawache notification logged locally");
         return "logged_local".into();
     }
 

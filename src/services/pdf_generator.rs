@@ -93,7 +93,7 @@ fn push_footer(buf: &mut String, page_no: usize, sha256_seal: &str) {
         7,
         48,
         40,
-        &format!("KawalCair HITL Verified | Hal. {page_no} | SHA-256: {sha256_seal}"),
+        &format!("Nusawache HITL Verified | Hal. {page_no} | SHA-256: {sha256_seal}"),
     );
 }
 

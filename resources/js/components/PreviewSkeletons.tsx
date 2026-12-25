@@ -6,7 +6,7 @@ export function FeaturesCommandPreviewSkeleton() {
             aria-busy="true"
             className="rounded-[28px] bg-[#FAF8F3] credix-shadow overflow-hidden border border-[#1F3D2B]/12"
         >
-            <span className="sr-only">Memuat pratinjau KawalCair Command...</span>
+            <span className="sr-only">Memuat pratinjau Nusawache Command...</span>
 
             {/* Top Bar Skeleton */}
             <div className="px-6 py-4 bg-[#1F3D2B] flex flex-wrap items-center justify-between gap-3">

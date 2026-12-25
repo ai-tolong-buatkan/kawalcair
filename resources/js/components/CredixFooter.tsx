@@ -39,7 +39,7 @@ export function CredixFooter({ withOverlapOffset = false, onEnterSandbox }: Cred
                     </h2>
                     <form onSubmit={handleSubmit} className="relative w-full max-w-[350px] flex items-center">
                         <label htmlFor="credix-footer-email" className="sr-only">
-                            Email bisnis untuk mendaftar KawalCair
+                            Email bisnis untuk mendaftar Nusawache
                         </label>
                         <input
                             id="credix-footer-email"
@@ -59,8 +59,8 @@ export function CredixFooter({ withOverlapOffset = false, onEnterSandbox }: Cred
                     <div className="mt-1 flex items-center gap-[26px]">
                         <Link
                             href="/features"
-                            aria-label="Eksplorasi Fitur KawalCair"
-                            className="text-[#1F3D2B] hover:text-[#6D28D9] transition-colors"
+                            aria-label="Eksplorasi Fitur Nusawache"
+                            className="text-[#1F3D2B] hover:text-[#4A551F] transition-colors"
                         >
                             <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                                 auto_awesome_mosaic
@@ -69,7 +69,7 @@ export function CredixFooter({ withOverlapOffset = false, onEnterSandbox }: Cred
                         <Link
                             href="/blog"
                             aria-label="Wawasan dan Panduan"
-                            className="text-[#1F3D2B] hover:text-[#6D28D9] transition-colors"
+                            className="text-[#1F3D2B] hover:text-[#4A551F] transition-colors"
                         >
                             <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                                 article
@@ -77,8 +77,8 @@ export function CredixFooter({ withOverlapOffset = false, onEnterSandbox }: Cred
                         </Link>
                         <Link
                             href="/contact"
-                            aria-label="Hubungi Tim KawalCair"
-                            className="text-[#1F3D2B] hover:text-[#6D28D9] transition-colors"
+                            aria-label="Hubungi Tim Nusawache"
+                            className="text-[#1F3D2B] hover:text-[#4A551F] transition-colors"
                         >
                             <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                                 mail
@@ -170,7 +170,7 @@ export function CredixFooter({ withOverlapOffset = false, onEnterSandbox }: Cred
                         DIBANGUN OLEH{' '}
                         <Link
                             href="/about"
-                            className="text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9] transition-colors"
+                            className="text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F] transition-colors"
                         >
                             TIM UNIVERSITAS SILIWANGI
                         </Link>
@@ -179,9 +179,9 @@ export function CredixFooter({ withOverlapOffset = false, onEnterSandbox }: Cred
                         TECH LEAGUE 2026 ·{' '}
                         <Link
                             href="/contact"
-                            className="text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9] transition-colors"
+                            className="text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F] transition-colors"
                         >
-                            HUBUNGI KAWALCAIR
+                            HUBUNGI NUSAWACHE
                         </Link>
                     </p>
                 </div>

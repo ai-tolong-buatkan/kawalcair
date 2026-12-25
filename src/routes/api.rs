@@ -8,7 +8,7 @@ pub fn routes(route: &mut Router) {
         let app_cfg = laravel::config();
         let cfg = app_cfg.section::<KawalCairIntegrations>();
         Json(json!({
-            "app": "KawalCair",
+            "app": "Nusawache",
             "laravel": laravel::VERSION,
             "ai_engine_mode": cfg.engine_mode(),
         }))

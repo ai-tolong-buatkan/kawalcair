@@ -171,7 +171,7 @@ export function AppShell({ activeNav, breadcrumb, showNotifications = false, pen
                                         >
                                             <span className="flex items-center gap-2.5">
                                                 <span
-                                                    className={`material-symbols-outlined text-[18px] ${isActive ? 'text-[#6D28D9]' : ''}`}
+                                                    className={`material-symbols-outlined text-[18px] ${isActive ? 'text-[#4A551F]' : ''}`}
                                                     aria-hidden="true"
                                                 >
                                                     {item.icon}
@@ -179,7 +179,7 @@ export function AppShell({ activeNav, breadcrumb, showNotifications = false, pen
                                                 <span>{item.label}</span>
                                             </span>
                                             {badgeCount > 0 && (
-                                                <span className="bg-[#7C3AED] text-white min-w-6 h-5 px-1.5 rounded-full font-mono text-[11px] font-bold inline-flex items-center justify-center tabular-nums">
+                                                <span className="bg-[#ACBD5E] text-[#1F3D2B] min-w-6 h-5 px-1.5 rounded-full font-mono text-[11px] font-bold inline-flex items-center justify-center tabular-nums">
                                                     {badgeCount}
                                                 </span>
                                             )}
@@ -196,7 +196,7 @@ export function AppShell({ activeNav, breadcrumb, showNotifications = false, pen
                                         className={isActive ? activeClass : inactiveClass}
                                     >
                                         <span
-                                            className={`material-symbols-outlined text-[18px] ${isActive ? 'text-[#6D28D9]' : ''}`}
+                                            className={`material-symbols-outlined text-[18px] ${isActive ? 'text-[#4A551F]' : ''}`}
                                             aria-hidden="true"
                                         >
                                             {item.icon}
@@ -304,7 +304,7 @@ export function AppShell({ activeNav, breadcrumb, showNotifications = false, pen
                                     menu
                                 </span>
                             </button>
-                            <span className="hidden sm:inline">KawalCair</span>
+                            <span className="hidden sm:inline">Nusawache</span>
                             <span className="hidden sm:inline">/</span>
                             <span className="font-semibold text-light-primary truncate">{breadcrumb}</span>
                         </div>

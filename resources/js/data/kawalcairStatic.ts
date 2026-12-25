@@ -1,7 +1,7 @@
 export type ChannelFilter = 'all' | 'shopee' | 'tiktok' | 'tokopedia';
 
 export const LOGIN_PREVIEW_CHANNELS = [
-    { name: 'Shopee', share: '48%', widthClass: 'w-[48%]', barClass: 'bg-[#C4B5FD]' },
+    { name: 'Shopee', share: '48%', widthClass: 'w-[48%]', barClass: 'bg-[#ACBD5E]' },
     { name: 'TikTok Shop', share: '34%', widthClass: 'w-[34%]', barClass: 'bg-[#E8DCC4]' },
     { name: 'Tokopedia', share: '18%', widthClass: 'w-[18%]', barClass: 'bg-[#E8DCC4]/55' },
 ] as const;
@@ -342,7 +342,7 @@ export type AuditLogCategory = 'all' | 'hitl' | 'claim' | 'tax';
 export const AUDIT_LEDGER_LOGS = [
     {
         time: '24 Des 09:41:02',
-        actor: 'Agen KawalCair',
+        actor: 'Agen Nusawache',
         action: 'PAUSE_HITL · Antrean Gerbang A, B, C',
         hash: '8f4c...e91a',
         status: 'Terkunci',

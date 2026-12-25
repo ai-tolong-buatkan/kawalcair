@@ -103,9 +103,9 @@ const SYSTEM_SWATCHES = [
     { hex: '#4B785D', label: 'Sage Leaf', textDark: false },
     { hex: '#FAF8F3', label: 'Alabaster', textDark: true },
     { hex: '#E8DCC4', label: 'Sand Beige', textDark: true },
-    { hex: '#C4B5FD', label: 'Purple Mist', textDark: true },
-    { hex: '#8B5CF6', label: 'Electric Purple', textDark: false },
-    { hex: '#6D28D9', label: 'Deep Violet', textDark: false },
+    { hex: '#EDF1DC', label: 'Olive Mist', textDark: true },
+    { hex: '#ACBD5E', label: 'Olive Moss', textDark: true },
+    { hex: '#4A551F', label: 'Deep Olive', textDark: false },
 ] as const;
 
 const PILLAR_TABS: {
@@ -325,7 +325,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                 </button>
                                 <a
                                     href="#gerbang-fitur"
-                                    className="font-label text-[15px] font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9] transition-colors"
+                                    className="font-label text-[15px] font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F] transition-colors"
                                 >
                                     Lihat Arsitektur 3 Gerbang
                                 </a>
@@ -356,7 +356,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                             <div className="px-6 py-4 bg-[#1F3D2B] text-[#FAF8F3] flex flex-wrap items-center justify-between gap-3">
                                                 <div className="flex items-center gap-3">
                                                     <span className="font-display text-[14px] font-extrabold uppercase tracking-[0.04em]">
-                                                        KawalCair Command
+                                                        Nusawache Command
                                                     </span>
                                                     <span className="px-2.5 py-0.5 rounded-full bg-white/12 font-mono text-[11px] text-[#E8DCC4]">
                                                         {aiEngineMode === 'gemini_live'
@@ -386,7 +386,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                             <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-5">
                                                 <div className="md:col-span-5 rounded-[22px] bg-[#1F3D2B] text-[#FAF8F3] p-5 flex flex-col justify-between gap-4">
                                                     <div>
-                                                        <p className="font-mono text-[11px] text-[#C4B5FD] uppercase">
+                                                        <p className="font-mono text-[11px] text-[#ACBD5E] uppercase">
                                                             Total Selisih Terdeteksi
                                                         </p>
                                                         <p className="mt-1 font-mono text-[28px] sm:text-[32px] font-bold tabular-nums">
@@ -418,7 +418,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                                             <p className="font-label text-[11px] text-[#E8DCC4]">
                                                                 Kuota PMK 37
                                                             </p>
-                                                            <p className="font-mono text-[18px] font-bold text-[#C4B5FD] mt-0.5">
+                                                            <p className="font-mono text-[18px] font-bold text-[#ACBD5E] mt-0.5">
                                                                 <CountUpNumber
                                                                     value={89.7}
                                                                     decimals={1}
@@ -444,7 +444,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                                             title: 'Koreksi Margin 3 Bleeding SKU TikTok Shop',
                                                             amount: '+9,8% Proyeksi',
                                                             badge: 'Bisa Re-Plan',
-                                                            badgeClass: 'tag-purple text-[#6D28D9]',
+                                                            badgeClass: 'tag-purple text-[#4A551F]',
                                                         },
                                                         {
                                                             id: 'GATE C',
@@ -495,7 +495,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                 </section>
 
                 {/* 2. Ecosystem Marquee Strip (matches Landing.tsx 1:1) */}
-                <section aria-label="Ekosistem dan standar KawalCair" className="py-10 sm:py-12">
+                <section aria-label="Ekosistem dan standar Nusawache" className="py-10 sm:py-12">
                     <div className="credix-container">
                         <div className="relative overflow-hidden py-2">
                             <div
@@ -513,7 +513,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                         className="flex items-center gap-2.5 px-8 text-[#1F3D2B]/70 font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap"
                                     >
                                         <span
-                                            className="material-symbols-outlined text-[22px] text-[#6D28D9]"
+                                            className="material-symbols-outlined text-[22px] text-[#4A551F]"
                                             aria-hidden="true"
                                         >
                                             {item.icon}
@@ -527,7 +527,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                             key={`b-${item.name}`}
                                             className="flex items-center gap-2.5 px-8 text-[#1F3D2B]/70 font-display text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap"
                                         >
-                                            <span className="material-symbols-outlined text-[22px] text-[#6D28D9]">
+                                            <span className="material-symbols-outlined text-[22px] text-[#4A551F]">
                                                 {item.icon}
                                             </span>
                                             <span>{item.name}</span>
@@ -548,7 +548,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_auto] gap-6 items-end pb-8 border-b border-[#1F3D2B]/16">
                             <p className="font-body text-[16px] leading-[1.6] text-[#1F3D2B]/78 max-w-[640px]">
-                                Setiap modul KawalCair memecahkan titik bocor yang paling sering dialami toko
+                                Setiap modul Nusawache memecahkan titik bocor yang paling sering dialami toko
                                 multi-kanal Indonesia, mulai dari selisih settlement marketplace hingga kesiapan arsip
                                 Coretax DJP.
                             </p>
@@ -581,7 +581,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                             <span className="material-symbols-outlined text-[16px]">check</span>
                                         </span>
                                         <span className="font-body text-[15.5px] leading-[1.55] text-[#1F3D2B]/88">
-                                            <strong className="font-mono text-[13px] mr-1.5 text-[#6D28D9]">
+                                            <strong className="font-mono text-[13px] mr-1.5 text-[#4A551F]">
                                                 {item.code}
                                             </strong>
                                             {item.text}
@@ -602,7 +602,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                         Antrean Klaim Prioritas SLA
                                     </p>
                                 </div>
-                                <span className="px-3 py-1 rounded-full bg-[#7C3AED] text-white font-mono text-[11px] font-semibold">
+                                <span className="px-3 py-1 rounded-full bg-[#ACBD5E] text-[#1F3D2B] font-mono text-[11px] font-semibold">
                                     3 Siap PDF
                                 </span>
                             </div>
@@ -647,7 +647,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                         </div>
                                         <p className="font-body text-[13.5px] text-[#355240]">{row.issue}</p>
                                         <div className="flex items-center justify-between pt-1">
-                                            <span className="font-mono text-[11px] text-[#6D28D9]">
+                                            <span className="font-mono text-[11px] text-[#4A551F]">
                                                 Bukti timbang terlampir · SHA-256
                                             </span>
                                             <span className="font-mono text-[14px] font-bold tabular-nums">
@@ -680,7 +680,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                     className={
                                         applyPriceFix
                                             ? 'px-3.5 py-2 rounded-full bg-[#1F3D2B] text-[#FAF8F3] font-label text-[12.5px] font-semibold transition-colors'
-                                            : 'px-3.5 py-2 rounded-full bg-[#7C3AED] text-white font-label text-[12.5px] font-semibold hover:bg-[#6D28D9] transition-colors'
+                                            : 'px-3.5 py-2 rounded-full bg-[#ACBD5E] text-[#1F3D2B] font-label text-[12.5px] font-semibold hover:bg-[#98A84B] transition-colors'
                                     }
                                 >
                                     {applyPriceFix ? 'Kembali ke Kondisi Awal' : 'Simulasikan Koreksi +Rp 4.000'}
@@ -755,7 +755,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                             <span className="material-symbols-outlined text-[16px]">check</span>
                                         </span>
                                         <span className="font-body text-[15.5px] leading-[1.55] text-[#1F3D2B]/88">
-                                            <strong className="font-mono text-[13px] mr-1.5 text-[#6D28D9]">
+                                            <strong className="font-mono text-[13px] mr-1.5 text-[#4A551F]">
                                                 {item.code}
                                             </strong>
                                             {item.text}
@@ -775,9 +775,9 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                 Sistem Visual Kontras Tinggi untuk Audit Keuangan Harian
                             </h2>
                             <p className="mt-4 font-body text-[16px] leading-[1.6] text-[#1F3D2B]/78">
-                                Palet Forest Green, Sand Beige, dan Electric Purple dipilih bukan sekadar estetika,
-                                melainkan hierarki status kontras WCAG AA agar tim keuangan cepat membedakan pencairan
-                                sehat, klaim SLA mendesak, dan keputusan gerbang AI.
+                                Palet Forest Green, Sand Beige, dan Olive Moss dipilih bukan sekadar estetika, melainkan
+                                hierarki status kontras WCAG AA agar tim keuangan cepat membedakan pencairan sehat,
+                                klaim SLA mendesak, dan keputusan gerbang AI.
                             </p>
                         </div>
 
@@ -839,7 +839,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                             {card.icon}
                                         </span>
                                     </div>
-                                    <p className="mt-5 font-mono text-[11px] font-semibold tracking-[0.04em] text-[#6D28D9]">
+                                    <p className="mt-5 font-mono text-[11px] font-semibold tracking-[0.04em] text-[#4A551F]">
                                         {card.code}
                                     </p>
                                     <h3 className="mt-1.5 font-display text-[22px] font-medium leading-[1.25]">
@@ -866,7 +866,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                             Empat Pilar Kolaborasi Agen AI dan Kendali Manusia
                         </h2>
                         <p className="mt-4 font-body text-[16px] leading-[1.6] text-[#1F3D2B]/78">
-                            Pilih pilar di sisi kiri untuk memeriksa cara KawalCair memenuhi standar eksekusi tool,
+                            Pilih pilar di sisi kiri untuk memeriksa cara Nusawache memenuhi standar eksekusi tool,
                             otonomi terukur, dan persetujuan manusia pada setiap alur kerja.
                         </p>
                     </Reveal>
@@ -875,7 +875,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                         {/* Left Vertical Tab Menu */}
                         <div
                             role="tablist"
-                            aria-label="Empat pilar arsitektur KawalCair"
+                            aria-label="Empat pilar arsitektur Nusawache"
                             className="flex flex-col gap-3.5"
                         >
                             {PILLAR_TABS.map((tab) => {
@@ -939,7 +939,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                         >
                                             <div className="min-w-0">
                                                 <div className="flex items-center gap-2.5 flex-wrap">
-                                                    <span className="font-mono text-[11px] font-bold text-[#6D28D9]">
+                                                    <span className="font-mono text-[11px] font-bold text-[#4A551F]">
                                                         {item.code}
                                                     </span>
                                                     <span className="font-mono text-[13.5px] font-semibold text-[#1F3D2B] break-all">
@@ -985,7 +985,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                             </h2>
                             <p className="mt-3 font-body text-[16px] leading-[1.6] text-[#1F3D2B]/80">
                                 UMKM dengan banyak toko sering terlambat menyadari akumulasi omzet gabungan telah
-                                mendekati ambang pemungutan PPh Pasal 22 sebesar 0,5%. KawalCair menghitungnya secara
+                                mendekati ambang pemungutan PPh Pasal 22 sebesar 0,5%. Nusawache menghitungnya secara
                                 real-time sekaligus menyiapkan surat pernyataan bebas potong saat masih di bawah batas.
                             </p>
                         </div>
@@ -1000,7 +1000,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                         <CountUpNumber value={448_500_000} prefix="Rp " durationMs={1150} />
                                     </p>
                                 </div>
-                                <span className="font-mono text-[22px] font-bold text-[#6D28D9] tabular-nums">
+                                <span className="font-mono text-[22px] font-bold text-[#4A551F] tabular-nums">
                                     <CountUpNumber value={89.7} decimals={1} suffix="%" durationMs={1150} />
                                 </span>
                             </div>
@@ -1012,7 +1012,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                                 aria-valuemax={100}
                                 className="mt-4 h-3 rounded-full bg-[#E8DCC4] overflow-hidden"
                             >
-                                <div className="h-full w-[89.7%] rounded-full bg-[#7C3AED]" />
+                                <div className="h-full w-[89.7%] rounded-full bg-[#ACBD5E]" />
                             </div>
                             <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
                                 <div className="rounded-[12px] bg-[#E8DCC4]/60 p-3">
@@ -1051,7 +1051,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                             </div>
                             <Link
                                 href="/blog"
-                                className="inline-flex items-center gap-1.5 font-label text-[15px] font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9] transition-colors"
+                                className="inline-flex items-center gap-1.5 font-label text-[15px] font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F] transition-colors"
                             >
                                 Baca panduan format dokumen
                             </Link>
@@ -1062,7 +1062,7 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                             className="rounded-[24px] bg-[#E8DCC4] border border-[#1F3D2B]/12 p-7 sm:p-10 flex flex-col justify-between gap-6"
                         >
                             <div>
-                                <div className="w-12 h-12 rounded-[14px] bg-[#7C3AED] text-white inline-flex items-center justify-center">
+                                <div className="w-12 h-12 rounded-[14px] bg-[#ACBD5E] text-[#1F3D2B] inline-flex items-center justify-center">
                                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                                         admin_panel_settings
                                     </span>
@@ -1078,9 +1078,9 @@ export default function Features({ signedIn, aiEngineMode, stats }: FeaturesProp
                             </div>
                             <Link
                                 href="/about"
-                                className="inline-flex items-center gap-1.5 font-label text-[15px] font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#6D28D9] transition-colors"
+                                className="inline-flex items-center gap-1.5 font-label text-[15px] font-semibold text-[#1F3D2B] underline underline-offset-4 hover:text-[#4A551F] transition-colors"
                             >
-                                Kenali tim &amp; peta jalan KawalCair
+                                Kenali tim &amp; peta jalan Nusawache
                             </Link>
                         </Reveal>
                     </div>

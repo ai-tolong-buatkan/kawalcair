@@ -73,7 +73,7 @@ export function CredixCtaBanner({ onEnterSandbox, enteringSandbox = false }: Cre
                                         durationMs={1050}
                                     />
                                 </p>
-                                <span className="inline-block mt-2 tag-purple px-2.5 py-0.5 rounded-full font-mono text-[11px] text-[#6D28D9]">
+                                <span className="inline-block mt-2 tag-purple px-2.5 py-0.5 rounded-full font-mono text-[11px] text-[#4A551F]">
                                     Bisa Re-Plan
                                 </span>
                             </div>
